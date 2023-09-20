@@ -1,0 +1,12 @@
+{
+    "useTabs": false,
+    "printWidth": 100,
+    "tabWidth": 4,
+    "singleQuote": true,
+    "trailingComma": "none",
+    "jsxBracketSameLine": false,
+    "noSemi": true,
+    "endOfLine": "lf",
+    "rcVerbose": true
+  }
+  
