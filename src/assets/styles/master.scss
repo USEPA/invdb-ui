@@ -24,7 +24,7 @@ body {
 	line-height: 1.25em;
 	font-size: 0.8em;
 	font-family: Arial, Helvetica, sans-serif;
-	text-align: center;
+	text-align: left;
 	line-height: 1.25em;
 }
 div {
@@ -68,13 +68,11 @@ blockquote {
 		content: "";
 	}
 }
-pre {
-	margin: 0;
-	padding: 0;
-	border: 0;
-	font-weight: inherit;
-	font-style: inherit;
-	font-size: 100%;
+.MuiToggleButtonGroup-grouped {
+    padding-top: 0px !important;
+    padding-right: 0px !important;
+    padding-bottom: 0px !important;
+    padding-left: 0px !important;
 }
 a {
 	margin: 0;
@@ -382,7 +380,7 @@ ins {
 	position: relative;
 	overflow: hidden;
 	width: 100%;
-	background-color: #0071BC;
+	background-color: #054e80;
 	vertical-align: middle;
 	text-transform: uppercase;
 	font-size: 12px;
@@ -1133,32 +1131,6 @@ input.btn {
 	background-repeat: no-repeat;
 	margin: 0 0 10px 0;
 	padding: 0 10px 10px 10px;
-}
-.inputList {
-	list-style-type: none;
-	li {
-		background-image: url(../img/arrow_icon_grey.gif);
-		background-repeat: no-repeat;
-		background-position: 0px 3px;
-		padding-top: 0px;
-		padding-left: 20px;
-		margin-left: 10px;
-		margin-bottom: 3px;
-	}
-	li#thepage {
-		background-image: url(../img/arrow_icon.gif);
-		a {
-			color: #000;
-			font-size: 1.15em;
-			font-weight: bold;
-		}
-	}
-	a {
-		&:hover {
-			color: #FF0004;
-			text-decoration: underline;
-		}
-	}
 }
 .parent {
 	position: relative;

@@ -1,0 +1,15 @@
+.logoBox {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	background: #3275a7;
+	align-items: center;
+	grid-gap: 20px;
+	padding: 0px 15px;
+}
+.logoBox > img {
+	max-width: 100%;
+	max-height: 82px;
+}
+.scndLogo {
+	justify-self: end;
+}
