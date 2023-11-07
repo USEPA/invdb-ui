@@ -1,0 +1,30 @@
+import { Box, Card, CardContent, Grid } from '@mui/material';
+import UploadDataFile from '@/components/UploadDataFile';
+
+export default function DataFile() {
+    return (
+        <>
+            <Grid container spacing={2}>
+                <Grid xs={6}>
+                    <Box>
+                        <Card>
+                            <CardContent>
+                                <h4>Upload Data Files</h4>
+                                <UploadDataFile />
+                            </CardContent>
+                        </Card>
+                    </Box>
+                </Grid>
+                <Grid xs={6}>
+                    <Box>
+                        <Card>
+                            <CardContent>
+                                <h4>Process Data Files (ETL)</h4>
+                            </CardContent>
+                        </Card>
+                    </Box>
+                </Grid>
+            </Grid>
+        </>
+    );
+}

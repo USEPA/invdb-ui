@@ -1,0 +1,86 @@
+import { Box, Collapse, List, ListItemButton, ListItemText } from '@mui/material';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MdOutlineExpandLess, MdOutlineExpandMore } from 'react-icons/md';
+
+export function ListDisplay() {
+    const [openItem, setOpenItem] = useState(0);
+    const handleItemClick = (index: number) => {
+        if (index === openItem) {
+            // Close the item if it's already open
+            setOpenItem(0);
+        } else {
+            // Open the clicked item
+            setOpenItem(index);
+        }
+    };
+    return (
+        <Box sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper', marginTop: '25px' }}>
+            Main Menu
+            <nav aria-label="main menu">
+                <List>
+                    <ListItemButton>
+                        <ListItemText>
+                            <Link to="/dataFile">Data Files</Link>
+                        </ListItemText>
+                    </ListItemButton>
+                    <ListItemButton>
+                        <ListItemText>
+                            <Link to="/notImplemented">Reports</Link>
+                        </ListItemText>
+                    </ListItemButton>
+                    <ListItemButton onClick={() => handleItemClick(1)}>
+                        <ListItemText primary="Quality Control" />
+                        {openItem === 1 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                    </ListItemButton>
+                    <Collapse in={openItem === 1} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">Trend Reports</Link>
+                            </ListItemButton>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">QA Tool 2</Link>
+                            </ListItemButton>
+                        </List>
+                    </Collapse>
+                    <ListItemButton onClick={() => handleItemClick(2)}>
+                        <ListItemText primary="Publication" />
+                        {openItem === 2 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                    </ListItemButton>
+                    <Collapse in={openItem === 2} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">Unredacted Data Tables</Link>
+                            </ListItemButton>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">Refined Data Tables</Link>
+                            </ListItemButton>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">JSONs</Link>
+                            </ListItemButton>
+                        </List>
+                    </Collapse>
+                    <ListItemButton onClick={() => handleItemClick(3)}>
+                        <ListItemText primary="Archives" />
+                        {openItem === 3 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                    </ListItemButton>
+                    <Collapse in={openItem === 3} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">Create an Archive</Link>
+                            </ListItemButton>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/notImplemented">Retreive an Archive</Link>
+                            </ListItemButton>
+                        </List>
+                    </Collapse>
+                    <ListItemButton>
+                        <ListItemText>
+                            <Link to="/notImplemented">Application Administration</Link>
+                        </ListItemText>
+                    </ListItemButton>
+                </List>
+            </nav>
+        </Box>
+    );
+}

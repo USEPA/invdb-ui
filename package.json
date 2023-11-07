@@ -15,11 +15,14 @@
     "@fontsource/roboto": "^5.0.8",
     "@mui/material": "^5.14.8",
     "@tanstack/react-query": "^4.36.1",
+    "@tanstack/react-query-devtools": "^4.36.1",
     "axios": "^1.4.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-icons": "^4.10.1",
     "react-router-dom": "^6.16.0",
-    "react-icons": "^4.10.1"
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "^4.36.1",

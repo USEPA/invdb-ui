@@ -1,29 +1,36 @@
-import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
-import CardContent from '@mui/material/CardContent';
-import Button from '@mui/material/Button';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import { ReactNode, useEffect } from 'react';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { yearUsecaseService } from '@/services/yearUsecaseService';
+import { Outlet, useLocation } from 'react-router-dom';
+import { useState, useEffect, useContext } from 'react';
 import { ILayer } from '@/models/ILayer';
-import YearDialog from './YearDialog';
+import { dimService } from '@/services/dimService';
+import { useQuery } from '@tanstack/react-query';
 import { IPublicationYear } from '@/models/IPublicationYear';
+import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
+import {
+    Box,
+    Button,
+    Card,
+    CardActions,
+    CardContent,
+    ToggleButton,
+    ToggleButtonGroup
+} from '@mui/material';
+import YearDialog from '@/components/YearDialog';
+import { pageDetails } from '@/constants/pageDetails';
+import { MainMenu } from '@/components/MainMenu';
+import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 
-export default function YearUsecase({ children }: { children: ReactNode }) {
+export default function MainPage() {
+    const location = useLocation();
+    const page = pageDetails.find((p) => p.path === location.pathname);
     const [usecase, setUsecase] = useState({} as ILayer);
     const [defaultYear, setDefaultYear] = useState<number>();
     const [year, setYear] = useState<number>();
     const [open, setOpen] = useState(false);
-    const { getAllUsecases } = yearUsecaseService();
+    const { getAllUsecases } = dimService();
 
     const { data, isLoading } = useQuery({
         queryKey: ['useCases'],
-        queryFn: () => getAllUsecases()
+        queryFn: getAllUsecases
     });
 
     const setYearUsecase = (usecase: ILayer) => {
@@ -37,13 +44,13 @@ export default function YearUsecase({ children }: { children: ReactNode }) {
 
     // get current year from data
     useEffect(() => {
-        if (!isLoading && data.data) {
-            const stLayer = data.data.find((l: ILayer) => l.layerName === 'state');
+        if (!isLoading && data) {
+            const stLayer = data?.find((l: ILayer) => l.name === 'state');
             if (stLayer) {
                 setYearUsecase(stLayer);
             }
         }
-    }, [isLoading, data?.data]);
+    }, [isLoading, data]);
 
     const handleClickChange = () => {
         if (defaultYear === year) {
@@ -57,12 +64,12 @@ export default function YearUsecase({ children }: { children: ReactNode }) {
         setYear(value.pubYear);
     };
 
-    if (isLoading) {
-        return <div>...Loading...</div>;
-    }
-
     return (
         <>
+            <MainMenu
+                isMenu={true}
+                pageTitle={page && page.details ? page.details.title : 'InvDB'}
+            />
             <Grid container spacing={2}>
                 <Grid xs={6}>
                     <Box
@@ -95,10 +102,10 @@ export default function YearUsecase({ children }: { children: ReactNode }) {
                                             exclusive
                                             onChange={handleUsecaseChange}
                                         >
-                                            {data.data?.map((layer) => (
+                                            {data?.map((layer: ILayer) => (
                                                 <ToggleButton
                                                     value={layer}
-                                                    key={layer.layerId}
+                                                    key={layer.id}
                                                     aria-label={layer.displayName}
                                                 >
                                                     {layer.displayName}
@@ -121,7 +128,16 @@ export default function YearUsecase({ children }: { children: ReactNode }) {
                         </Card>
                     </Box>
                 </Grid>
-                <Grid xs={6}>{children}</Grid>
+                <Grid xs={6}>
+                    <div
+                        dangerouslySetInnerHTML={{
+                            __html:
+                                page && page.details
+                                    ? page.details.description
+                                    : 'Welcome to InvDB page.'
+                        }}
+                    />
+                </Grid>
             </Grid>
             <YearDialog
                 year={year}
@@ -129,6 +145,11 @@ export default function YearUsecase({ children }: { children: ReactNode }) {
                 onChangeYear={handleChangeYear}
                 onClose={() => setOpen(false)}
             />
+            <br />
+            <br />
+            <YearUsecaseContext.Provider value={{ year: year, usecase: usecase }}>
+                <Outlet />
+            </YearUsecaseContext.Provider>
         </>
     );
 }

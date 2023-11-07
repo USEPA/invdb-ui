@@ -8,7 +8,6 @@ import Button from '@mui/material/Button';
 import { IPublicationYear } from '@/models/IPublicationYear';
 import { YearDropdown } from '../YearDropdown';
 import { IDimPublicationYear } from '@/models/IDimPublicationYear';
-import { Grid } from '@mui/material';
 
 interface YearDialogProps {
     open: boolean;
@@ -32,6 +31,7 @@ export default function YearDialog(props: YearDialogProps) {
                 </DialogContentText>
                 <YearDropdown
                     onSelectYear={(value: IDimPublicationYear) => handleSelectYear(value)}
+                    currentYear={props.year}
                 />
             </DialogContent>
             <DialogActions>

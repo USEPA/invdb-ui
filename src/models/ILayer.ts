@@ -1,6 +1,6 @@
 export interface ILayer {
-    layerId: number;
-    layerName: string;
+    id: number;
+    name: string;
     displayName: string;
     defaultYear: number;
 }
