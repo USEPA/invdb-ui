@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { ILayer } from '@/models/ILayer';
 import { dimService } from '@/services/dimService';
 import { useQuery } from '@tanstack/react-query';
@@ -23,8 +23,8 @@ export default function MainPage() {
     const location = useLocation();
     const page = pageDetails.find((p) => p.path === location.pathname);
     const [usecase, setUsecase] = useState({} as ILayer);
-    const [defaultYear, setDefaultYear] = useState<number>();
-    const [year, setYear] = useState<number>();
+    const [defaultYear, setDefaultYear] = useState<number>(0);
+    const [year, setYear] = useState<number>(0);
     const [open, setOpen] = useState(false);
     const { getAllUsecases } = dimService();
 
@@ -63,6 +63,9 @@ export default function MainPage() {
         setOpen(false);
         setYear(value.pubYear);
     };
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
 
     return (
         <>

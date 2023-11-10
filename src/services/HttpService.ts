@@ -1,5 +1,5 @@
 import { ENVVARIABLE } from '@/config';
-import axios from 'axios';
+import axios, { AxiosHeaders } from 'axios';
 
 export class HttpService {
     baseURL = ENVVARIABLE.invdbMsApiUrl;
@@ -10,9 +10,9 @@ export class HttpService {
         return response.data;
     }
 
-    public async postJSON(url: string, body: any): Promise<any> {
-        const response = await axios.post(url, body, {
-            headers: { 'Content-Type': 'application/json' }
+    public async postJSON(url: string, body: any, headers: AxiosHeaders): Promise<any> {
+        const response = await axios.post(`${this.baseURL}${url}`, body, {
+            headers: headers ? headers : { 'Content-Type': 'application/json' }
         });
         return response.data;
     }

@@ -1,5 +1,5 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
-import UploadDataFile from '@/components/UploadDataFile';
+import UploadDataFile from '@/components/DataFileUpload';
 
 export default function DataFile() {
     return (
@@ -20,6 +20,15 @@ export default function DataFile() {
                         <Card>
                             <CardContent>
                                 <h4>Process Data Files (ETL)</h4>
+                            </CardContent>
+                        </Card>
+                    </Box>
+                </Grid>
+                <Grid xs={12}>
+                    <Box>
+                        <Card>
+                            <CardContent>
+                                <h4>Uploaded Data Files</h4>
                             </CardContent>
                         </Card>
                     </Box>

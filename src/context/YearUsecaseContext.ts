@@ -3,7 +3,7 @@ import { createContext } from 'react';
 
 export const YearUsecaseContext = createContext(
     {} as {
-        year: number | undefined;
+        year: number;
         usecase: ILayer;
     }
 );

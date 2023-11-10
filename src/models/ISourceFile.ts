@@ -1,0 +1,12 @@
+export interface ISourceFile {
+    sourceFileId: number;
+    sourceName: string;
+    sectorName: string;
+    processedDate: Date;
+    attachmentId: number;
+    attachmentName: string;
+    reportingYear: number;
+    loadedDate: Date;
+    hasError: boolean;
+    isValidated: boolean;
+}

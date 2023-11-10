@@ -15,7 +15,7 @@ export function FileUpload({ onDrop }) {
     const { getRootProps, getInputProps } = useDropzone({
         onDrop: onDropCallback,
         accept: {
-            'application/octet-stream': ['.xlsx', '.xls', '.csv', '.json']
+            'application/octet-stream': ['.xlsx', '.xls'] //, '.csv', '.json']
         }
     });
 
