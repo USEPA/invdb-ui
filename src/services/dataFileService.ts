@@ -5,8 +5,8 @@ export function dataFileService() {
     const httpService = new HttpService();
     const getSourceFiles = async (layerId: number, reportingYear: number) => {
         return httpService.getJSON('/sourceFiles/load', {
-            layerId: layerId,
-            reportingYear: reportingYear
+            layer: layerId,
+            year: reportingYear
         });
     };
 

@@ -3,7 +3,7 @@ import { useState, useContext, useEffect } from 'react';
 import { validateDataFile } from './validate';
 import { FileError } from '@/models/FileError';
 import { checkFileSize } from '@/utils/checkFileSize';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { dimService } from '@/services/dimService';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import Button from '@mui/material/Button';
@@ -17,13 +17,28 @@ import { dataFileService } from '@/services/dataFileService';
 
 export default function DataFileUpload() {
     const context = useContext(YearUsecaseContext);
-    const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
     const [fileErrors, setFileErrors] = useState<FileError[]>([]);
     const [openErrDialog, setOpenErrDialog] = useState(false);
+    const [isDisabled, setDisabled] = useState(false);
     const sourceNames: ISourceName[] = [];
+    const [fileUpload, setFileUpload] = useState(false);
+    const queryClient = useQueryClient();
     const { isLoading, data } = useQuery({
         queryKey: ['sourceNames', context.usecase.id],
         queryFn: () => dimService().getSourceNamesByLayer(context.usecase.id)
+    });
+    const addSourceFiles = useMutation({
+        mutationFn: async (formData: FormData) => {
+            const resp = await dataFileService().createSourceFiles(formData);
+            setDisabled(false);
+            return resp;
+            //await new Promise((resolve) => setTimeout(resolve, 10000));
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: ['sourceFiles', context.usecase.id, context.year]
+            });
+        }
     });
     useEffect(() => {
         if (!isLoading && data) {
@@ -32,6 +47,7 @@ export default function DataFileUpload() {
         }
     }, [isLoading, data]);
     const handleDrop = async (files: File[]) => {
+        setDisabled(true);
         const fileSizeError = checkFileSize(files);
         if (fileSizeError) {
             alert(fileSizeError);
@@ -39,7 +55,7 @@ export default function DataFileUpload() {
         }
         const formData = new FormData();
         const flErrs: FileError[] = [];
-        let isFileToUpload = false;
+
         // forEach is not promise-aware so we are using for-loop
         for (let index = 0; index < files.length; index++) {
             // Process the uploaded files.
@@ -48,17 +64,17 @@ export default function DataFileUpload() {
             if (result.errors.length > 0) {
                 flErrs.push(new FileError(file.name, result.errors));
             } else {
-                isFileToUpload = true;
+                setFileUpload(true);
                 formData.append('files', file);
             }
         }
         setFileErrors([...flErrs]);
-        if (isFileToUpload) {
+        if (formData.has('files')) {
             formData.append('layer', context.usecase.id + '');
             formData.append('year', context.year + '');
-            dataFileService().createSourceFiles(formData);
+            addSourceFiles.mutate(formData);
+            // dataFileService().createSourceFiles(formData);
         }
-        // setUploadedFiles(files);
     };
     const handleClickFileErrors = () => {
         setOpenErrDialog(true);
@@ -68,8 +84,8 @@ export default function DataFileUpload() {
     };
     return (
         <>
-            <FileUpload onDrop={handleDrop} />
-            {fileErrors.length > 0 ? (
+            <FileUpload onDrop={handleDrop} disabled={isDisabled} />
+            {fileErrors.length > 0 && (
                 <Alert
                     severity="error"
                     action={
@@ -78,12 +94,24 @@ export default function DataFileUpload() {
                         </Button>
                     }
                 >
-                    Error uploading one or more files.
+                    Error uploading one or more Data files.
                 </Alert>
-            ) : (
-                uploadedFiles.length > 0 && (
-                    <Alert severity="success">Successfully uploaded files</Alert>
-                )
+            )}
+            {fileUpload && (
+                <>
+                    {addSourceFiles.isLoading ? (
+                        <div>Uploading one or more Data Files...</div>
+                    ) : (
+                        <>
+                            {addSourceFiles.isError ? (
+                                <div>An error occurred uploading one or more Data Files</div>
+                            ) : null}
+                            {addSourceFiles.isSuccess ? (
+                                <div>Successfully uploaded one or more Data Files</div>
+                            ) : null}
+                        </>
+                    )}
+                </>
             )}
             <Dialog
                 open={openErrDialog}
