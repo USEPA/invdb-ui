@@ -3,10 +3,12 @@ import { ISourceFile } from '@/models/ISourceFile';
 import { dataFileService } from '@/services/dataFileService';
 import { useQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
-import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
+import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/DataTable';
 import Checkbox from '@mui/material/Checkbox';
 import { FileDownload } from '../FileDownload';
+import { formatDate } from '@/utils/dateFormatter';
+import Button from '@mui/material/Button';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
@@ -35,13 +37,52 @@ export default function DataFileDisplay() {
         },
         {
             field: 'sourceName',
-            headerName: 'Source Name'
+            headerName: 'Source Name',
+            flex: 1
         },
-        { field: 'sectorName', headerName: 'Sector' },
-        { field: 'loadedDate', headerName: 'Loaded' },
-        { field: 'hasError', headerName: 'Load Errors' },
-        { field: 'processedDate', headerName: 'Processed' },
-        { field: 'attachmentName', headerName: 'Data File Name' },
+        { field: 'sectorName', headerName: 'Sector', flex: 0.5 },
+        {
+            field: 'loadedDate',
+            headerName: 'Loaded',
+            flex: 0.75,
+            valueFormatter: (params: GridValueFormatterParams<string>) => {
+                if (params.value == null) {
+                    return '';
+                }
+                return formatDate(params.value);
+            }
+        },
+        {
+            field: 'hasError',
+            headerName: 'Load Errors',
+            flex: 0.4,
+            renderCell: (params: GridRenderCellParams<any, boolean>) => (
+                <>
+                    {params.value && (
+                        <Button
+                            variant="text"
+                            onClick={handleViewError}
+                            disabled={isLoading}
+                            style={{ textTransform: 'none' }}
+                        >
+                            View Errors
+                        </Button>
+                    )}
+                </>
+            )
+        },
+        {
+            field: 'processedDate',
+            headerName: 'Processed',
+            flex: 0.75,
+            valueFormatter: (params: GridValueFormatterParams<string>) => {
+                if (params.value == null) {
+                    return '';
+                }
+                return formatDate(params.value);
+            }
+        },
+        { field: 'attachmentName', headerName: 'Data File Name', flex: 1 },
         { field: '', headerName: 'History' }
     ];
 
@@ -58,6 +99,9 @@ export default function DataFileDisplay() {
             const srcIndex = deleteSourceFileIds.findIndex((a) => a === srcFileId);
             if (index > 0) deleteSourceFileIds.splice(srcIndex, 1);
         }
+    };
+    const handleViewError = () => {
+        alert('Error');
     };
     const { isLoading, data } = useQuery({
         queryKey: ['sourceFiles', context.usecase.id, context.year],
