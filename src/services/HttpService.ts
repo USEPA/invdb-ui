@@ -10,9 +10,24 @@ export class HttpService {
         return response.data;
     }
 
-    public async postJSON(url: string, body: any, headers: AxiosHeaders): Promise<any> {
+    public async post(url: string, body: any, headers: AxiosHeaders): Promise<any> {
         const response = await axios.post(`${this.baseURL}${url}`, body, {
             headers: headers ? headers : { 'Content-Type': 'application/json' }
+        });
+        return response.data;
+    }
+
+    public async getBLOB(url: string, params = {}): Promise<any> {
+        const response = await axios.get(`${this.baseURL}${url}`, {
+            responseType: 'blob',
+            params: params,
+            paramsSerializer: (params) => {
+                return Object.entries(params)
+                    .map(
+                        ([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`
+                    )
+                    .join('&');
+            }
         });
         return response.data;
     }

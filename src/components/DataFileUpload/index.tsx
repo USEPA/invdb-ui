@@ -43,7 +43,7 @@ export default function DataFileUpload() {
     useEffect(() => {
         if (!isLoading && data) {
             sourceNames.splice(0);
-            sourceNames.push(...(data as ISourceName[])); //.map((srcName) => srcName.name));
+            sourceNames.push(...(data as ISourceName[]));
         }
     }, [isLoading, data]);
     const handleDrop = async (files: File[]) => {
@@ -73,7 +73,6 @@ export default function DataFileUpload() {
             formData.append('layer', context.usecase.id + '');
             formData.append('year', context.year + '');
             addSourceFiles.mutate(formData);
-            // dataFileService().createSourceFiles(formData);
         }
     };
     const handleClickFileErrors = () => {

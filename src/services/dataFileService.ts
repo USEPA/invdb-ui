@@ -11,7 +11,7 @@ export function dataFileService() {
     };
 
     const createSourceFiles = async (formData: FormData) => {
-        return httpService.postJSON(
+        return httpService.post(
             '/sourceFiles/save',
             formData,
             new AxiosHeaders({
@@ -19,8 +19,15 @@ export function dataFileService() {
             })
         );
     };
+
+    const downloadSourceFiles = async (attachmentIds: number[]) => {
+        return httpService.getBLOB('/sourceFiles/download', {
+            attachmentIds: attachmentIds
+        });
+    };
     return {
         getSourceFiles,
-        createSourceFiles
+        createSourceFiles,
+        downloadSourceFiles
     };
 }
