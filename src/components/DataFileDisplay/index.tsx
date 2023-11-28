@@ -2,18 +2,22 @@ import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
 import { dataFileService } from '@/services/dataFileService';
 import { useQuery } from '@tanstack/react-query';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/DataTable';
 import Checkbox from '@mui/material/Checkbox';
 import { FileDownload } from '../FileDownload';
-import { formatDate } from '@/utils/dateFormatter';
+import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
+import DataFileHistory from '../DataFileHistory';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
 export default function DataFileDisplay() {
     const context = useContext(YearUsecaseContext);
+    const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
+    const [sourceFileId, setSourceFileId] = useState<number>();
+    const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState<string>();
     const downloadAttachmentIds: number[] = [];
     const deleteSourceFileIds: number[] = [];
     const headers: GridColDef[] = [
@@ -62,7 +66,6 @@ export default function DataFileDisplay() {
                         <Button
                             variant="text"
                             onClick={handleViewError}
-                            disabled={isLoading}
                             style={{ textTransform: 'none' }}
                         >
                             View Errors
@@ -83,7 +86,22 @@ export default function DataFileDisplay() {
             }
         },
         { field: 'attachmentName', headerName: 'Data File Name', flex: 1 },
-        { field: '', headerName: 'History' }
+        {
+            field: '',
+            headerName: 'History',
+            flex: 0.25,
+            renderCell: (params: GridRenderCellParams) => (
+                <Button
+                    variant="text"
+                    onClick={() =>
+                        handleViewHistory(params.row.sourceFileId, params.row.lastAttchLinkedDt)
+                    }
+                    style={{ textTransform: 'none', paddingLeft: '0px' }}
+                >
+                    View
+                </Button>
+            )
+        }
     ];
 
     const handleChange = (fileId: string, event: React.ChangeEvent<HTMLInputElement>) => {
@@ -101,7 +119,12 @@ export default function DataFileDisplay() {
         }
     };
     const handleViewError = () => {
-        alert('Error');
+        alert('Not yet implemented');
+    };
+    const handleViewHistory = (srcFileId: number, lastAttchLinkedDt: string) => {
+        setSourceFileId(srcFileId);
+        setLastAttchLinkedDt(lastAttchLinkedDt);
+        setHistoryDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
         queryKey: ['sourceFiles', context.usecase.id, context.year],
@@ -113,6 +136,14 @@ export default function DataFileDisplay() {
         <>
             <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
             <FileDownload attachmentIds={downloadAttachmentIds} />
+            {isHistoryDialogOpen && sourceFileId && lastAttchLinkedDt && (
+                <DataFileHistory
+                    sourceFileId={sourceFileId}
+                    lastAttchLinkedDt={lastAttchLinkedDt}
+                    open={isHistoryDialogOpen}
+                    onClose={() => setHistoryDialogOpen(false)}
+                />
+            )}
         </>
     );
 }

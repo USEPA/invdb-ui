@@ -17,6 +17,7 @@ export function FileDownload({ attachmentIds }: { attachmentIds: number[] }) {
     });
 
     const handleDownload = () => {
+        if (attachmentIds.length <= 0) return alert('Please select atleast one file to download');
         setIsLoading(true);
     };
 

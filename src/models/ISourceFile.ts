@@ -9,4 +9,5 @@ export interface ISourceFile {
     loadedDate: Date;
     hasError: boolean;
     isValidated: boolean;
+    lastAttchLinkedDt: Date;
 }

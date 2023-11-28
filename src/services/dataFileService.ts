@@ -25,9 +25,16 @@ export function dataFileService() {
             attachmentIds: attachmentIds
         });
     };
+
+    const getSourceFileHistory = async (sourceFileId: number) => {
+        return httpService.getJSON('/sourceFiles/loadHistory', {
+            sourceFileId: sourceFileId
+        });
+    };
     return {
         getSourceFiles,
         createSourceFiles,
-        downloadSourceFiles
+        downloadSourceFiles,
+        getSourceFileHistory
     };
 }
