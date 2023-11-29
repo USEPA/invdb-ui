@@ -1,6 +1,6 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
-import UploadDataFile from '@/components/DataFileUpload';
-import DataFileDisplay from '@/components/DataFileDisplay';
+import UploadDataFile from '@/components/dataFile/Upload';
+import DataFileDisplay from '@/components/dataFile/Display';
 
 export default function DataFile() {
     return (

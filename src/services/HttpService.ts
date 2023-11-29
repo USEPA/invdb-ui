@@ -10,9 +10,9 @@ export class HttpService {
         return response.data;
     }
 
-    public async post(url: string, body: any, headers: AxiosHeaders): Promise<any> {
+    public async post(url: string, body: any, headers?: AxiosHeaders): Promise<any> {
         const response = await axios.post(`${this.baseURL}${url}`, body, {
-            headers: headers ? headers : { 'Content-Type': 'application/json' }
+            headers: headers ? headers : { 'Content-Type': 'multipart/form-data' }
         });
         return response.data;
     }

@@ -10,20 +10,26 @@ import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui
 import { areDatesEqual, formatDate } from '@/utils/dateUtil';
 import DataTable from '@/components/DataTable';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
-import { FileDownload } from '../FileDownload';
+import { FileDownload } from '../../FileDownload';
+import CircularProgress from '@mui/material/CircularProgress';
+import { useState } from 'react';
+import DataFileRevert from '../Revert';
 
 export default function DataFileHistory({
     sourceFileId,
-    lastAttchLinkedDt,
+    attchLinkedDt,
     open,
     onClose
 }: {
     sourceFileId: number;
-    lastAttchLinkedDt: string;
+    attchLinkedDt: string;
     open: boolean;
     onClose: () => void;
 }) {
     const downloadAttachmentIds: number[] = [];
+    const [isRevert, setIsRevert] = useState(false);
+    const [revertAttachmentId, setRevertAttachmentId] = useState<number>();
+    const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState(attchLinkedDt);
     const label = { inputProps: { 'aria-label': 'Select Data File Attachment' } };
     const headers: GridColDef[] = [
         {
@@ -116,13 +122,13 @@ export default function DataFileHistory({
         alert('Not yet implemented');
     };
     const handleRevert = (attachmentId: number) => {
-        alert('Not yet implemented: ' + attachmentId);
+        setRevertAttachmentId(attachmentId);
+        setIsRevert(true);
     };
     const { isLoading, data } = useQuery({
         queryKey: ['dataFileAttachments', sourceFileId],
         queryFn: () => dataFileService().getSourceFileHistory(sourceFileId)
     });
-    if (isLoading) return <div>Loading...</div>;
     const sourceFileAttachments: ISourceFileAttachment[] = data
         ? (data as ISourceFileAttachment[])
         : [];
@@ -138,17 +144,33 @@ export default function DataFileHistory({
             >
                 <DialogTitle id="alert-dialog-title">Data File History</DialogTitle>
                 <DialogContent>
-                    <DataTable
-                        columns={headers}
-                        rows={sourceFileAttachments}
-                        rowIdColumn="attachmentId"
-                    />
-                    <FileDownload attachmentIds={downloadAttachmentIds} />
+                    {isLoading ? (
+                        <CircularProgress />
+                    ) : (
+                        <>
+                            <DataTable
+                                columns={headers}
+                                rows={sourceFileAttachments}
+                                rowIdColumn="attachmentId"
+                            />
+                            <FileDownload attachmentIds={downloadAttachmentIds} />
+                        </>
+                    )}
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={onClose}>Close</Button>
                 </DialogActions>
             </Dialog>
+            {isRevert && revertAttachmentId && (
+                <DataFileRevert
+                    attachmentId={revertAttachmentId}
+                    sourceFileId={sourceFileId}
+                    onRevertComplete={(sDate: string) => {
+                        setIsRevert(false);
+                        setLastAttchLinkedDt(sDate);
+                    }}
+                />
+            )}
         </>
     );
 }

@@ -6,10 +6,10 @@ import { useContext, useState } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/DataTable';
 import Checkbox from '@mui/material/Checkbox';
-import { FileDownload } from '../FileDownload';
+import { FileDownload } from '../../FileDownload';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
-import DataFileHistory from '../DataFileHistory';
+import DataFileHistory from '../History';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
@@ -126,6 +126,7 @@ export default function DataFileDisplay() {
         setLastAttchLinkedDt(lastAttchLinkedDt);
         setHistoryDialogOpen(true);
     };
+    const [key, setKey] = useState(0);
     const { isLoading, data } = useQuery({
         queryKey: ['sourceFiles', context.usecase.id, context.year],
         queryFn: () => dataFileService().getSourceFiles(context.usecase.id, context.year)
@@ -139,7 +140,7 @@ export default function DataFileDisplay() {
             {isHistoryDialogOpen && sourceFileId && lastAttchLinkedDt && (
                 <DataFileHistory
                     sourceFileId={sourceFileId}
-                    lastAttchLinkedDt={lastAttchLinkedDt}
+                    attchLinkedDt={lastAttchLinkedDt}
                     open={isHistoryDialogOpen}
                     onClose={() => setHistoryDialogOpen(false)}
                 />

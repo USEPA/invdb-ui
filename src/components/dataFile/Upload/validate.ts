@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { readExcelCell } from '../FileUpload/readExcelCellData';
+import { readExcelCell } from '../../FileUpload/readExcelCellData';
 import { Error } from '@/models/FileError';
 import { ISourceName } from '@/models/ISourceName';
 

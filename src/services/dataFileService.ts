@@ -1,5 +1,4 @@
 import { HttpService } from './HttpService';
-import { AxiosHeaders } from 'axios';
 
 export function dataFileService() {
     const httpService = new HttpService();
@@ -11,13 +10,7 @@ export function dataFileService() {
     };
 
     const createSourceFiles = async (formData: FormData) => {
-        return httpService.post(
-            '/sourceFiles/save',
-            formData,
-            new AxiosHeaders({
-                'Content-Type': 'multipart/form-data'
-            })
-        );
+        return httpService.post('/sourceFiles/save', formData);
     };
 
     const downloadSourceFiles = async (attachmentIds: number[]) => {
@@ -31,10 +24,17 @@ export function dataFileService() {
             sourceFileId: sourceFileId
         });
     };
+
+    const revertAttachment = async (attachmentId: number) => {
+        return httpService.post('/sourceFiles/revert', {
+            attachmentId: attachmentId
+        });
+    };
     return {
         getSourceFiles,
         createSourceFiles,
         downloadSourceFiles,
-        getSourceFileHistory
+        getSourceFileHistory,
+        revertAttachment
     };
 }
