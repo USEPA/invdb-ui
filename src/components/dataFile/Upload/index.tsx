@@ -1,5 +1,5 @@
 import { FileUpload } from '@/components/FileUpload';
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext } from 'react';
 import { validateDataFile } from './validate';
 import { FileError } from '@/models/FileError';
 import { checkFileSize } from '@/utils/checkFileSize';
@@ -14,13 +14,13 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import { ISourceName } from '@/models/ISourceName';
 import { dataFileService } from '@/services/dataFileService';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export default function DataFileUpload() {
     const context = useContext(YearUsecaseContext);
     const [fileErrors, setFileErrors] = useState<FileError[]>([]);
     const [openErrDialog, setOpenErrDialog] = useState(false);
     const [isDisabled, setDisabled] = useState(false);
-    const sourceNames: ISourceName[] = [];
     const [fileUpload, setFileUpload] = useState(false);
     const queryClient = useQueryClient();
     const { isLoading, data } = useQuery({
@@ -40,12 +40,9 @@ export default function DataFileUpload() {
             });
         }
     });
-    useEffect(() => {
-        if (!isLoading && data) {
-            sourceNames.splice(0);
-            sourceNames.push(...(data as ISourceName[]));
-        }
-    }, [isLoading, data]);
+    if (isLoading) return <div>Loading...</div>;
+    const sourceNames: ISourceName[] = data as ISourceName[];
+
     const handleDrop = async (files: File[]) => {
         setDisabled(true);
         const fileSizeError = checkFileSize(files);
@@ -60,7 +57,7 @@ export default function DataFileUpload() {
         for (let index = 0; index < files.length; index++) {
             // Process the uploaded files.
             const file: File = files[index];
-            const result = await validateDataFile(file, sourceNames);
+            const result = await validateDataFile(file, sourceNames, context.year);
             if (result.errors.length > 0) {
                 flErrs.push(new FileError(file.name, result.errors));
             } else {
@@ -73,6 +70,8 @@ export default function DataFileUpload() {
             formData.append('layer', context.usecase.id + '');
             formData.append('year', context.year + '');
             addSourceFiles.mutate(formData);
+        } else {
+            setDisabled(false);
         }
     };
     const handleClickFileErrors = () => {
@@ -83,7 +82,25 @@ export default function DataFileUpload() {
     };
     return (
         <>
-            <FileUpload onDrop={handleDrop} disabled={isDisabled} />
+            {isDisabled && (
+                <div
+                    style={{
+                        position: 'fixed',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        background: 'rgba(255, 255, 255, 0.7)',
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        zIndex: 9999
+                    }}
+                >
+                    <CircularProgress />
+                </div>
+            )}
+            <FileUpload onDrop={handleDrop} />
             {fileErrors.length > 0 && (
                 <Alert
                     severity="error"
@@ -103,10 +120,14 @@ export default function DataFileUpload() {
                     ) : (
                         <>
                             {addSourceFiles.isError ? (
-                                <div>An error occurred uploading one or more Data Files</div>
+                                <Alert severity="error" sx={{ width: '100%' }}>
+                                    Unknown internal error occurred uploading one or more Data Files
+                                </Alert>
                             ) : null}
                             {addSourceFiles.isSuccess ? (
-                                <div>Successfully uploaded one or more Data Files</div>
+                                <Alert severity="success" sx={{ width: '100%' }}>
+                                    Successfully uploaded one or more Data Files
+                                </Alert>
                             ) : null}
                         </>
                     )}
@@ -117,6 +138,8 @@ export default function DataFileUpload() {
                 onClose={handleClose}
                 scroll="paper"
                 aria-labelledby="alert-dialog-title"
+                maxWidth="md"
+                fullWidth
             >
                 <DialogTitle id="alert-dialog-title">File Errors</DialogTitle>
                 <DialogContent>
@@ -128,10 +151,7 @@ export default function DataFileUpload() {
                                 </b>
                                 <ul key={index}>
                                     {fe.errors.map((error, index1) => (
-                                        <li key={`${index1}loc`}>
-                                            {error.errorLoc && error.errorLoc + ': '}
-                                            {error.errorMsg}
-                                        </li>
+                                        <li key={`${index1}loc`}>{error}</li>
                                     ))}
                                 </ul>
                                 <br />

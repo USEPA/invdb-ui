@@ -2,7 +2,7 @@ import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
 import { dataFileService } from '@/services/dataFileService';
 import { useQuery } from '@tanstack/react-query';
-import { useContext, useState } from 'react';
+import { useContext, useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/DataTable';
 import Checkbox from '@mui/material/Checkbox';
@@ -18,8 +18,8 @@ export default function DataFileDisplay() {
     const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
     const [sourceFileId, setSourceFileId] = useState<number>();
     const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState<string>();
-    const downloadAttachmentIds: number[] = [];
-    const deleteSourceFileIds: number[] = [];
+    const downloadAttachmentIds = useRef<number[]>([]);
+    const deleteSourceFileIds = useRef<number[]>([]);
     const headers: GridColDef[] = [
         {
             field: 'key',
@@ -109,13 +109,13 @@ export default function DataFileDisplay() {
         const srcFileId = Number(str[0]);
         const attachmentId = Number(str[1]);
         if (event.target.checked) {
-            downloadAttachmentIds.push(attachmentId);
-            deleteSourceFileIds.push(srcFileId);
+            downloadAttachmentIds.current.push(attachmentId);
+            deleteSourceFileIds.current.push(srcFileId);
         } else {
-            const index = downloadAttachmentIds.findIndex((a) => a === attachmentId);
-            if (index > 0) downloadAttachmentIds.splice(index, 1);
-            const srcIndex = deleteSourceFileIds.findIndex((a) => a === srcFileId);
-            if (index > 0) deleteSourceFileIds.splice(srcIndex, 1);
+            const index = downloadAttachmentIds.current.findIndex((a) => a === attachmentId);
+            if (index > 0) downloadAttachmentIds.current.splice(index, 1);
+            const srcIndex = deleteSourceFileIds.current.findIndex((a) => a === srcFileId);
+            if (index > 0) deleteSourceFileIds.current.splice(srcIndex, 1);
         }
     };
     const handleViewError = () => {
@@ -126,7 +126,6 @@ export default function DataFileDisplay() {
         setLastAttchLinkedDt(lastAttchLinkedDt);
         setHistoryDialogOpen(true);
     };
-    const [key, setKey] = useState(0);
     const { isLoading, data } = useQuery({
         queryKey: ['sourceFiles', context.usecase.id, context.year],
         queryFn: () => dataFileService().getSourceFiles(context.usecase.id, context.year)
@@ -136,7 +135,7 @@ export default function DataFileDisplay() {
     return (
         <>
             <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
-            <FileDownload attachmentIds={downloadAttachmentIds} />
+            <FileDownload attachmentIds={downloadAttachmentIds.current} />
             {isHistoryDialogOpen && sourceFileId && lastAttchLinkedDt && (
                 <DataFileHistory
                     sourceFileId={sourceFileId}

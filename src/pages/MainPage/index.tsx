@@ -15,13 +15,13 @@ import {
     ToggleButtonGroup
 } from '@mui/material';
 import YearDialog from '@/components/YearDialog';
-import { pageDetails } from '@/constants/pageDetails';
+import { PAGE_DETAILS } from '@/constants/PageDetails';
 import { MainMenu } from '@/components/MainMenu';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 
 export default function MainPage() {
     const location = useLocation();
-    const page = pageDetails.find((p) => p.path === location.pathname);
+    const page = PAGE_DETAILS.find((p) => p.path === location.pathname);
     const [usecase, setUsecase] = useState({} as ILayer);
     const [defaultYear, setDefaultYear] = useState<number>(0);
     const [year, setYear] = useState<number>(0);

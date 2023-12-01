@@ -1,6 +1,6 @@
 import { IPageDetails } from '@/models/IPageDetails';
 
-export const pageDetails: IPageDetails[] = [
+export const PAGE_DETAILS: IPageDetails[] = [
     {
         path: '/',
         details: {

@@ -4,10 +4,10 @@ import { Typography } from '@mui/material';
 
 export function FileUpload({
     onDrop,
-    disabled
+    disabled = false
 }: {
     onDrop: (files: File[]) => void;
-    disabled: boolean;
+    disabled?: boolean;
 }) {
     const onDropCallback = useCallback(
         (acceptedFiles: File[]) => {
