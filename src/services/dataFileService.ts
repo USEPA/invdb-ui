@@ -30,11 +30,18 @@ export function dataFileService() {
             attachmentId: attachmentId
         });
     };
+
+    const getErrorLogs = async (attachmentId: number) => {
+        return httpService.getJSON('/sourceFiles/loadErrorLogs', {
+            attachmentId: attachmentId
+        });
+    };
     return {
         getSourceFiles,
         createSourceFiles,
         downloadSourceFiles,
         getSourceFileHistory,
-        revertAttachment
+        revertAttachment,
+        getErrorLogs
     };
 }

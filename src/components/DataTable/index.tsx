@@ -15,6 +15,9 @@ export default function DataTable({
         pageSize: 10,
         page: 0
     });
+    if (rows.length === 0) {
+        return <div>No data available</div>;
+    }
     return (
         <div style={{ height: 400, width: '100%' }}>
             <DataGrid

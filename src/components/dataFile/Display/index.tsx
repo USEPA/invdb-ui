@@ -10,16 +10,19 @@ import { FileDownload } from '../../FileDownload';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
 import DataFileHistory from '../History';
+import DataFileErrorLog from '../ErrorLog';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
 export default function DataFileDisplay() {
     const context = useContext(YearUsecaseContext);
     const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
+    const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const [sourceFileId, setSourceFileId] = useState<number>();
     const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState<string>();
     const downloadAttachmentIds = useRef<number[]>([]);
     const deleteSourceFileIds = useRef<number[]>([]);
+    const errorLogAttachmentId = useRef<number>(0);
     const headers: GridColDef[] = [
         {
             field: 'key',
@@ -65,7 +68,7 @@ export default function DataFileDisplay() {
                     {params.value && (
                         <Button
                             variant="text"
-                            onClick={handleViewError}
+                            onClick={() => handleViewError(params.row.attachmentId)}
                             style={{ textTransform: 'none' }}
                         >
                             View Errors
@@ -118,8 +121,9 @@ export default function DataFileDisplay() {
             if (index > 0) deleteSourceFileIds.current.splice(srcIndex, 1);
         }
     };
-    const handleViewError = () => {
-        alert('Not yet implemented');
+    const handleViewError = (attachmentId: number) => {
+        errorLogAttachmentId.current = attachmentId;
+        setErrorDialogOpen(true);
     };
     const handleViewHistory = (srcFileId: number, lastAttchLinkedDt: string) => {
         setSourceFileId(srcFileId);
@@ -142,6 +146,13 @@ export default function DataFileDisplay() {
                     attchLinkedDt={lastAttchLinkedDt}
                     open={isHistoryDialogOpen}
                     onClose={() => setHistoryDialogOpen(false)}
+                />
+            )}
+            {isErrorDialogOpen && (
+                <DataFileErrorLog
+                    attachmentId={errorLogAttachmentId.current}
+                    open={isErrorDialogOpen}
+                    onClose={() => setErrorDialogOpen(false)}
                 />
             )}
         </>

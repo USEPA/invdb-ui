@@ -1,8 +1,11 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
 import UploadDataFile from '@/components/dataFile/Upload';
 import DataFileDisplay from '@/components/dataFile/Display';
+import { YearUsecaseContext } from '@/context/YearUsecaseContext';
+import { useContext } from 'react';
 
 export default function DataFile() {
+    const context = useContext(YearUsecaseContext);
     return (
         <>
             <Grid container spacing={2}>
@@ -11,7 +14,7 @@ export default function DataFile() {
                         <Card>
                             <CardContent>
                                 <h4>Upload Data Files</h4>
-                                <UploadDataFile />
+                                <UploadDataFile key={context.usecase.name + '::' + context.year} />
                             </CardContent>
                         </Card>
                     </Box>
