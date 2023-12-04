@@ -10,7 +10,7 @@ export default function DataTable({
     rows: any[];
     rowIdColumn: string;
 }) {
-    const getRowId = (row) => row[rowIdColumn];
+    const getRowId = (row: any) => row[rowIdColumn];
     const [paginationModel] = useState({
         pageSize: 10,
         page: 0
