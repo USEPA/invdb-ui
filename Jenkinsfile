@@ -89,7 +89,7 @@ node {
 			sh 'sed -i \'s|http://localhost:8080|https://ghg-test.saic.com|g\' .env'
 			sh 'npm install'
 			sh 'rm -rf build'
-			sh 'npx vite build'
+			sh 'npm run build'
 		}
 		stage('docker-build-deploy') {
 			try {

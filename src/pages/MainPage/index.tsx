@@ -38,7 +38,7 @@ export default function MainPage() {
         setDefaultYear(usecase.defaultYear);
         setYear(usecase.defaultYear);
     };
-    const handleUsecaseChange = (e: React.MouseEvent, newUsecase: ILayer) => {
+    const handleUsecaseChange = (_e: React.MouseEvent, newUsecase: ILayer) => {
         setYearUsecase(newUsecase);
     };
 

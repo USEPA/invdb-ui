@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
     const [anchorEl, setAnchorEl] = useState(null);
-    const handleClick = (event) => {
+    const handleClick = (event: any) => {
         setAnchorEl(event.currentTarget);
     };
     const handleClose = () => {

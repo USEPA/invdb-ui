@@ -17,7 +17,7 @@ interface YearDialogProps {
 }
 
 export default function YearDialog(props: YearDialogProps) {
-    const selectedYear: IPublicationYear = {};
+    const selectedYear : IPublicationYear = {} as IPublicationYear;
     const handleSelectYear = (value: IDimPublicationYear) => {
         selectedYear.pubYearId = value.pubYearId;
         selectedYear.pubYear = value.pubYear;
