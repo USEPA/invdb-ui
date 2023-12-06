@@ -28,7 +28,7 @@ services:
                 - traefik.backend.healthcheck.path=/invdb-ui
                 - traefik.backend.healthcheck.interval=3s
         ports:
-            - "8680:80"
+            - "6680:80"
         networks:
             - eggrt
 networks:
