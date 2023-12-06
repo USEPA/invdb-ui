@@ -1,0 +1,31 @@
+import { IPageDetails } from '@/models/IPageDetails';
+
+export const PAGE_DETAILS: IPageDetails[] = [
+    {
+        path: '/',
+        details: {
+            title: 'Home',
+            description: `<p>
+        Welcome to the GHG Inventory Data Application. Select from the Main Menu
+        below. <br />
+        <br />
+        Note, the Year & Use Case box to the left will always show which year and
+        use case you are currently viewing and/or working in. You can change year
+        and/or use case by clicking the "Change" link.
+    </p>`
+        }
+    },
+    {
+        path: '/dataFile',
+        details: {
+            title: 'Data Files',
+            description: ` <p>
+            Data files are checked for errors when uploaded below. If any errors are
+            detected a View Errors link will appear in the table for that data file.
+            <br />
+            <br />
+            More instructions...
+        </p>`
+        }
+    }
+];
