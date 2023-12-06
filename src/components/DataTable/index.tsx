@@ -1,5 +1,4 @@
-import { DataGrid, GridColDef } from '@mui/x-data-grid';
-import { useState } from 'react';
+import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
 
 export default function DataTable({
     columns,
@@ -11,20 +10,20 @@ export default function DataTable({
     rowIdColumn: string;
 }) {
     const getRowId = (row: any) => row[rowIdColumn];
-    const [paginationModel] = useState({
-        pageSize: 10,
-        page: 0
-    });
     if (rows.length === 0) {
         return <div>No data available</div>;
     }
     return (
-        <div style={{ height: 400, width: '100%' }}>
+        <div style={{ height: 370, width: '100%' }}>
             <DataGrid
-                paginationModel={paginationModel}
+                initialState={{
+                    pagination: { paginationModel: { pageSize: 5 } }
+                }}
                 columns={columns}
                 rows={rows}
                 getRowId={getRowId}
+                pageSizeOptions={[5, 10, 25]}
+                slots={{ toolbar: GridToolbar }}
             />
         </div>
     );
