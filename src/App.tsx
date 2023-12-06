@@ -22,7 +22,6 @@ export default function App() {
             <Header />
             <QueryClientProvider client={queryClient}>
                 <RouterProvider router={router} />
-                <ReactQueryDevtools initialIsOpen={false} />
             </QueryClientProvider>
             <Footer />
         </Container>
