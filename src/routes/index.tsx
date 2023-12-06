@@ -6,7 +6,7 @@ import NotImplemented from '@/pages/NotImplemented';
 
 const router = createBrowserRouter([
     {
-        path: '/',
+        path: '/invdb-ui/',
         element: <MainPage />,
         children: [
             {
