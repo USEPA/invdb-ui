@@ -1,45 +1,36 @@
 version: "3.7"
 services:
-  invdb-ui:
-    image: 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}
-#    logging:
-#      driver: fluentd
-#      options:
-#        tag: ry2020
-    deploy:
-      resources:
-        limits:
-          cpus: '1.0'
-          memory: 2g
-      restart_policy:
-        condition: any
-        max_attempts: 3
-        window: 5m
-      mode: replicated
-      replicas: 2
-      placement:
-        constraints:
-          - node.hostname == ghg-test
-      update_config:
-        order: start-first
-        parallelism: 1
-        delay: 5m
-      labels:
-        - traefik.enable=true
-        - traefik.docker.network=eggrt
-        - traefik.port=80
-#        - traefik.frontend.headers.referrerPolicy=origin
-        - traefik.frontend.rule=PathPrefix:/invdb-ui
-        - traefik.backend.healthcheck.path=/invdb-ui
-        - traefik.backend.healthcheck.interval=3s
-#    healthcheck:
-#      test: curl --fail -s http://localhost:8080/ghg-ry2023/login.do
-#      interval: 2m
-#      timeout: 30s
-#      start_period: 2m
-#      retries: 5
-    networks:
-      - eggrt
+    invdb-ui:
+        image: 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}
+        deploy:
+            resources:
+                limits:
+                    cpus: '1.0'
+                    memory: 2g
+            restart_policy:
+                condition: any
+                max_attempts: 3
+                window: 5m
+            mode: replicated
+            replicas: 1
+            placement:
+                constraints:
+                    - node.hostname == ghg-test
+            update_config:
+                order: start-first
+                parallelism: 1
+                delay: 5m
+            labels:
+                - traefik.enable=true
+                - traefik.docker.network=eggrt
+                - traefik.port=80
+                - traefik.frontend.rule=PathPrefix:/invdb-ui
+                - traefik.backend.healthcheck.path=/invdb-ui
+                - traefik.backend.healthcheck.interval=3s
+        ports:
+            - "6680:80"
+        networks:
+            - eggrt
 networks:
-  eggrt:
-    external: true
+    eggrt:
+        external: true
