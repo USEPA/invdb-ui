@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:staging": "tsc && vite build --mode staging --base /invdb-ui/ --outDir ./invdb-ui",
-    "build:uat": "tsc && vite build --mode uat --base /invdb-ui/ --outDir ./invdb-ui",
-    "build:production": "tsc && vite build --mode production --base /invdb-ui/ --outDir ./invdb-ui",
+    "build:staging": "tsc && vite build --mode staging --base /invdb-ui/",
+    "build:uat": "tsc && vite build --mode uat --base /invdb-ui/",
+    "build:production": "tsc && vite build --mode production --base /invdb-ui/",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
