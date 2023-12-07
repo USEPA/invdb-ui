@@ -25,12 +25,12 @@ export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
                 </MenuItem>
                 <Divider />
                 <MenuItem>
-                    <Link to="/dataFile" onClick={handleClose}>
+                    <Link to="dataFile" onClick={handleClose}>
                         Data Files
                     </Link>
                 </MenuItem>
                 <MenuItem>
-                    <Link to="/notImplemented" onClick={handleClose}>
+                    <Link to="notImplemented" onClick={handleClose}>
                         Reports
                     </Link>
                 </MenuItem>

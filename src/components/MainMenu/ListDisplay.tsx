@@ -21,12 +21,12 @@ export function ListDisplay() {
                 <List>
                     <ListItemButton>
                         <ListItemText>
-                            <Link to="/dataFile">Data Files</Link>
+                            <Link to="dataFile">Data Files</Link>
                         </ListItemText>
                     </ListItemButton>
                     <ListItemButton>
                         <ListItemText>
-                            <Link to="/notImplemented">Reports</Link>
+                            <Link to="notImplemented">Reports</Link>
                         </ListItemText>
                     </ListItemButton>
                     <ListItemButton onClick={() => handleItemClick(1)}>
