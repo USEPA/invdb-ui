@@ -105,15 +105,17 @@ export default function MainPage() {
                                             exclusive
                                             onChange={handleUsecaseChange}
                                         >
-                                            {data?.map((layer: ILayer) => (
-                                                <ToggleButton
-                                                    value={layer}
-                                                    key={layer.id}
-                                                    aria-label={layer.displayName}
-                                                >
-                                                    {layer.displayName}
-                                                </ToggleButton>
-                                            ))}
+                                            {data &&
+                                                Array.isArray(data) &&
+                                                data.map((layer: ILayer) => (
+                                                    <ToggleButton
+                                                        value={layer}
+                                                        key={layer.id}
+                                                        aria-label={layer.displayName}
+                                                    >
+                                                        {layer.displayName}
+                                                    </ToggleButton>
+                                                ))}
                                         </ToggleButtonGroup>
                                     </Grid>
                                 </Grid>
