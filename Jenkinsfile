@@ -86,10 +86,10 @@ node {
 					branch: 'develop'
 		}
 		stage('minify') {
-			sh 'sed -i \'s|http://localhost:8080|https://ghg-test.saic.com|g\' .env'
+			//sh 'sed -i \'s|http://localhost:8080|https://ghg-test.saic.com|g\' .env'
 			sh 'npm install'
 			sh 'rm -rf build'
-			sh 'npm run build'
+			sh 'npm run build:staging'
 		}
 		stage('docker-build-deploy') {
 			try {
