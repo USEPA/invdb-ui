@@ -44,7 +44,7 @@ export default function MainPage() {
 
     // get current year from data
     useEffect(() => {
-        if (!isLoading && data) {
+        if (!isLoading && data && Array.isArray(data)) {
             const stLayer = data?.find((l: ILayer) => l.name === 'state');
             if (stLayer) {
                 setYearUsecase(stLayer);
