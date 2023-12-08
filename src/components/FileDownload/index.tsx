@@ -10,7 +10,7 @@ import { MdDownload } from 'react-icons/md';
 export function FileDownload({ attachmentIds }: { attachmentIds: number[] }) {
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
-    const { data, refetch } = useQuery({
+    const { refetch } = useQuery({
         queryKey: ['sourceFileAttachments', attachmentIds],
         queryFn: () => dataFileService().downloadSourceFiles(attachmentIds),
         enabled: false
@@ -23,19 +23,20 @@ export function FileDownload({ attachmentIds }: { attachmentIds: number[] }) {
 
     useEffect(() => {
         if (isLoading) {
-            const fetchDataAndUpdateState = async () => {
+            const fetchDataAndUpdateState = () => {
                 try {
-                    await refetch();
-                    // Create a link and trigger the download
-                    const url = window.URL.createObjectURL(
-                        new Blob([data], { type: 'application/zip' })
-                    );
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.setAttribute('download', 'dataFiles.zip');
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
+                    refetch().then((res) => {
+                        // Create a link and trigger the download
+                        const url = window.URL.createObjectURL(
+                            new Blob([res.data], { type: 'application/zip' })
+                        );
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.setAttribute('download', 'dataFiles.zip');
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    });
                 } catch (error) {
                     setIsError(true);
                     console.error('Error fectching data:', error);

@@ -1,12 +1,12 @@
 import Home from '@/pages/Home';
-import { createBrowserRouter } from 'react-router-dom';
+import { RouteObject, createBrowserRouter } from 'react-router-dom';
 import DataFile from '@/pages/DataFile';
 import MainPage from '@/pages/MainPage';
 import NotImplemented from '@/pages/NotImplemented';
 
-const router = createBrowserRouter([
+const routes: RouteObject[] = [
     {
-        path: '/invdb-ui/',
+        path: '/',
         element: <MainPage />,
         children: [
             {
@@ -23,6 +23,9 @@ const router = createBrowserRouter([
             }
         ]
     }
-]);
+];
+const router = createBrowserRouter(routes, {
+    basename: '/invdb-ui'
+});
 
 export default router;
