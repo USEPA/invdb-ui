@@ -152,11 +152,11 @@ export default function MainPage() {
             />
             <br />
             <br />
-            {year && usecase && (
-                <YearUsecaseContext.Provider value={{ year: year, usecase: usecase }}>
-                    <Outlet />
-                </YearUsecaseContext.Provider>
-            )}
+            {/* {year && usecase && ( */}
+            <YearUsecaseContext.Provider value={{ year: year, usecase: usecase }}>
+                <Outlet />
+            </YearUsecaseContext.Provider>
+            {/* )} */}
         </>
     );
 }
