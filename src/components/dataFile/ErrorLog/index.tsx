@@ -9,16 +9,18 @@ import { GridColDef } from '@mui/x-data-grid';
 import DataTable from '@/components/DataTable';
 import CircularProgress from '@mui/material/CircularProgress';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
+import { ISourceFile } from '@/models/ISourceFile';
 
 export default function DataFileErrorLog({
-    attachmentId,
+    sourceFile,
     open,
     onClose
 }: {
-    attachmentId: number;
+    sourceFile: ISourceFile;
     open: boolean;
     onClose: () => void;
 }) {
+    const attachmentId = sourceFile.attachmentId;
     const headers: GridColDef[] = [
         {
             field: 'fieldName',
@@ -58,6 +60,7 @@ export default function DataFileErrorLog({
                                 columns={headers}
                                 rows={sourceFileErrorLogs}
                                 rowIdColumn="logId"
+                                loading={isLoading}
                             />
                         </>
                     )}

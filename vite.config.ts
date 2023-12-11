@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    base: '/invdb-ui/',
+    base: '/invdb-ui',
     plugins: [react()],
     resolve: {
         alias: {

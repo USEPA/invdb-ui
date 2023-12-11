@@ -22,7 +22,7 @@ export default function DataFileDisplay() {
     const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState<string>();
     const downloadAttachmentIds = useRef<number[]>([]);
     const deleteSourceFileIds = useRef<number[]>([]);
-    const errorLogAttachmentId = useRef<number>(0);
+    const errorLogSourceFile = useRef<ISourceFile>();
     const headers: GridColDef[] = [
         {
             field: 'key',
@@ -68,7 +68,7 @@ export default function DataFileDisplay() {
                     {params.value && (
                         <Button
                             variant="text"
-                            onClick={() => handleViewError(params.row.attachmentId)}
+                            onClick={() => handleViewError(params.row)}
                             style={{ textTransform: 'none' }}
                         >
                             View Errors
@@ -121,8 +121,8 @@ export default function DataFileDisplay() {
             if (index > 0) deleteSourceFileIds.current.splice(srcIndex, 1);
         }
     };
-    const handleViewError = (attachmentId: number) => {
-        errorLogAttachmentId.current = attachmentId;
+    const handleViewError = (sourceFile: ISourceFile) => {
+        errorLogSourceFile.current = sourceFile;
         setErrorDialogOpen(true);
     };
     const handleViewHistory = (srcFileId: number, lastAttchLinkedDt: string) => {
@@ -148,9 +148,9 @@ export default function DataFileDisplay() {
                     onClose={() => setHistoryDialogOpen(false)}
                 />
             )}
-            {isErrorDialogOpen && (
+            {isErrorDialogOpen && errorLogSourceFile.current && (
                 <DataFileErrorLog
-                    attachmentId={errorLogAttachmentId.current}
+                    sourceFile={errorLogSourceFile.current}
                     open={isErrorDialogOpen}
                     onClose={() => setErrorDialogOpen(false)}
                 />
