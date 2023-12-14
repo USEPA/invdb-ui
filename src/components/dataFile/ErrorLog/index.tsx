@@ -7,9 +7,12 @@ import { useQuery } from '@tanstack/react-query';
 import { dataFileService } from '@/services/dataFileService';
 import { GridColDef } from '@mui/x-data-grid';
 import DataTable from '@/components/DataTable';
-import CircularProgress from '@mui/material/CircularProgress';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
 import { ISourceFile } from '@/models/ISourceFile';
+import DataFileSummary from '../Summary';
+import Export from '@/components/Export';
+import { YearUsecaseContext } from '@/context/YearUsecaseContext';
+import { useContext } from 'react';
 
 export default function DataFileErrorLog({
     sourceFile,
@@ -20,6 +23,7 @@ export default function DataFileErrorLog({
     open: boolean;
     onClose: () => void;
 }) {
+    const context = useContext(YearUsecaseContext);
     const attachmentId = sourceFile.attachmentId;
     const headers: GridColDef[] = [
         {
@@ -40,6 +44,13 @@ export default function DataFileErrorLog({
         queryFn: () => dataFileService().getErrorLogs(attachmentId)
     });
     const sourceFileErrorLogs: ISourceFileErrorLog[] = data ? (data as ISourceFileErrorLog[]) : [];
+    const summaryInfo = [
+        ['Source Name:', sourceFile.sourceName],
+        ['File Name:', sourceFile.attachmentName],
+        ['Date Uploaded:', sourceFile.loadedDate],
+        ['Pub Year:', context.year],
+        ['Layer:', context.usecase.displayName]
+    ];
     return (
         <>
             <Dialog
@@ -52,20 +63,26 @@ export default function DataFileErrorLog({
             >
                 <DialogTitle id="alert-dialog-title">Data File Load Errors</DialogTitle>
                 <DialogContent>
-                    {isLoading ? (
-                        <CircularProgress />
-                    ) : (
-                        <>
-                            <DataTable
-                                columns={headers}
-                                rows={sourceFileErrorLogs}
-                                rowIdColumn="logId"
-                                loading={isLoading}
-                            />
-                        </>
-                    )}
+                    <DataFileSummary
+                        sourceFile={sourceFile}
+                        year={context.year}
+                        layer={context.usecase.displayName}
+                    />
+                    <br />
+                    <br />
+                    <DataTable
+                        columns={headers}
+                        rows={sourceFileErrorLogs}
+                        rowIdColumn="logId"
+                        loading={isLoading}
+                    />
                 </DialogContent>
                 <DialogActions>
+                    <Export
+                        summaryInfo={summaryInfo}
+                        data={sourceFileErrorLogs}
+                        exportFilename="Error Logs"
+                    />
                     <Button onClick={onClose}>Close</Button>
                 </DialogActions>
             </Dialog>

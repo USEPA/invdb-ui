@@ -18,11 +18,10 @@ export default function DataFileDisplay() {
     const context = useContext(YearUsecaseContext);
     const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
-    const [sourceFileId, setSourceFileId] = useState<number>();
-    const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState<string>();
     const downloadAttachmentIds = useRef<number[]>([]);
     const deleteSourceFileIds = useRef<number[]>([]);
     const errorLogSourceFile = useRef<ISourceFile>();
+    const historySourceFile = useRef<ISourceFile>();
     const headers: GridColDef[] = [
         {
             field: 'key',
@@ -96,9 +95,7 @@ export default function DataFileDisplay() {
             renderCell: (params: GridRenderCellParams) => (
                 <Button
                     variant="text"
-                    onClick={() =>
-                        handleViewHistory(params.row.sourceFileId, params.row.lastAttchLinkedDt)
-                    }
+                    onClick={() => handleViewHistory(params.row)}
                     style={{ textTransform: 'none', paddingLeft: '0px' }}
                 >
                     View
@@ -125,9 +122,8 @@ export default function DataFileDisplay() {
         errorLogSourceFile.current = sourceFile;
         setErrorDialogOpen(true);
     };
-    const handleViewHistory = (srcFileId: number, lastAttchLinkedDt: string) => {
-        setSourceFileId(srcFileId);
-        setLastAttchLinkedDt(lastAttchLinkedDt);
+    const handleViewHistory = (sourceFile: ISourceFile) => {
+        historySourceFile.current = sourceFile;
         setHistoryDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
@@ -140,10 +136,9 @@ export default function DataFileDisplay() {
         <>
             <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
             <FileDownload attachmentIds={downloadAttachmentIds.current} />
-            {isHistoryDialogOpen && sourceFileId && lastAttchLinkedDt && (
+            {isHistoryDialogOpen && historySourceFile.current && (
                 <DataFileHistory
-                    sourceFileId={sourceFileId}
-                    attchLinkedDt={lastAttchLinkedDt}
+                    sourceFile={historySourceFile.current}
                     open={isHistoryDialogOpen}
                     onClose={() => setHistoryDialogOpen(false)}
                 />

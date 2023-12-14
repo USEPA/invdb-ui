@@ -1,4 +1,4 @@
-import { DataGrid, GridColDef, GridToolbar } from '@mui/x-data-grid';
+import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import CircularProgress from '@mui/material/CircularProgress';
 
 export default function DataTable({
@@ -29,7 +29,6 @@ export default function DataTable({
                     rows={rows}
                     getRowId={getRowId}
                     pageSizeOptions={[5, 10, 25]}
-                    slots={{ toolbar: GridToolbar }}
                 />
             )}
         </div>

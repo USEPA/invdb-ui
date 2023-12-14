@@ -12,25 +12,31 @@ import DataTable from '@/components/DataTable';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
 import { FileDownload } from '../../FileDownload';
 import CircularProgress from '@mui/material/CircularProgress';
-import { useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import DataFileRevert from '../Revert';
+import DataFileSummary from '../Summary';
+import { ISourceFile } from '@/models/ISourceFile';
+import { YearUsecaseContext } from '@/context/YearUsecaseContext';
+import DataFileErrorLog from '../ErrorLog';
 
 export default function DataFileHistory({
-    sourceFileId,
-    attchLinkedDt,
+    sourceFile,
     open,
     onClose
 }: {
-    sourceFileId: number;
-    attchLinkedDt: string;
+    sourceFile: ISourceFile;
     open: boolean;
     onClose: () => void;
 }) {
+    const context = useContext(YearUsecaseContext);
+    const sourceFileId = sourceFile.sourceFileId;
+    const errorLogSourceFile = useRef<ISourceFile>();
     const downloadAttachmentIds: number[] = [];
     const [isRevert, setIsRevert] = useState(false);
     const [revertAttachmentId, setRevertAttachmentId] = useState<number>();
-    const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState(attchLinkedDt);
+    const [lastAttchLinkedDt, setLastAttchLinkedDt] = useState(sourceFile.lastAttchLinkedDt + '');
     const label = { inputProps: { 'aria-label': 'Select Data File Attachment' } };
+    const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const headers: GridColDef[] = [
         {
             field: 'key',
@@ -67,7 +73,7 @@ export default function DataFileHistory({
                     {params.value && (
                         <Button
                             variant="text"
-                            onClick={handleViewError}
+                            onClick={() => handleViewError(params.row)}
                             style={{ textTransform: 'none' }}
                         >
                             View
@@ -118,8 +124,9 @@ export default function DataFileHistory({
             if (index > 0) downloadAttachmentIds.splice(index, 1);
         }
     };
-    const handleViewError = () => {
-        alert('Not yet implemented');
+    const handleViewError = (sourceFile: ISourceFile) => {
+        errorLogSourceFile.current = sourceFile;
+        setErrorDialogOpen(true);
     };
     const handleRevert = (attachmentId: number) => {
         setRevertAttachmentId(attachmentId);
@@ -144,6 +151,13 @@ export default function DataFileHistory({
             >
                 <DialogTitle id="alert-dialog-title">Data File History</DialogTitle>
                 <DialogContent>
+                    <DataFileSummary
+                        sourceFile={sourceFile}
+                        year={context.year}
+                        layer={context.usecase.displayName}
+                    />
+                    <br />
+                    <br />
                     {isLoading ? (
                         <CircularProgress />
                     ) : (
@@ -169,6 +183,13 @@ export default function DataFileHistory({
                         setIsRevert(false);
                         setLastAttchLinkedDt(sDate);
                     }}
+                />
+            )}
+            {isErrorDialogOpen && errorLogSourceFile.current && (
+                <DataFileErrorLog
+                    sourceFile={errorLogSourceFile.current}
+                    open={isErrorDialogOpen}
+                    onClose={() => setErrorDialogOpen(false)}
                 />
             )}
         </>
