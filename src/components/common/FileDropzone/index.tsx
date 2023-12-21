@@ -2,7 +2,7 @@ import { useDropzone } from 'react-dropzone';
 import { useCallback } from 'react';
 import { Typography } from '@mui/material';
 
-export function FileUpload({
+export function FileDropzone({
     onDrop,
     disabled = false
 }: {

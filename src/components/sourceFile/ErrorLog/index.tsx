@@ -4,17 +4,17 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import { useQuery } from '@tanstack/react-query';
-import { dataFileService } from '@/services/dataFileService';
+import { sourceFileService } from '@/services/sourceFileService';
 import { GridColDef } from '@mui/x-data-grid';
-import DataTable from '@/components/DataTable';
+import DataTable from '@/components/common/DataTable';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
 import { ISourceFile } from '@/models/ISourceFile';
-import DataFileSummary from '../Summary';
-import Export from '@/components/Export';
+import SourceFileSummary from '../Summary';
+import Export from '@/components/common/Export';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
 
-export default function DataFileErrorLog({
+export default function SourceFileErrorLog({
     sourceFile,
     open,
     onClose
@@ -40,8 +40,8 @@ export default function DataFileErrorLog({
         { field: 'explanation', headerName: 'Explanation', flex: 1 }
     ];
     const { isLoading, data } = useQuery({
-        queryKey: ['dataFileErrors', attachmentId],
-        queryFn: () => dataFileService().getErrorLogs(attachmentId)
+        queryKey: ['sourceFileErrors', attachmentId],
+        queryFn: () => sourceFileService().getErrorLogs(attachmentId)
     });
     const sourceFileErrorLogs: ISourceFileErrorLog[] = data ? (data as ISourceFileErrorLog[]) : [];
     const summaryInfo = [
@@ -63,7 +63,7 @@ export default function DataFileErrorLog({
             >
                 <DialogTitle id="alert-dialog-title">Data File Load Errors</DialogTitle>
                 <DialogContent>
-                    <DataFileSummary
+                    <SourceFileSummary
                         sourceFile={sourceFile}
                         year={context.year}
                         layer={context.usecase.displayName}

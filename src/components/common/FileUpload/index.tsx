@@ -1,6 +1,6 @@
-import { FileUpload } from '@/components/FileUpload';
+import { FileDropzone } from '@/components/common/FileDropzone';
 import { useState, useContext } from 'react';
-import { validateDataFile } from './validate';
+import { validateSourceFile } from './validateSourceFile';
 import { FileError } from '@/models/FileError';
 import { checkFileSize } from '@/utils/checkFileSize';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,10 +13,11 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import { ISourceName } from '@/models/ISourceName';
-import { dataFileService } from '@/services/dataFileService';
+import { sourceFileService } from '@/services/sourceFileService';
 import CircularProgress from '@mui/material/CircularProgress';
+import { validateReport } from './validateReport';
 
-export default function DataFileUpload() {
+export default function FileUpload({ fileType }: { fileType: 'sourcefile' | 'report' }) {
     const context = useContext(YearUsecaseContext);
     const [fileErrors, setFileErrors] = useState<FileError[]>([]);
     const [openErrDialog, setOpenErrDialog] = useState(false);
@@ -27,16 +28,29 @@ export default function DataFileUpload() {
         queryKey: ['sourceNames', context.usecase.id],
         queryFn: () => dimService().getSourceNamesByLayer(context.usecase.id)
     });
-    const addSourceFiles = useMutation({
+    let queryKeyName = '';
+    const addFiles = useMutation({
         mutationFn: async (formData: FormData) => {
-            const resp = await dataFileService().createSourceFiles(formData);
+            let resp;
+            switch (fileType) {
+                case 'sourcefile':
+                    queryKeyName = 'sourceFiles';
+                    resp = await sourceFileService().createSourceFiles(formData);
+                    break;
+                case 'report':
+                    queryKeyName = 'reports';
+                    resp = await new Promise((resolve) => setTimeout(resolve, 10000));
+            }
             setDisabled(false);
             return resp;
             //await new Promise((resolve) => setTimeout(resolve, 10000));
         },
+        onError: () => {
+            setDisabled(false);
+        },
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: ['sourceFiles', context.usecase.id, context.year]
+                queryKey: [queryKeyName, context.usecase.id, context.year]
             });
         }
     });
@@ -45,6 +59,7 @@ export default function DataFileUpload() {
 
     const handleDrop = async (files: File[]) => {
         setDisabled(true);
+        addFiles.reset();
         const fileSizeError = checkFileSize(files);
         if (fileSizeError) {
             alert(fileSizeError);
@@ -57,9 +72,16 @@ export default function DataFileUpload() {
         for (let index = 0; index < files.length; index++) {
             // Process the uploaded files.
             const file: File = files[index];
-            const result = await validateDataFile(file, sourceNames, context.year);
-            if (result.errors.length > 0) {
-                flErrs.push(new FileError(file.name, result.errors));
+            let errors = [];
+            switch (fileType) {
+                case 'sourcefile':
+                    errors = await validateSourceFile(file, sourceNames, context.year);
+                    break;
+                case 'report':
+                    errors = await validateReport(file, sourceNames, context.year);
+            }
+            if (errors.length > 0) {
+                flErrs.push(new FileError(file.name, errors));
             } else {
                 setFileUpload(true);
                 formData.append('files', file);
@@ -69,7 +91,7 @@ export default function DataFileUpload() {
         if (formData.has('files')) {
             formData.append('layer', context.usecase.id + '');
             formData.append('year', context.year + '');
-            addSourceFiles.mutate(formData);
+            addFiles.mutate(formData);
         } else {
             setDisabled(false);
         }
@@ -100,7 +122,7 @@ export default function DataFileUpload() {
                     <CircularProgress />
                 </div>
             )}
-            <FileUpload onDrop={handleDrop} />
+            <FileDropzone onDrop={handleDrop} />
             {fileErrors.length > 0 && (
                 <Alert
                     severity="error"
@@ -115,16 +137,16 @@ export default function DataFileUpload() {
             )}
             {fileUpload && (
                 <>
-                    {addSourceFiles.isLoading ? (
+                    {addFiles.isLoading ? (
                         <div>Uploading one or more Data Files...</div>
                     ) : (
                         <>
-                            {addSourceFiles.isError ? (
+                            {addFiles.isError ? (
                                 <Alert severity="error" sx={{ width: '100%' }}>
                                     Unknown internal error occurred uploading one or more Data Files
                                 </Alert>
                             ) : null}
-                            {addSourceFiles.isSuccess ? (
+                            {addFiles.isSuccess ? (
                                 <Alert severity="success" sx={{ width: '100%' }}>
                                     Successfully uploaded one or more Data Files
                                 </Alert>

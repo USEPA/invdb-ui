@@ -1,6 +1,6 @@
 import { HttpService } from './HttpService';
 
-export function dataFileService() {
+export function sourceFileService() {
     const httpService = new HttpService();
     const getSourceFiles = async (layerId: number, reportingYear: number) => {
         return httpService.getJSON('/sourceFiles/load', {

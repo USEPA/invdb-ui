@@ -1,10 +1,10 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
-import UploadDataFile from '@/components/dataFile/Upload';
-import DataFileDisplay from '@/components/dataFile/Display';
+import ReportDisplay from '@/components/report/Display';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
+import FileUpload from '@/components/common/FileUpload';
 
-export default function DataFile() {
+export default function Report() {
     const context = useContext(YearUsecaseContext);
     return (
         <>
@@ -13,8 +13,11 @@ export default function DataFile() {
                     <Box>
                         <Card>
                             <CardContent>
-                                <h4>Upload Data Files</h4>
-                                <UploadDataFile key={context.usecase.name + '::' + context.year} />
+                                <h4>Upload Reports</h4>
+                                <FileUpload
+                                    fileType="report"
+                                    key={context.usecase.name + '::' + context.year}
+                                />
                             </CardContent>
                         </Card>
                     </Box>
@@ -23,7 +26,7 @@ export default function DataFile() {
                     <Box>
                         <Card>
                             <CardContent>
-                                <h4>Process Data Files (ETL)</h4>
+                                <h4>Process Reports (ETL)</h4>
                             </CardContent>
                         </Card>
                     </Box>
@@ -32,8 +35,8 @@ export default function DataFile() {
                     <Box>
                         <Card>
                             <CardContent>
-                                <h4>Uploaded Data Files</h4>
-                                <DataFileDisplay />
+                                <h4>Reports</h4>
+                                <ReportDisplay />
                             </CardContent>
                         </Card>
                     </Box>

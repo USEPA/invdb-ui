@@ -13,7 +13,7 @@ export default function DataTable({
     loading?: boolean;
 }) {
     const getRowId = (row: any) => row[rowIdColumn];
-    if (rows.length === 0) {
+    if (!loading && rows.length === 0) {
         return <div>No data available</div>;
     }
     return (

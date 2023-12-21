@@ -1,4 +1,4 @@
-export const DATAFILE_HEADERS = [
+export const SOURCEFILE_HEADERS = [
     { name: 'Data Type', column: 'a' },
     { name: 'Sector', column: 'b' },
     { name: 'Subsector', column: 'c' },

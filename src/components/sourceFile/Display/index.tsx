@@ -1,20 +1,20 @@
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
-import { dataFileService } from '@/services/dataFileService';
+import { sourceFileService } from '@/services/sourceFileService';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
-import DataTable from '@/components/DataTable';
+import DataTable from '@/components/common/DataTable';
 import Checkbox from '@mui/material/Checkbox';
-import { FileDownload } from '../../FileDownload';
+import { FileDownload } from '@/components/common/FileDownload';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
-import DataFileHistory from '../History';
-import DataFileErrorLog from '../ErrorLog';
+import SourceFileHistory from '../History';
+import SourceFileErrorLog from '../ErrorLog';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
-export default function DataFileDisplay() {
+export default function SourceFileDisplay() {
     const context = useContext(YearUsecaseContext);
     const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
@@ -128,23 +128,23 @@ export default function DataFileDisplay() {
     };
     const { isLoading, data } = useQuery({
         queryKey: ['sourceFiles', context.usecase.id, context.year],
-        queryFn: () => dataFileService().getSourceFiles(context.usecase.id, context.year)
+        queryFn: () => sourceFileService().getSourceFiles(context.usecase.id, context.year)
     });
     if (isLoading) return <>Loading...</>;
     const sourceFiles: ISourceFile[] = data ? (data as ISourceFile[]) : [];
     return (
         <>
             <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
-            <FileDownload attachmentIds={downloadAttachmentIds.current} />
+            <FileDownload fileIds={downloadAttachmentIds.current} />
             {isHistoryDialogOpen && historySourceFile.current && (
-                <DataFileHistory
+                <SourceFileHistory
                     sourceFile={historySourceFile.current}
                     open={isHistoryDialogOpen}
                     onClose={() => setHistoryDialogOpen(false)}
                 />
             )}
             {isErrorDialogOpen && errorLogSourceFile.current && (
-                <DataFileErrorLog
+                <SourceFileErrorLog
                     sourceFile={errorLogSourceFile.current}
                     open={isErrorDialogOpen}
                     onClose={() => setErrorDialogOpen(false)}

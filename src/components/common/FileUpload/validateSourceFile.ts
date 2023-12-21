@@ -1,17 +1,16 @@
 import * as XLSX from 'xlsx';
-import { readExcelCell } from '../../FileUpload/readExcelCellData';
+import { readExcelCell } from '@/components/common/FileDropzone/readExcelCellData';
 import { ISourceName } from '@/models/ISourceName';
 import { ERROR_MESSAGES } from '@/constants/ErrorMessages';
-import { DATAFILE_HEADERS } from '@/constants/DatafileHeaders';
+import { SOURCEFILE_HEADERS } from '@/constants/SourceFileHeaders';
 
-export async function validateDataFile(
+export async function validateSourceFile(
     file: File,
     sourceNames: ISourceName[],
     year: number
-): Promise<{ errors: string[]; data: { [key: string]: number | string } }> {
+): Promise<string[]> {
     return new Promise((resolve) => {
         const errors: string[] = [];
-        let value: { [key: string]: number | string };
         const arrayBuffer = new FileReader();
         arrayBuffer.readAsArrayBuffer(file);
         arrayBuffer.onload = async (e) => {
@@ -34,7 +33,7 @@ export async function validateDataFile(
                     errors.push(ERROR_MESSAGES.INVALID_YEAR(cellYear, year));
                 }
                 // validate column headers
-                DATAFILE_HEADERS.forEach((header) => {
+                SOURCEFILE_HEADERS.forEach((header) => {
                     const value = readExcelCell(worksheet, `${header.column}16`) + '';
                     if (header.name !== value) {
                         errors.push(
@@ -43,10 +42,7 @@ export async function validateDataFile(
                     }
                 });
             }
-            resolve({
-                errors: errors,
-                data: value
-            });
+            resolve(errors);
         };
     });
 }

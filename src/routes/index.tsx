@@ -1,8 +1,9 @@
 import Home from '@/pages/Home';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
-import DataFile from '@/pages/DataFile';
+import SourceFile from '@/pages/SourceFile';
 import MainPage from '@/pages/MainPage';
 import NotImplemented from '@/pages/NotImplemented';
+import Report from '@/pages/Report';
 
 const routes: RouteObject[] = [
     {
@@ -15,7 +16,11 @@ const routes: RouteObject[] = [
             },
             {
                 path: 'dataFile',
-                element: <DataFile />
+                element: <SourceFile />
+            },
+            {
+                path: 'report',
+                element: <Report />
             },
             {
                 path: 'notImplemented',

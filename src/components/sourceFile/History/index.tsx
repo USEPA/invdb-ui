@@ -5,21 +5,20 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import { useQuery } from '@tanstack/react-query';
-import { dataFileService } from '@/services/dataFileService';
+import { sourceFileService } from '@/services/sourceFileService';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { areDatesEqual, formatDate } from '@/utils/dateUtil';
-import DataTable from '@/components/DataTable';
+import DataTable from '@/components/common/DataTable';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
-import { FileDownload } from '../../FileDownload';
-import CircularProgress from '@mui/material/CircularProgress';
+import { FileDownload } from '@/components/common/FileDownload';
 import { useContext, useRef, useState } from 'react';
-import DataFileRevert from '../Revert';
-import DataFileSummary from '../Summary';
+import SourceFileRevert from '../Revert';
+import SourceFileSummary from '../Summary';
 import { ISourceFile } from '@/models/ISourceFile';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import DataFileErrorLog from '../ErrorLog';
+import SourceFileErrorLog from '../ErrorLog';
 
-export default function DataFileHistory({
+export default function SourceFileHistory({
     sourceFile,
     open,
     onClose
@@ -124,8 +123,10 @@ export default function DataFileHistory({
             if (index > 0) downloadAttachmentIds.splice(index, 1);
         }
     };
-    const handleViewError = (sourceFile: ISourceFile) => {
-        errorLogSourceFile.current = sourceFile;
+    const handleViewError = (pSourceFile: ISourceFile) => {
+        errorLogSourceFile.current = pSourceFile;
+        // add source name
+        errorLogSourceFile.current.sourceName = sourceFile.sourceName;
         setErrorDialogOpen(true);
     };
     const handleRevert = (attachmentId: number) => {
@@ -133,8 +134,8 @@ export default function DataFileHistory({
         setIsRevert(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: ['dataFileAttachments', sourceFileId],
-        queryFn: () => dataFileService().getSourceFileHistory(sourceFileId)
+        queryKey: ['sourceFileAttachments', sourceFileId],
+        queryFn: () => sourceFileService().getSourceFileHistory(sourceFileId)
     });
     const sourceFileAttachments: ISourceFileAttachment[] = data
         ? (data as ISourceFileAttachment[])
@@ -151,24 +152,21 @@ export default function DataFileHistory({
             >
                 <DialogTitle id="alert-dialog-title">Data File History</DialogTitle>
                 <DialogContent>
-                    <DataFileSummary
+                    <SourceFileSummary
                         sourceFile={sourceFile}
                         year={context.year}
                         layer={context.usecase.displayName}
                     />
                     <br />
                     <br />
-                    {isLoading ? (
-                        <CircularProgress />
-                    ) : (
-                        <>
-                            <DataTable
-                                columns={headers}
-                                rows={sourceFileAttachments}
-                                rowIdColumn="attachmentId"
-                            />
-                            <FileDownload attachmentIds={downloadAttachmentIds} />
-                        </>
+                    <DataTable
+                        columns={headers}
+                        rows={sourceFileAttachments}
+                        rowIdColumn="attachmentId"
+                        loading={isLoading}
+                    />
+                    {!isLoading && sourceFileAttachments.length > 0 && (
+                        <FileDownload fileIds={downloadAttachmentIds} />
                     )}
                 </DialogContent>
                 <DialogActions>
@@ -176,7 +174,7 @@ export default function DataFileHistory({
                 </DialogActions>
             </Dialog>
             {isRevert && revertAttachmentId && (
-                <DataFileRevert
+                <SourceFileRevert
                     attachmentId={revertAttachmentId}
                     sourceFileId={sourceFileId}
                     onRevertComplete={(sDate: string) => {
@@ -186,7 +184,7 @@ export default function DataFileHistory({
                 />
             )}
             {isErrorDialogOpen && errorLogSourceFile.current && (
-                <DataFileErrorLog
+                <SourceFileErrorLog
                     sourceFile={errorLogSourceFile.current}
                     open={isErrorDialogOpen}
                     onClose={() => setErrorDialogOpen(false)}

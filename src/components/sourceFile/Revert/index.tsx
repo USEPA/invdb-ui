@@ -1,10 +1,10 @@
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { dataFileService } from '@/services/dataFileService';
+import { sourceFileService } from '@/services/sourceFileService';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useContext, useEffect } from 'react';
 
-export default function DataFileRevert({
+export default function SourceFileRevert({
     attachmentId,
     sourceFileId,
     onRevertComplete
@@ -17,12 +17,12 @@ export default function DataFileRevert({
     const context = useContext(YearUsecaseContext);
     const revertAttachment = useMutation({
         mutationFn: async () => {
-            const data = await dataFileService().revertAttachment(attachmentId);
+            const data = await sourceFileService().revertAttachment(attachmentId);
             return data;
         },
         onSuccess: (data) => {
             queryClient.invalidateQueries({
-                queryKey: ['dataFileAttachments', sourceFileId]
+                queryKey: ['sourceFileAttachments', sourceFileId]
             });
             queryClient.invalidateQueries({
                 queryKey: ['sourceFiles', context.usecase.id, context.year]
