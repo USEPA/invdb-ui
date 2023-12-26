@@ -6,11 +6,12 @@ import { useContext, useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/common/DataTable';
 import Checkbox from '@mui/material/Checkbox';
-import { FileDownload } from '@/components/common/FileDownload';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
 import SourceFileHistory from '../History';
 import SourceFileErrorLog from '../ErrorLog';
+import SourceFileDownload from '../Download';
+import { QUERY_KEY, QueryKeyName } from '@/constants/QueryKey';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
@@ -113,9 +114,9 @@ export default function SourceFileDisplay() {
             deleteSourceFileIds.current.push(srcFileId);
         } else {
             const index = downloadAttachmentIds.current.findIndex((a) => a === attachmentId);
-            if (index > 0) downloadAttachmentIds.current.splice(index, 1);
+            if (index >= 0) downloadAttachmentIds.current.splice(index, 1);
             const srcIndex = deleteSourceFileIds.current.findIndex((a) => a === srcFileId);
-            if (index > 0) deleteSourceFileIds.current.splice(srcIndex, 1);
+            if (index >= 0) deleteSourceFileIds.current.splice(srcIndex, 1);
         }
     };
     const handleViewError = (sourceFile: ISourceFile) => {
@@ -127,7 +128,7 @@ export default function SourceFileDisplay() {
         setHistoryDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: ['sourceFiles', context.usecase.id, context.year],
+        queryKey: QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year),
         queryFn: () => sourceFileService().getSourceFiles(context.usecase.id, context.year)
     });
     if (isLoading) return <>Loading...</>;
@@ -135,7 +136,7 @@ export default function SourceFileDisplay() {
     return (
         <>
             <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
-            <FileDownload fileIds={downloadAttachmentIds.current} />
+            {sourceFiles.length > 0 && <SourceFileDownload ids={downloadAttachmentIds.current} />}
             {isHistoryDialogOpen && historySourceFile.current && (
                 <SourceFileHistory
                     sourceFile={historySourceFile.current}

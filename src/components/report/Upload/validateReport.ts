@@ -1,0 +1,45 @@
+import * as XLSX from 'xlsx';
+import { readExcelCell } from '@/components/common/FileDropzone/readExcelCellData';
+import { ERROR_MESSAGE } from '@/constants/ErrorMessage';
+
+export async function validateReport(file: File): Promise<string[]> {
+    return new Promise((resolve) => {
+        const errors: string[] = [];
+        const arrayBuffer = new FileReader();
+        arrayBuffer.readAsArrayBuffer(file);
+        arrayBuffer.onload = async (e) => {
+            const data = e.target?.result;
+            const workbook = XLSX.read(data, { type: 'array' });
+            // 1. Check for the presence of a specific worksheet/tab
+            const sheetName = 'Table';
+            if (!workbook.SheetNames.includes(sheetName)) {
+                errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName));
+            } else {
+                const worksheet = workbook.Sheets[sheetName];
+                // 2. Cell B2: table name is required
+                const tableName = readExcelCell(worksheet, 'b2');
+                if (!tableName) {
+                    errors.push(ERROR_MESSAGE.MISSING_TABLENAME);
+                }
+            }
+            //3. Check for Queries tab
+            const sheetName2 = 'Queries';
+            if (!workbook.SheetNames.includes(sheetName2)) {
+                errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName2));
+            } else {
+                const worksheet = workbook.Sheets[sheetName2];
+                //4. Cell C1: Formula
+                const cellC1Txt = readExcelCell(worksheet, 'c1');
+                if ('formula' !== cellC1Txt.toLowerCase()) {
+                    errors.push(ERROR_MESSAGE.MISSING_FORMULA);
+                }
+            }
+            //5. Check for Export tab
+            const sheetName3 = 'Export';
+            if (!workbook.SheetNames.includes(sheetName3)) {
+                errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName3));
+            }
+            resolve(errors);
+        };
+    });
+}

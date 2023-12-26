@@ -1,7 +1,7 @@
 import * as XLSX from 'xlsx';
 import { readExcelCell } from '@/components/common/FileDropzone/readExcelCellData';
 import { ISourceName } from '@/models/ISourceName';
-import { ERROR_MESSAGES } from '@/constants/ErrorMessages';
+import { ERROR_MESSAGE } from '@/constants/ErrorMessage';
 import { SOURCEFILE_HEADERS } from '@/constants/SourceFileHeaders';
 
 export async function validateSourceFile(
@@ -19,26 +19,24 @@ export async function validateSourceFile(
             // 1. Check for the presence of a specific worksheet/tab
             const sheetName = 'InvDB';
             if (!workbook.SheetNames.includes(sheetName)) {
-                errors.push(ERROR_MESSAGES.MISSING_SHEET(sheetName));
+                errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName));
             } else {
                 const worksheet = workbook.Sheets[sheetName];
                 // 2. Cell C8:  Source - lookup in Dim_SourceFile_Names
                 const sourceName = readExcelCell(worksheet, 'c8');
                 if (sourceNames.findIndex((s) => s.name === sourceName) < 0) {
-                    errors.push(ERROR_MESSAGES.INVALID_SOURCENAME(sourceName));
+                    errors.push(ERROR_MESSAGE.INVALID_SOURCENAME(sourceName));
                 }
                 //3. Cell C11: Publication Year not equal to selected usecase year
                 const cellYear = readExcelCell(worksheet, 'c11');
                 if (cellYear !== year) {
-                    errors.push(ERROR_MESSAGES.INVALID_YEAR(cellYear, year));
+                    errors.push(ERROR_MESSAGE.INVALID_YEAR(cellYear, year));
                 }
                 // validate column headers
                 SOURCEFILE_HEADERS.forEach((header) => {
                     const value = readExcelCell(worksheet, `${header.column}16`) + '';
                     if (header.name !== value) {
-                        errors.push(
-                            ERROR_MESSAGES.INVALID_COLUMNHEADER(header.name, header.column)
-                        );
+                        errors.push(ERROR_MESSAGE.INVALID_COLUMNHEADER(header.name, header.column));
                     }
                 });
             }

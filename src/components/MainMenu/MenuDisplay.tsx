@@ -30,7 +30,7 @@ export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
                     </Link>
                 </MenuItem>
                 <MenuItem>
-                    <Link to="/notImplemented" onClick={handleClose}>
+                    <Link to="/report" onClick={handleClose}>
                         Reports
                     </Link>
                 </MenuItem>

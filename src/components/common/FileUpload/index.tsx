@@ -1,62 +1,48 @@
 import { FileDropzone } from '@/components/common/FileDropzone';
-import { useState, useContext } from 'react';
-import { validateSourceFile } from './validateSourceFile';
+import { useState } from 'react';
 import { FileError } from '@/models/FileError';
 import { checkFileSize } from '@/utils/checkFileSize';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { dimService } from '@/services/dimService';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
-import { ISourceName } from '@/models/ISourceName';
-import { sourceFileService } from '@/services/sourceFileService';
 import CircularProgress from '@mui/material/CircularProgress';
-import { validateReport } from './validateReport';
 
-export default function FileUpload({ fileType }: { fileType: 'sourcefile' | 'report' }) {
-    const context = useContext(YearUsecaseContext);
+export default function FileUpload({
+    queryFunction,
+    invalidateQueryKey,
+    formDataAdditionalParams,
+    fileValidateFn
+}: {
+    queryFunction: (formData: FormData) => Promise<any>;
+    invalidateQueryKey: QueryKey;
+    formDataAdditionalParams?: { paramName: string; paramValue: string }[];
+    fileValidateFn?: (file: File) => Promise<any>;
+}) {
     const [fileErrors, setFileErrors] = useState<FileError[]>([]);
     const [openErrDialog, setOpenErrDialog] = useState(false);
     const [isDisabled, setDisabled] = useState(false);
     const [fileUpload, setFileUpload] = useState(false);
     const queryClient = useQueryClient();
-    const { isLoading, data } = useQuery({
-        queryKey: ['sourceNames', context.usecase.id],
-        queryFn: () => dimService().getSourceNamesByLayer(context.usecase.id)
-    });
-    let queryKeyName = '';
     const addFiles = useMutation({
         mutationFn: async (formData: FormData) => {
-            let resp;
-            switch (fileType) {
-                case 'sourcefile':
-                    queryKeyName = 'sourceFiles';
-                    resp = await sourceFileService().createSourceFiles(formData);
-                    break;
-                case 'report':
-                    queryKeyName = 'reports';
-                    resp = await new Promise((resolve) => setTimeout(resolve, 10000));
-            }
+            const resp = await queryFunction(formData);
+            // resp = await new Promise((resolve) => setTimeout(resolve, 10000));
             setDisabled(false);
             return resp;
-            //await new Promise((resolve) => setTimeout(resolve, 10000));
         },
         onError: () => {
             setDisabled(false);
         },
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: [queryKeyName, context.usecase.id, context.year]
+                queryKey: invalidateQueryKey
             });
         }
     });
-    if (isLoading) return <div>Loading...</div>;
-    const sourceNames: ISourceName[] = data as ISourceName[];
-
     const handleDrop = async (files: File[]) => {
         setDisabled(true);
         addFiles.reset();
@@ -73,12 +59,8 @@ export default function FileUpload({ fileType }: { fileType: 'sourcefile' | 'rep
             // Process the uploaded files.
             const file: File = files[index];
             let errors = [];
-            switch (fileType) {
-                case 'sourcefile':
-                    errors = await validateSourceFile(file, sourceNames, context.year);
-                    break;
-                case 'report':
-                    errors = await validateReport(file, sourceNames, context.year);
+            if (fileValidateFn) {
+                errors = await fileValidateFn(file);
             }
             if (errors.length > 0) {
                 flErrs.push(new FileError(file.name, errors));
@@ -89,8 +71,9 @@ export default function FileUpload({ fileType }: { fileType: 'sourcefile' | 'rep
         }
         setFileErrors([...flErrs]);
         if (formData.has('files')) {
-            formData.append('layer', context.usecase.id + '');
-            formData.append('year', context.year + '');
+            formDataAdditionalParams?.forEach((param) => {
+                formData.append(param.paramName, param.paramValue);
+            });
             addFiles.mutate(formData);
         } else {
             setDisabled(false);

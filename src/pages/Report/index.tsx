@@ -3,6 +3,7 @@ import ReportDisplay from '@/components/report/Display';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
 import FileUpload from '@/components/common/FileUpload';
+import ReportUpload from '@/components/report/Upload';
 
 export default function Report() {
     const context = useContext(YearUsecaseContext);
@@ -14,10 +15,7 @@ export default function Report() {
                         <Card>
                             <CardContent>
                                 <h4>Upload Reports</h4>
-                                <FileUpload
-                                    fileType="report"
-                                    key={context.usecase.name + '::' + context.year}
-                                />
+                                <ReportUpload key={context.usecase.name + '::' + context.year} />
                             </CardContent>
                         </Card>
                     </Box>

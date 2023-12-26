@@ -10,13 +10,13 @@ import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui
 import { areDatesEqual, formatDate } from '@/utils/dateUtil';
 import DataTable from '@/components/common/DataTable';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
-import { FileDownload } from '@/components/common/FileDownload';
 import { useContext, useRef, useState } from 'react';
 import SourceFileRevert from '../Revert';
-import SourceFileSummary from '../Summary';
 import { ISourceFile } from '@/models/ISourceFile';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import SourceFileErrorLog from '../ErrorLog';
+import SummaryInfo from '@/components/common/SummaryInfo';
+import SourceFileDownload from '../Download';
 
 export default function SourceFileHistory({
     sourceFile,
@@ -115,12 +115,17 @@ export default function SourceFileHistory({
             )
         }
     ];
+    const summaryInfo = [
+        ['Year:', context.year.toString()],
+        ['Use Case:', context.usecase.displayName],
+        ['Source Name:', sourceFile.sourceName]
+    ];
     const handleChange = (attachmentId: number, event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
             downloadAttachmentIds.push(attachmentId);
         } else {
             const index = downloadAttachmentIds.findIndex((a) => a === attachmentId);
-            if (index > 0) downloadAttachmentIds.splice(index, 1);
+            if (index >= 0) downloadAttachmentIds.splice(index, 1);
         }
     };
     const handleViewError = (pSourceFile: ISourceFile) => {
@@ -152,11 +157,7 @@ export default function SourceFileHistory({
             >
                 <DialogTitle id="alert-dialog-title">Data File History</DialogTitle>
                 <DialogContent>
-                    <SourceFileSummary
-                        sourceFile={sourceFile}
-                        year={context.year}
-                        layer={context.usecase.displayName}
-                    />
+                    <SummaryInfo data={summaryInfo} />
                     <br />
                     <br />
                     <DataTable
@@ -166,7 +167,7 @@ export default function SourceFileHistory({
                         loading={isLoading}
                     />
                     {!isLoading && sourceFileAttachments.length > 0 && (
-                        <FileDownload fileIds={downloadAttachmentIds} />
+                        <SourceFileDownload ids={downloadAttachmentIds} />
                     )}
                 </DialogContent>
                 <DialogActions>

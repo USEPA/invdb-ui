@@ -26,7 +26,7 @@ export function ListDisplay() {
                     </ListItemButton>
                     <ListItemButton>
                         <ListItemText>
-                            <Link to="/notImplemented">Reports</Link>
+                            <Link to="/report">Reports</Link>
                         </ListItemText>
                     </ListItemButton>
                     <ListItemButton onClick={() => handleItemClick(1)}>

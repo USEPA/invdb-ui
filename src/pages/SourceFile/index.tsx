@@ -1,8 +1,8 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
-import FileUpload from '@/components/common/FileUpload';
 import SourceFileDisplay from '@/components/sourceFile/Display';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
+import SourceFileUpload from '@/components/sourceFile/Upload';
 
 export default function SourceFile() {
     const context = useContext(YearUsecaseContext);
@@ -14,8 +14,7 @@ export default function SourceFile() {
                         <Card>
                             <CardContent>
                                 <h4>Upload Data Files</h4>
-                                <FileUpload
-                                    fileType="sourcefile"
+                                <SourceFileUpload
                                     key={context.usecase.name + '::' + context.year}
                                 />
                             </CardContent>

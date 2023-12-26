@@ -1,17 +1,16 @@
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { ISourceFile } from '@/models/ISourceFile';
-import { sourceFileService } from '@/services/sourceFileService';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/common/DataTable';
 import Checkbox from '@mui/material/Checkbox';
-import { FileDownload } from '@/components/common/FileDownload';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
-import DataFileErrorLog from '../ErrorLog';
 import { IReport } from '@/models/IReport';
 import { reportService } from '@/services/reportService';
+import ReportDownload from '../Download';
+import ReportErrorLog from '../ErrorLog';
+import { QUERY_KEY } from '@/constants/QueryKey';
 
 const label = { inputProps: { 'aria-label': 'Select Report' } };
 
@@ -82,13 +81,12 @@ export default function ReportDisplay() {
         },
         { field: 'attachmentName', headerName: 'File Name', flex: 1 }
     ];
-
     const handleChange = (reportId: number, event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
             selectedReportIds.current.push(reportId);
         } else {
             const index = selectedReportIds.current.findIndex((a) => a === reportId);
-            if (index > 0) selectedReportIds.current.splice(index, 1);
+            if (index >= 0) selectedReportIds.current.splice(index, 1);
         }
     };
     const handleViewError = (report: IReport) => {
@@ -96,7 +94,7 @@ export default function ReportDisplay() {
         setErrorDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: ['reports', context.usecase.id, context.year],
+        queryKey: QUERY_KEY.REPORTS(context.usecase.id, context.year),
         queryFn: () => reportService().getReports(context.usecase.id, context.year)
     });
     if (isLoading) return <>Loading...</>;
@@ -104,14 +102,14 @@ export default function ReportDisplay() {
     return (
         <>
             <DataTable columns={headers} rows={reports} rowIdColumn="reportId" />
-            <FileDownload fileIds={selectedReportIds.current} />
-            {/* {isErrorDialogOpen && errorLogReport.current && (
-                <DataFileErrorLog
-                    sourceFile={errorLogReport.current}
+            {reports.length > 0 && <ReportDownload ids={selectedReportIds.current} />}
+            {isErrorDialogOpen && errorLogReport.current && (
+                <ReportErrorLog
+                    report={errorLogReport.current}
                     open={isErrorDialogOpen}
                     onClose={() => setErrorDialogOpen(false)}
                 />
-            )} */}
+            )}
         </>
     );
 }

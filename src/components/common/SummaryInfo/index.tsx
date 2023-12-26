@@ -1,0 +1,19 @@
+import Grid from '@mui/material/Unstable_Grid2';
+import './styles.scss';
+
+export default function SummaryInfo({ data }: { data: string[][] }) {
+    return (
+        <Grid container rowSpacing={1}>
+            {data.map((item) => (
+                <>
+                    <Grid xs={2}>
+                        <span className="header">{item[0]}</span>
+                    </Grid>
+                    <Grid xs={10}>
+                        <span className="content">{item[1]}</span>
+                    </Grid>
+                </>
+            ))}
+        </Grid>
+    );
+}

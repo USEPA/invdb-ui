@@ -9,10 +9,11 @@ import { GridColDef } from '@mui/x-data-grid';
 import DataTable from '@/components/common/DataTable';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
 import { ISourceFile } from '@/models/ISourceFile';
-import SourceFileSummary from '../Summary';
 import Export from '@/components/common/Export';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
+import SummaryInfo from '@/components/common/SummaryInfo';
+import { formatDate } from '@/utils/dateUtil';
 
 export default function SourceFileErrorLog({
     sourceFile,
@@ -45,11 +46,11 @@ export default function SourceFileErrorLog({
     });
     const sourceFileErrorLogs: ISourceFileErrorLog[] = data ? (data as ISourceFileErrorLog[]) : [];
     const summaryInfo = [
+        ['Year:', context.year.toString()],
+        ['Use Case:', context.usecase.displayName],
         ['Source Name:', sourceFile.sourceName],
-        ['File Name:', sourceFile.attachmentName],
-        ['Date Uploaded:', sourceFile.loadedDate],
-        ['Pub Year:', context.year],
-        ['Layer:', context.usecase.displayName]
+        ['Data File Name:', sourceFile.attachmentName],
+        ['Loaded:', formatDate(sourceFile.loadedDate + '')]
     ];
     return (
         <>
@@ -63,11 +64,7 @@ export default function SourceFileErrorLog({
             >
                 <DialogTitle id="alert-dialog-title">Data File Load Errors</DialogTitle>
                 <DialogContent>
-                    <SourceFileSummary
-                        sourceFile={sourceFile}
-                        year={context.year}
-                        layer={context.usecase.displayName}
-                    />
+                    <SummaryInfo data={summaryInfo} />
                     <br />
                     <br />
                     <DataTable

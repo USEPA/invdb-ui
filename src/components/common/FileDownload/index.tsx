@@ -1,4 +1,3 @@
-import { sourceFileService } from '@/services/sourceFileService';
 import Button from '@mui/material/Button';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -7,17 +6,27 @@ import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 import { MdDownload } from 'react-icons/md';
 
-export function FileDownload({ fileIds }: { fileIds: number[] }) {
+export function FileDownload({
+    fileIds,
+    queryKeyName,
+    queryFunction
+}: {
+    //   fileIds: RefObject<number[]>;
+    fileIds: number[];
+    queryKeyName: string;
+    queryFunction: (ids: number[]) => Promise<any>;
+}) {
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
     const { refetch } = useQuery({
-        queryKey: ['sourceFileAttachments', fileIds],
-        queryFn: () => sourceFileService().downloadSourceFiles(fileIds),
+        queryKey: [queryKeyName, fileIds],
+        queryFn: () => queryFunction(fileIds),
         enabled: false
     });
 
     const handleDownload = () => {
-        if (fileIds.length <= 0) return alert('Please select atleast one file to download');
+        if (fileIds && fileIds.length <= 0)
+            return alert('Please select atleast one file to download');
         setIsLoading(true);
     };
 
