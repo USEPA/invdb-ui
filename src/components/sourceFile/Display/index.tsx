@@ -11,7 +11,7 @@ import Button from '@mui/material/Button';
 import SourceFileHistory from '../History';
 import SourceFileErrorLog from '../ErrorLog';
 import SourceFileDownload from '../Download';
-import { QUERY_KEY, QueryKeyName } from '@/constants/QueryKey';
+import { QUERY_KEY } from '@/constants/QueryKey';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 

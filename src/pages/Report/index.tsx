@@ -2,7 +2,6 @@ import { Box, Card, CardContent, Grid } from '@mui/material';
 import ReportDisplay from '@/components/report/Display';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
-import FileUpload from '@/components/common/FileUpload';
 import ReportUpload from '@/components/report/Upload';
 
 export default function Report() {
