@@ -20,17 +20,17 @@ services:
                 order: start-first
                 parallelism: 1
                 delay: 5m
-            labels:
-                - traefik.enable=true
-                - traefik.docker.network=eggrt
-                - traefik.port=80
-                - traefik.frontend.rule=PathPrefix:/invdb-ui
-                - traefik.backend.healthcheck.path=/invdb-ui
-                - traefik.backend.healthcheck.interval=3s
+#            labels:
+#                - traefik.enable=true
+#                - traefik.docker.network=eggrt
+#                - traefik.port=80
+#                - traefik.frontend.rule=PathPrefix:/invdb-ui
+#                - traefik.backend.healthcheck.path=/invdb-ui
+#                - traefik.backend.healthcheck.interval=3s
         ports:
             - "6680:80"
-        networks:
-            - eggrt
-networks:
-    eggrt:
-        external: true
+#        networks:
+#            - eggrt
+#networks:
+#    eggrt:
+#        external: true
