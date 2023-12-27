@@ -87,9 +87,9 @@ node {
 		}
 		stage('minify') {
 			//sh 'sed -i \'s|http://localhost:8080|https://ghg-test.saic.com|g\' .env'
-			sh 'npm install'
-			sh 'rm -rf build'
-			sh 'npm run build:staging'
+			sh 'npm clean-install'
+			sh 'rm -rf dist'
+			sh 'npm run build'
 		}
 		stage('docker-build-deploy') {
 			try {
