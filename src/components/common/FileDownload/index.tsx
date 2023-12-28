@@ -11,7 +11,6 @@ export function FileDownload({
     queryKeyName,
     queryFunction
 }: {
-    //   fileIds: RefObject<number[]>;
     fileIds: number[];
     queryKeyName: string;
     queryFunction: (ids: number[]) => Promise<any>;
@@ -41,7 +40,7 @@ export function FileDownload({
                         );
                         const link = document.createElement('a');
                         link.href = url;
-                        link.setAttribute('download', 'dataFiles.zip');
+                        link.setAttribute('download', `${queryKeyName}.zip`);
                         document.body.appendChild(link);
                         link.click();
                         document.body.removeChild(link);

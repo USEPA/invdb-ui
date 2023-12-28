@@ -5,7 +5,7 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import { useQuery } from '@tanstack/react-query';
 import { GridColDef } from '@mui/x-data-grid';
-import DataTable from '@/components/common/DataTable';
+import DataTable from '@/components/base/DataTable';
 import Export from '@/components/common/Export';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';

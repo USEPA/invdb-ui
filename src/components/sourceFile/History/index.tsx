@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { sourceFileService } from '@/services/sourceFileService';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { areDatesEqual, formatDate } from '@/utils/dateUtil';
-import DataTable from '@/components/common/DataTable';
+import DataTable from '@/components/base/DataTable';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
 import { useContext, useRef, useState } from 'react';
 import SourceFileRevert from '../Revert';

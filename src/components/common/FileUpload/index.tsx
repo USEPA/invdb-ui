@@ -1,5 +1,5 @@
 import { FileDropzone } from '@/components/common/FileDropzone';
-import { useState } from 'react';
+import { SyntheticEvent, useState } from 'react';
 import { FileError } from '@/models/FileError';
 import { checkFileSize } from '@/utils/checkFileSize';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -10,6 +10,8 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import CircularProgress from '@mui/material/CircularProgress';
+import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
+import Typography from '@mui/material/Typography';
 
 export default function FileUpload({
     queryFunction,
@@ -26,11 +28,11 @@ export default function FileUpload({
     const [openErrDialog, setOpenErrDialog] = useState(false);
     const [isDisabled, setDisabled] = useState(false);
     const [fileUpload, setFileUpload] = useState(false);
+    const [expanded, setExpanded] = useState<string | false>(false);
     const queryClient = useQueryClient();
     const addFiles = useMutation({
         mutationFn: async (formData: FormData) => {
             const resp = await queryFunction(formData);
-            // resp = await new Promise((resolve) => setTimeout(resolve, 10000));
             setDisabled(false);
             return resp;
         },
@@ -84,6 +86,10 @@ export default function FileUpload({
     };
     const handleClose = () => {
         setOpenErrDialog(false);
+    };
+
+    const handleChange = (panel: string) => (event: SyntheticEvent, isExpanded: boolean) => {
+        setExpanded(isExpanded ? panel : false);
     };
     return (
         <>
@@ -148,21 +154,26 @@ export default function FileUpload({
             >
                 <DialogTitle id="alert-dialog-title">File Errors</DialogTitle>
                 <DialogContent>
-                    <ul>
-                        {fileErrors.map((fe, index) => (
-                            <li key={fe.fileName}>
-                                <b>
-                                    <i>{fe.fileName}</i>
-                                </b>
+                    {fileErrors.map((fe, index) => (
+                        <Accordion
+                            expanded={expanded === fe.fileName}
+                            onChange={handleChange(fe.fileName)}
+                        >
+                            <AccordionSummary
+                                aria-controls={`${fe.fileName}-content`}
+                                id={`${fe.fileName}-header`}
+                            >
+                                {fe.fileName}
+                            </AccordionSummary>
+                            <AccordionDetails>
                                 <ul key={index}>
                                     {fe.errors.map((error, index1) => (
                                         <li key={`${index1}loc`}>{error}</li>
                                     ))}
                                 </ul>
-                                <br />
-                            </li>
-                        ))}
-                    </ul>
+                            </AccordionDetails>
+                        </Accordion>
+                    ))}
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleClose}>OK</Button>

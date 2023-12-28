@@ -4,7 +4,7 @@ import { sourceFileService } from '@/services/sourceFileService';
 import { useQuery } from '@tanstack/react-query';
 import { useContext, useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
-import DataTable from '@/components/common/DataTable';
+import DataTable from '@/components/base/DataTable';
 import Checkbox from '@mui/material/Checkbox';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';

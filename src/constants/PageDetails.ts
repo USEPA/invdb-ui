@@ -27,5 +27,20 @@ export const PAGE_DETAILS: IPageDetails[] = [
             More instructions...
         </p>`
         }
+    },
+    {
+        path: '/report',
+        details: {
+            title: 'Reports',
+            description: ` <p>
+            Please correct all report load errors shown below then re-upload the report.
+            The corrected report will not be processed until you are ready to rerun the
+            ETL by clicking the Process Files button.
+            <br />
+            <br />
+            Note that any data errors that have not been corrected may result in erroneous
+            values in reports or templates.
+        </p>`
+        }
     }
 ];

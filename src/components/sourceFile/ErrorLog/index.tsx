@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import { useQuery } from '@tanstack/react-query';
 import { sourceFileService } from '@/services/sourceFileService';
 import { GridColDef } from '@mui/x-data-grid';
-import DataTable from '@/components/common/DataTable';
+import DataTable from '@/components/base/DataTable';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
 import { ISourceFile } from '@/models/ISourceFile';
 import Export from '@/components/common/Export';
