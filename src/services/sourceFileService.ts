@@ -36,12 +36,19 @@ export function sourceFileService() {
             attachmentId: attachmentId
         });
     };
+
+    const deleteSourceFiles = async (sourceFileIds: number[]) => {
+        return httpService.post('/sourceFiles/delete', {
+            sourceFileIds: sourceFileIds.join(',')
+        });
+    };
     return {
         getSourceFiles,
         createSourceFiles,
         downloadSourceFiles,
         getSourceFileHistory,
         revertAttachment,
-        getErrorLogs
+        getErrorLogs,
+        deleteSourceFiles
     };
 }

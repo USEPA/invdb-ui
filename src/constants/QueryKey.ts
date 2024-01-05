@@ -1,5 +1,6 @@
 export const QUERY_KEY = {
     SOURCE_NAMES: (usecaseId: number) => ['sourceNames', usecaseId],
     SOURCE_FILES: (usecaseId: number, year: number) => ['sourceFiles', usecaseId, year],
+    SOURCE_FILE_ATTACHMENTS: (sourceFileId: number) => ['sourceFileAttachments', sourceFileId],
     REPORTS: (usecaseId: number, year: number) => ['report', usecaseId, year]
 };

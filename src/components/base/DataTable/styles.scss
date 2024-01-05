@@ -1,0 +1,15 @@
+.MuiDataGrid-selectedRowCount {
+	visibility: hidden !important; // Use !important to ensure the override
+  }
+
+  .MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor.css-1iyq7zh-MuiDataGrid-columnHeaders{
+	background-color: #9ac555;
+	background-color: #3275a7;
+	color: white;
+	font-family: 'PT Sans Narrow';
+	font-size: 18px;
+	font-weight: bold !important; 
+}
+.MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor.css-1iyq7zh-MuiDataGrid-columnHeaders svg{
+ color: white !important;
+}

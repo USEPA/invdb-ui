@@ -11,7 +11,6 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import CircularProgress from '@mui/material/CircularProgress';
 import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
-import Typography from '@mui/material/Typography';
 
 export default function FileUpload({
     queryFunction,

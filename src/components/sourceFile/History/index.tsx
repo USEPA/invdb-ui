@@ -17,6 +17,7 @@ import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import SourceFileErrorLog from '../ErrorLog';
 import SummaryInfo from '@/components/common/SummaryInfo';
 import SourceFileDownload from '../Download';
+import { QUERY_KEY } from '@/constants/QueryKey';
 
 export default function SourceFileHistory({
     sourceFile,
@@ -139,7 +140,7 @@ export default function SourceFileHistory({
         setIsRevert(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: ['sourceFileAttachments', sourceFileId],
+        queryKey: QUERY_KEY.SOURCE_FILE_ATTACHMENTS(sourceFileId),
         queryFn: () => sourceFileService().getSourceFileHistory(sourceFileId)
     });
     const sourceFileAttachments: ISourceFileAttachment[] = data

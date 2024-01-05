@@ -1,5 +1,6 @@
 export interface ISourceFile {
     sourceFileId: number;
+    sourceNameId: number;
     sourceName: string;
     sectorName: string;
     processedDate: Date;

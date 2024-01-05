@@ -12,10 +12,14 @@ import SourceFileHistory from '../History';
 import SourceFileErrorLog from '../ErrorLog';
 import SourceFileDownload from '../Download';
 import { QUERY_KEY } from '@/constants/QueryKey';
+import Grid from '@mui/material/Unstable_Grid2';
+import SourceFileMissing from '../Missing';
+import { ISourceName } from '@/models/ISourceName';
+import SourceFileDelete from '../Delete';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
-export default function SourceFileDisplay() {
+export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourceName[] }) {
     const context = useContext(YearUsecaseContext);
     const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
@@ -136,7 +140,23 @@ export default function SourceFileDisplay() {
     return (
         <>
             <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
-            {sourceFiles.length > 0 && <SourceFileDownload ids={downloadAttachmentIds.current} />}
+            <Grid container rowSpacing={1}>
+                <Grid xs={6}>
+                    {sourceFiles.length > 0 && (
+                        <div
+                            style={{
+                                padding: '10px'
+                            }}
+                        >
+                            <SourceFileDelete ids={deleteSourceFileIds.current} />
+                            <SourceFileDownload ids={downloadAttachmentIds.current} />
+                        </div>
+                    )}
+                </Grid>
+                <Grid xs={6}>
+                    <SourceFileMissing sourceNames={sourceNames} sourceFiles={sourceFiles} />
+                </Grid>
+            </Grid>
             {isHistoryDialogOpen && historySourceFile.current && (
                 <SourceFileHistory
                     sourceFile={historySourceFile.current}

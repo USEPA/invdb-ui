@@ -1,3 +1,4 @@
+import { QUERY_KEY } from '@/constants/QueryKey';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { sourceFileService } from '@/services/sourceFileService';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -22,10 +23,10 @@ export default function SourceFileRevert({
         },
         onSuccess: (data) => {
             queryClient.invalidateQueries({
-                queryKey: ['sourceFileAttachments', sourceFileId]
+                queryKey: QUERY_KEY.SOURCE_FILE_ATTACHMENTS(sourceFileId)
             });
             queryClient.invalidateQueries({
-                queryKey: ['sourceFiles', context.usecase.id, context.year]
+                queryKey: QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year)
             });
             onRevertComplete(data);
         }

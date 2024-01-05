@@ -1,15 +1,16 @@
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import CircularProgress from '@mui/material/CircularProgress';
+import './styles.scss';
 
 export default function DataTable({
     columns,
     rows,
-    rowIdColumn,
+    rowIdColumn = 'id',
     loading = false
 }: {
     columns: GridColDef[];
     rows: any[];
-    rowIdColumn: string;
+    rowIdColumn?: string;
     loading?: boolean;
 }) {
     const getRowId = (row: any) => row[rowIdColumn];

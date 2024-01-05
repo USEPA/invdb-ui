@@ -3,9 +3,19 @@ import SourceFileDisplay from '@/components/sourceFile/Display';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useContext } from 'react';
 import SourceFileUpload from '@/components/sourceFile/Upload';
+import { useQuery } from '@tanstack/react-query';
+import { QUERY_KEY } from '@/constants/QueryKey';
+import { dimService } from '@/services/dimService';
+import { ISourceName } from '@/models/ISourceName';
 
 export default function SourceFile() {
     const context = useContext(YearUsecaseContext);
+    const { isLoading, data } = useQuery({
+        queryKey: QUERY_KEY.SOURCE_NAMES(context.usecase.id),
+        queryFn: () => dimService().getSourceNamesByLayer(context.usecase.id)
+    });
+    if (isLoading) return <div>Loading...</div>;
+    const sourceNames: ISourceName[] = data as ISourceName[];
     return (
         <>
             <Grid container spacing={2}>
@@ -16,6 +26,7 @@ export default function SourceFile() {
                                 <h4>Upload Data Files</h4>
                                 <SourceFileUpload
                                     key={context.usecase.name + '::' + context.year}
+                                    sourceNames={sourceNames}
                                 />
                             </CardContent>
                         </Card>
@@ -35,7 +46,7 @@ export default function SourceFile() {
                         <Card>
                             <CardContent>
                                 <h4>Uploaded Data Files</h4>
-                                <SourceFileDisplay />
+                                <SourceFileDisplay sourceNames={sourceNames} />
                             </CardContent>
                         </Card>
                     </Box>

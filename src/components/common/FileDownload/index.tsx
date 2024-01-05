@@ -57,14 +57,15 @@ export function FileDownload({
     }, [isLoading, refetch]);
 
     return (
-        <div
-            style={{
-                display: 'flex',
-                justifyContent: 'flex-start',
-                alignItems: 'center',
-                padding: '10px'
-            }}
-        >
+        // <div
+        //     style={{
+        //         display: 'flex',
+        //         justifyContent: 'flex-start',
+        //         alignItems: 'center',
+        //         padding: '10px'
+        //     }}
+        // >
+        <div>
             <Button
                 variant="text"
                 onClick={handleDownload}
