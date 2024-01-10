@@ -7,6 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { dimService } from '@/services/dimService';
 import { ISourceName } from '@/models/ISourceName';
+import SourceFileProcess from '@/components/sourceFile/Process';
 
 export default function SourceFile() {
     const context = useContext(YearUsecaseContext);
@@ -37,6 +38,7 @@ export default function SourceFile() {
                         <Card>
                             <CardContent>
                                 <h4>Process Data Files (ETL)</h4>
+                                <SourceFileProcess />
                             </CardContent>
                         </Card>
                     </Box>

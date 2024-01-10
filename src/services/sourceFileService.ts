@@ -42,6 +42,14 @@ export function sourceFileService() {
             sourceFileIds: sourceFileIds.join(',')
         });
     };
+
+    const processSourceFiles = async (layerId: number, reportingYear: number) => {
+        return httpService.post('/sourceFiles/process', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+
     return {
         getSourceFiles,
         createSourceFiles,
@@ -49,6 +57,7 @@ export function sourceFileService() {
         getSourceFileHistory,
         revertAttachment,
         getErrorLogs,
-        deleteSourceFiles
+        deleteSourceFiles,
+        processSourceFiles
     };
 }
