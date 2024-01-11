@@ -15,7 +15,7 @@ export const SOURCEFILE_HEADERS = [
     { name: 'Exclude', column: 'n' },
     { name: 'CRT Code', column: 'o' },
     { name: 'ID', column: 'p' },
-    { name: 'CBI Activity / Sensitive', column: 'q' },
+    { name: 'Sensitive (Y or N)', column: 'q' },
     { name: 'GHG', column: 's' },
     { name: 'GWP', column: 't' },
     { name: '1990', column: 'u' },
