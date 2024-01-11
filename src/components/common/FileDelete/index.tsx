@@ -28,6 +28,7 @@ export function FileDelete({
         },
         onError: () => {
             setIsError(true);
+            setOpen(true);
             setIsLoading(false);
         },
         onSuccess: () => {

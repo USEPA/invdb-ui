@@ -12,7 +12,7 @@ export class HttpService {
 
     public async post(url: string, body: any, headers?: AxiosHeaders): Promise<any> {
         const response = await axios.post(`${this.baseURL}${url}`, body, {
-            headers: headers ? headers : { 'Content-Type': 'multipart/form-data' }
+            headers: headers ? headers : { 'Content-Type': 'application/x-www-form-urlencoded' }
         });
         return response.data;
     }

@@ -1,3 +1,4 @@
+import { AxiosHeaders } from 'axios';
 import { HttpService } from './HttpService';
 
 export function sourceFileService() {
@@ -10,7 +11,13 @@ export function sourceFileService() {
     };
 
     const createSourceFiles = async (formData: FormData) => {
-        return httpService.post('/sourceFiles/save', formData);
+        return httpService.post(
+            '/sourceFiles/save',
+            formData,
+            new AxiosHeaders({
+                'Content-Type': 'multipart/form-data'
+            })
+        );
     };
 
     const downloadSourceFiles = async (attachmentIds: number[]) => {

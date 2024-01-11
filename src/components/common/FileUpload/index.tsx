@@ -35,7 +35,8 @@ export default function FileUpload({
             setDisabled(false);
             return resp;
         },
-        onError: () => {
+        onError: (error) => {
+            console.log(error);
             setDisabled(false);
         },
         onSuccess: () => {
