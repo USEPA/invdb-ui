@@ -7,7 +7,7 @@ export function getJobStatus(jobEvent: IJobEvent | undefined) {
     if (jobEvent === undefined) status = 'Error loading jobEvent: undefined';
     else {
         if (!jobEvent.jobStatus) {
-            status = 'No status available. Job not run yet for this layer and year.';
+            status = 'No status available. Job not yet run for this layer and year.';
         } else {
             switch (jobEvent.jobStatus) {
                 case JobStatus.Complete:

@@ -10,19 +10,24 @@ import { getJobStatus } from '@/utils/jobUtil';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ISourceFile } from '@/models/ISourceFile';
 
 export default function SourceFileLoad() {
     const context = useContext(YearUsecaseContext);
     const queryClient = useQueryClient();
     const [processRunning, setProcessRunning] = useState(false);
     const [status, setStatus] = useState('');
-    //const [noOfFiles, setNoOfFiles] = useState(0);
+    const [noOfFiles, setNoOfFiles] = useState(0);
     const jobName: JobName = JobName.SrcfileLoad;
     const useCaseId = context.usecase.id;
     const year = context.year;
     const { data, isLoading, refetch } = useQuery({
         queryKey: QUERY_KEY.JOB_EVENT(jobName, useCaseId, year),
         queryFn: () => jobService().getJobEvent(jobName, useCaseId, year)
+    });
+    const querySourceFiles = useQuery({
+        queryKey: QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year),
+        queryFn: () => sourceFileService().getSourceFiles(useCaseId, year)
     });
     useEffect(() => {
         let intervalId;
@@ -40,6 +45,14 @@ export default function SourceFileLoad() {
         // Clean up the interval when the component is unmounted or when the condition changes
         return () => clearInterval(intervalId);
     }, [data]);
+    useEffect(() => {
+        const sourceFiles = querySourceFiles.data ? (querySourceFiles.data as ISourceFile[]) : [];
+        let count = 0;
+        sourceFiles.forEach((sf) => {
+            if (!sf.processedDate) count++;
+        });
+        setNoOfFiles(count);
+    }, [querySourceFiles, querySourceFiles.data]);
     const processFiles = useMutation({
         mutationFn: async () => {
             const resp = await sourceFileService().processSourceFiles(
@@ -76,7 +89,12 @@ export default function SourceFileLoad() {
                 ) : (
                     status
                 )}
-                {/* <br />( {noOfFiles} Data Files uploaded since last Data File processing ) */}
+                <br />
+                {data ? (
+                    <p>( {noOfFiles} Data Files uploaded since last Data File processing ) </p>
+                ) : (
+                    <br />
+                )}
             </div>
             <br />
             <Button size="small" onClick={handleFileProcess} disabled={processRunning}>
