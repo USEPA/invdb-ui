@@ -133,7 +133,7 @@ export default function FileUpload({
                         <>
                             {addFiles.isError ? (
                                 <Alert severity="error" sx={{ width: '100%' }}>
-                                    Unknown internal error occurred uploading one or more Data Files
+                                    Error uploading one or more Data Files
                                 </Alert>
                             ) : null}
                             {addFiles.isSuccess ? (
