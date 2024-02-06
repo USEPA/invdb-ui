@@ -46,21 +46,21 @@ export default function SourceFileMissing({
     ];
     sourceNames.forEach((sn) => {
         const sourceFile = sourceFiles.find((sf) => sf.sourceNameId === sn.id);
+        let isUploaded;
+        let isProcessed;
         if (sourceFile) {
-            if (!sourceFile.processedDate) {
-                missingSourceFiles.push({
-                    id: sn.id,
-                    name: sn.name,
-                    uploaded: 'YES',
-                    processed: 'NO'
-                });
-            }
+            isUploaded = sourceFile.lastAttchLinkedDt ? 'YES' : 'NO';
+            isProcessed = sourceFile.processedDate ? 'YES' : 'NO';
         } else {
+            isUploaded = 'NO';
+            isProcessed = 'NO';
+        }
+        if (isProcessed === 'NO') {
             missingSourceFiles.push({
                 id: sn.id,
                 name: sn.name,
-                uploaded: 'NO',
-                processed: 'NO'
+                uploaded: isUploaded,
+                processed: isProcessed
             });
         }
     });

@@ -4,8 +4,13 @@ import SourceFile from '@/pages/SourceFile';
 import MainPage from '@/pages/MainPage';
 import NotImplemented from '@/pages/NotImplemented';
 import Report from '@/pages/Report';
+import Login from '@/pages/Login';
 
 const routes: RouteObject[] = [
+    {
+        path: '/login',
+        element: <Login />
+    },
     {
         path: '/',
         element: <MainPage />,

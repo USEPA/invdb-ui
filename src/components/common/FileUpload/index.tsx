@@ -11,6 +11,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import CircularProgress from '@mui/material/CircularProgress';
 import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
+import { MdOutlineWarningAmber } from 'react-icons/md';
 
 export default function FileUpload({
     queryFunction,
@@ -39,7 +40,7 @@ export default function FileUpload({
             console.log(error);
             setDisabled(false);
         },
-        onSuccess: () => {
+        onSettled: () => {
             queryClient.invalidateQueries({
                 queryKey: invalidateQueryKey
             });

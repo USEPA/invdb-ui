@@ -1,0 +1,16 @@
+    .container {
+      margin-top: 4;
+      display: 'flex';
+      justify-content: 'center';
+    }
+
+    .paper {
+      padding: 4;
+      max-width: 400;
+      width: '100%';
+    }
+
+    .form {
+      display: 'flex';
+      flex-direction: 'column';
+    }

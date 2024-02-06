@@ -16,6 +16,8 @@ import Grid from '@mui/material/Unstable_Grid2';
 import SourceFileMissing from '../Missing';
 import { ISourceName } from '@/models/ISourceName';
 import SourceFileDelete from '../Delete';
+import { ValidationStatus } from '@/constants/ValidationStatus';
+import { MdOutlineWarningAmber } from 'react-icons/md';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
@@ -49,7 +51,16 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: 'sourceName',
             headerName: 'Source Name',
-            flex: 1
+            flex: 1,
+            renderCell: (params: GridRenderCellParams) => (
+                <>
+                    {params.row.validationStatus === ValidationStatus.Failed && (
+                        <MdOutlineWarningAmber style={{ color: 'red' }} />
+                    )}
+                    &nbsp;
+                    {params.value}
+                </>
+            )
         },
         { field: 'sectorName', headerName: 'Sector', flex: 0.5 },
         {

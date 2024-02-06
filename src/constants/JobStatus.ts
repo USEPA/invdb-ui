@@ -1,5 +1,5 @@
 export enum JobStatus {
     Complete = 'Complete',
-    Inprogress = 'Inprogress',
+    Inprogress = 'In Progress',
     Error = 'Error'
 }

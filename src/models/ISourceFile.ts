@@ -1,3 +1,5 @@
+import { ValidationStatus } from '@/constants/ValidationStatus';
+
 export interface ISourceFile {
     sourceFileId: number;
     sourceNameId: number;
@@ -9,6 +11,6 @@ export interface ISourceFile {
     reportingYear: number;
     loadedDate: Date;
     hasError: boolean;
-    isValidated: boolean;
+    validationStatus: ValidationStatus;
     lastAttchLinkedDt: Date;
 }
