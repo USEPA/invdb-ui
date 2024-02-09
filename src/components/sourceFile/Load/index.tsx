@@ -1,5 +1,4 @@
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { JobName } from '@/constants/JobName';
 import { JobStatus } from '@/constants/JobStatus';
@@ -11,23 +10,22 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ISourceFile } from '@/models/ISourceFile';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileLoad() {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const queryClient = useQueryClient();
     const [processRunning, setProcessRunning] = useState(false);
     const [status, setStatus] = useState('');
     const [noOfFiles, setNoOfFiles] = useState(0);
     const jobName: JobName = JobName.SrcfileLoad;
-    const useCaseId = context.usecase.id;
-    const year = context.year;
     const { data, isLoading, refetch } = useQuery({
-        queryKey: QUERY_KEY.JOB_EVENT(jobName, useCaseId, year),
-        queryFn: () => jobService().getJobEvent(jobName, useCaseId, year)
+        queryKey: QUERY_KEY.JOB_EVENT(jobName, usecase.id, year),
+        queryFn: () => jobService().getJobEvent(jobName, usecase.id, year)
     });
     const querySourceFiles = useQuery({
-        queryKey: QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year),
-        queryFn: () => sourceFileService().getSourceFiles(useCaseId, year)
+        queryKey: QUERY_KEY.SOURCE_FILES(usecase.id, year),
+        queryFn: () => sourceFileService().getSourceFiles(usecase.id, year)
     });
     useEffect(() => {
         let intervalId;
@@ -55,10 +53,7 @@ export default function SourceFileLoad() {
     }, [querySourceFiles, querySourceFiles.data]);
     const processFiles = useMutation({
         mutationFn: async () => {
-            const resp = await sourceFileService().processSourceFiles(
-                context.usecase.id,
-                context.year
-            );
+            const resp = await sourceFileService().processSourceFiles(usecase.id, year);
             setStatus('Finished processing files.');
             setProcessRunning(false);
             return resp;
@@ -70,7 +65,7 @@ export default function SourceFileLoad() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({
-                queryKey: QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year)
+                queryKey: QUERY_KEY.SOURCE_FILES(usecase.id, year)
             });
         }
     });

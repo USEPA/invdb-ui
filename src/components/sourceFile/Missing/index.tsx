@@ -4,13 +4,13 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import { MdOutlineWarning } from 'react-icons/md';
-import { useState, useContext } from 'react';
+import { useState } from 'react';
 import SummaryInfo from '@/components/common/SummaryInfo';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import DataTable from '@/components/base/DataTable';
 import { GridColDef } from '@mui/x-data-grid';
 import { ISourceName } from '@/models/ISourceName';
 import { ISourceFile } from '@/models/ISourceFile';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileMissing({
     sourceNames,
@@ -19,11 +19,11 @@ export default function SourceFileMissing({
     sourceNames: ISourceName[];
     sourceFiles: ISourceFile[];
 }) {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const [open, setOpen] = useState(false);
     const summaryInfo = [
-        ['Year:', context.year.toString()],
-        ['Use Case:', context.usecase.displayName]
+        ['Year:', year.toString()],
+        ['Use Case:', usecase.displayName]
     ];
     const missingSourceFiles: { id: number; name: string; uploaded: string; processed: string }[] =
         [];

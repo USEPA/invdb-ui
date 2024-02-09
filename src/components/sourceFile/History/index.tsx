@@ -10,14 +10,14 @@ import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui
 import { areDatesEqual, formatDate } from '@/utils/dateUtil';
 import DataTable from '@/components/base/DataTable';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
-import { useContext, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import SourceFileRevert from '../Revert';
 import { ISourceFile } from '@/models/ISourceFile';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import SourceFileErrorLog from '../ErrorLog';
 import SummaryInfo from '@/components/common/SummaryInfo';
 import SourceFileDownload from '../Download';
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileHistory({
     sourceFile,
@@ -28,7 +28,7 @@ export default function SourceFileHistory({
     open: boolean;
     onClose: () => void;
 }) {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const sourceFileId = sourceFile.sourceFileId;
     const errorLogSourceFile = useRef<ISourceFile>();
     const downloadAttachmentIds: number[] = [];
@@ -117,8 +117,8 @@ export default function SourceFileHistory({
         }
     ];
     const summaryInfo = [
-        ['Year:', context.year.toString()],
-        ['Use Case:', context.usecase.displayName],
+        ['Year:', year.toString()],
+        ['Use Case:', usecase.displayName],
         ['Source Name:', sourceFile.sourceName]
     ];
     const handleChange = (attachmentId: number, event: React.ChangeEvent<HTMLInputElement>) => {

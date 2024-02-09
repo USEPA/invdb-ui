@@ -1,19 +1,18 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
 import SourceFileDisplay from '@/components/sourceFile/Display';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { useContext } from 'react';
 import SourceFileUpload from '@/components/sourceFile/Upload';
 import { useQuery } from '@tanstack/react-query';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { dimService } from '@/services/dimService';
 import { ISourceName } from '@/models/ISourceName';
 import SourceFileLoad from '@/components/sourceFile/Load';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFile() {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.SOURCE_NAMES(context.usecase.id),
-        queryFn: () => dimService().getSourceNamesByLayer(context.usecase.id)
+        queryKey: QUERY_KEY.SOURCE_NAMES(usecase.id),
+        queryFn: () => dimService().getSourceNamesByLayer(usecase.id)
     });
     if (isLoading) return <div>Loading...</div>;
     const sourceNames: ISourceName[] = data as ISourceName[];
@@ -26,7 +25,7 @@ export default function SourceFile() {
                             <CardContent>
                                 <h4>Upload Data Files</h4>
                                 <SourceFileUpload
-                                    key={context.usecase.name + '::' + context.year}
+                                    key={usecase.name + '::' + year}
                                     sourceNames={sourceNames}
                                 />
                             </CardContent>

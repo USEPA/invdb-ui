@@ -2,7 +2,10 @@ import { ENVVARIABLE } from '@/config';
 import axios, { AxiosHeaders } from 'axios';
 
 export class HttpService {
-    baseURL = ENVVARIABLE.invdbMsApiUrl;
+    private baseURL: string;
+    constructor(baseUrl?: string) {
+        this.baseURL = baseUrl ? baseUrl : ENVVARIABLE.invdbMsApiUrl;
+    }
     public async getJSON(url: string, params = {}): Promise<any> {
         const response = await axios.get(`${this.baseURL}${url}`, {
             params: params

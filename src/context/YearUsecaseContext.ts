@@ -1,5 +1,5 @@
 import { ILayer } from '@/models/ILayer';
-import { createContext } from 'react';
+import { createContext, useContext } from 'react';
 
 export const YearUsecaseContext = createContext(
     {} as {
@@ -7,3 +7,5 @@ export const YearUsecaseContext = createContext(
         usecase: ILayer;
     }
 );
+
+export const useYearUsecase = () => useContext(YearUsecaseContext);

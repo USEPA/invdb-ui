@@ -1,8 +1,7 @@
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
 import { sourceFileService } from '@/services/sourceFileService';
 import { useQuery } from '@tanstack/react-query';
-import { useContext, useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/base/DataTable';
 import Checkbox from '@mui/material/Checkbox';
@@ -18,11 +17,12 @@ import { ISourceName } from '@/models/ISourceName';
 import SourceFileDelete from '../Delete';
 import { ValidationStatus } from '@/constants/ValidationStatus';
 import { MdOutlineWarningAmber } from 'react-icons/md';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
 export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourceName[] }) {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const [isHistoryDialogOpen, setHistoryDialogOpen] = useState(false);
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const downloadAttachmentIds = useRef<number[]>([]);
@@ -143,8 +143,8 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         setHistoryDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year),
-        queryFn: () => sourceFileService().getSourceFiles(context.usecase.id, context.year)
+        queryKey: QUERY_KEY.SOURCE_FILES(usecase.id, year),
+        queryFn: () => sourceFileService().getSourceFiles(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
     const sourceFiles: ISourceFile[] = data ? (data as ISourceFile[]) : [];

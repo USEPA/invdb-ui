@@ -7,8 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { GridColDef } from '@mui/x-data-grid';
 import DataTable from '@/components/base/DataTable';
 import Export from '@/components/common/Export';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { useContext } from 'react';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IReport } from '@/models/IReport';
 import SummaryInfo from '@/components/common/SummaryInfo';
 import { formatDate } from '@/utils/dateUtil';
@@ -24,7 +23,7 @@ export default function ReportErrorLog({
     open: boolean;
     onClose: () => void;
 }) {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const id = report.reportId;
     const headers: GridColDef[] = [
         {
@@ -41,8 +40,8 @@ export default function ReportErrorLog({
         { field: 'explanation', headerName: 'Explanation', flex: 1 }
     ];
     const summaryInfo = [
-        ['Year:', context.year.toString()],
-        ['Use Case:', context.usecase.displayName],
+        ['Year:', year.toString()],
+        ['Use Case:', usecase.displayName],
         ['Report Name:', report.reportName],
         ['File Name:', report.attachmentName],
         ['Loaded:', formatDate(report.loadedDate + '')]

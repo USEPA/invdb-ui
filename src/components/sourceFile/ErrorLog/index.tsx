@@ -10,10 +10,9 @@ import DataTable from '@/components/base/DataTable';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
 import { ISourceFile } from '@/models/ISourceFile';
 import Export from '@/components/common/Export';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { useContext } from 'react';
 import SummaryInfo from '@/components/common/SummaryInfo';
 import { formatDate } from '@/utils/dateUtil';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileErrorLog({
     sourceFile,
@@ -24,7 +23,7 @@ export default function SourceFileErrorLog({
     open: boolean;
     onClose: () => void;
 }) {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const attachmentId = sourceFile.attachmentId;
     const headers: GridColDef[] = [
         {
@@ -46,8 +45,8 @@ export default function SourceFileErrorLog({
     });
     const sourceFileErrorLogs: ISourceFileErrorLog[] = data ? (data as ISourceFileErrorLog[]) : [];
     const summaryInfo = [
-        ['Year:', context.year.toString()],
-        ['Use Case:', context.usecase.displayName],
+        ['Year:', year.toString()],
+        ['Use Case:', usecase.displayName],
         ['Source Name:', sourceFile.sourceName],
         ['Data File Name:', sourceFile.attachmentName],
         ['Loaded:', formatDate(sourceFile.loadedDate + '')]

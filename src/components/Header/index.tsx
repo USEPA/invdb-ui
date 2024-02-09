@@ -1,5 +1,7 @@
 import epaLogo from '@/assets/images/epa_logo.gif';
+import { useAuth } from '@/context/AuthContext';
 export default function Header() {
+    const { user } = useAuth();
     return (
         <>
             <div className="logoBox">
@@ -12,7 +14,8 @@ export default function Header() {
                         <li id="not">&nbsp;</li>
                     </ul>
                     <div id="welcome">
-                        Hello, |&nbsp; <a href="/invDB/myprofile/profile.do">My Profile</a>
+                        Hello, {user?.firstName} {user?.lastName};{' '}
+                        <a href="/invDB/myprofile/profile.do">My Profile</a>
                     </div>
                 </div>
             </div>

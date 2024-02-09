@@ -1,21 +1,20 @@
-import { useContext } from 'react';
 import { validateSourceFile } from './validateSourceFile';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ISourceName } from '@/models/ISourceName';
 import { sourceFileService } from '@/services/sourceFileService';
 import { QueryKey } from '@tanstack/react-query';
 import FileUpload from '@/components/common/FileUpload';
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileUpload({ sourceNames }: { sourceNames: ISourceName[] }) {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const formDataAdditionalParams = [
-        { paramName: 'layer', paramValue: context.usecase.id + '' },
-        { paramName: 'year', paramValue: context.year + '' }
+        { paramName: 'layer', paramValue: usecase.id + '' },
+        { paramName: 'year', paramValue: year + '' }
     ];
-    const invalidateQueryKey: QueryKey = QUERY_KEY.SOURCE_FILES(context.usecase.id, context.year);
+    const invalidateQueryKey: QueryKey = QUERY_KEY.SOURCE_FILES(usecase.id, year);
     const queryFunction = (formData: FormData) => sourceFileService().createSourceFiles(formData);
-    const validateFunction = (file: File) => validateSourceFile(file, sourceNames, context.year);
+    const validateFunction = (file: File) => validateSourceFile(file, sourceNames, year);
 
     return (
         <FileUpload

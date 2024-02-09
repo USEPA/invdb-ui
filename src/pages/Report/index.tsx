@@ -1,11 +1,10 @@
 import { Box, Card, CardContent, Grid } from '@mui/material';
 import ReportDisplay from '@/components/report/Display';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
-import { useContext } from 'react';
 import ReportUpload from '@/components/report/Upload';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function Report() {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     return (
         <>
             <Grid container spacing={2}>
@@ -14,7 +13,7 @@ export default function Report() {
                         <Card>
                             <CardContent>
                                 <h4>Upload Reports</h4>
-                                <ReportUpload key={context.usecase.name + '::' + context.year} />
+                                <ReportUpload key={usecase.name + '::' + year} />
                             </CardContent>
                         </Card>
                     </Box>

@@ -1,10 +1,11 @@
 import Home from '@/pages/Home';
-import { RouteObject, createBrowserRouter } from 'react-router-dom';
-import SourceFile from '@/pages/SourceFile';
+import Layout from '@/pages/Layout';
+import Login from '@/pages/Login';
 import MainPage from '@/pages/MainPage';
 import NotImplemented from '@/pages/NotImplemented';
 import Report from '@/pages/Report';
-import Login from '@/pages/Login';
+import SourceFile from '@/pages/SourceFile';
+import { RouteObject, createBrowserRouter } from 'react-router-dom';
 
 const routes: RouteObject[] = [
     {
@@ -12,24 +13,29 @@ const routes: RouteObject[] = [
         element: <Login />
     },
     {
-        path: '/',
-        element: <MainPage />,
+        element: <Layout />,
         children: [
             {
-                index: true,
-                element: <Home />
-            },
-            {
-                path: 'dataFile',
-                element: <SourceFile />
-            },
-            {
-                path: 'report',
-                element: <Report />
-            },
-            {
-                path: 'notImplemented',
-                element: <NotImplemented />
+                path: '/',
+                element: <MainPage />,
+                children: [
+                    {
+                        path: 'home',
+                        element: <Home />
+                    },
+                    {
+                        path: 'dataFile',
+                        element: <SourceFile />
+                    },
+                    {
+                        path: 'report',
+                        element: <Report />
+                    },
+                    {
+                        path: 'notImplemented',
+                        element: <NotImplemented />
+                    }
+                ]
             }
         ]
     }

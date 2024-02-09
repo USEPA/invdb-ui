@@ -1,6 +1,5 @@
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { useQuery } from '@tanstack/react-query';
-import { useContext, useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import DataTable from '@/components/base/DataTable';
 import Checkbox from '@mui/material/Checkbox';
@@ -11,11 +10,12 @@ import { reportService } from '@/services/reportService';
 import ReportDownload from '../Download';
 import ReportErrorLog from '../ErrorLog';
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 const label = { inputProps: { 'aria-label': 'Select Report' } };
 
 export default function ReportDisplay() {
-    const context = useContext(YearUsecaseContext);
+    const { usecase, year } = useYearUsecase();
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const selectedReportIds = useRef<number[]>([]);
     const errorLogReport = useRef<IReport>();
@@ -94,8 +94,8 @@ export default function ReportDisplay() {
         setErrorDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.REPORTS(context.usecase.id, context.year),
-        queryFn: () => reportService().getReports(context.usecase.id, context.year)
+        queryKey: QUERY_KEY.REPORTS(usecase.id, year),
+        queryFn: () => reportService().getReports(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
     const reports: IReport[] = data ? (data as IReport[]) : [];
