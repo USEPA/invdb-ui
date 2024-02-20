@@ -32,6 +32,7 @@ export const AuthProvider = ({ children }) => {
     const login = (token, user) => {
         //setToken(LocalStorage.loadToken())
         setToken(token);
+        setUser(user);
         LocalStorage.saveToken(token);
         LocalStorage.saveUser(user);
         navigate('/');
@@ -42,8 +43,9 @@ export const AuthProvider = ({ children }) => {
         LocalStorage.removeUser();
         navigate('/login', { replace: true });
     };
-    const isTokenExpired = (expiryDate: number) => {
-        return Date.now() > expiryDate;
+    const isTokenExpired = (expiresInSeconds: string) => {
+        const expiresAt = Date.now() + parseInt(expiresInSeconds) * 1000;
+        return Date.now() > expiresAt;
     };
 
     return (
