@@ -9,6 +9,7 @@ export const AuthContext = createContext(
         logout: () => void;
         user: IUser | undefined;
         setUser: (user: IUser) => void;
+        isTokenExpired: (number) => boolean;
     }
 );
 

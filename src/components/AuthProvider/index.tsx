@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }) => {
             if (storedUser && storedToken) {
                 setUser(storedUser);
                 // Check if token is expired or not
-                if (isTokenExpired(storedToken.expires_in)) {
+                if (isTokenExpired(storedToken.expires_at)) {
                     navigate('/login');
                 }
                 setToken(storedToken);
@@ -30,7 +30,8 @@ export const AuthProvider = ({ children }) => {
         }
     }, [user, navigate]);
     const login = (token, user) => {
-        //setToken(LocalStorage.loadToken())
+        //set expiration time
+        token.expires_at = Date.now() + (token.expires_in ? 60 : 0) * 1000;
         setToken(token);
         setUser(user);
         LocalStorage.saveToken(token);
@@ -43,13 +44,12 @@ export const AuthProvider = ({ children }) => {
         LocalStorage.removeUser();
         navigate('/login', { replace: true });
     };
-    const isTokenExpired = (expiresInSeconds: string) => {
-        const expiresAt = Date.now() + parseInt(expiresInSeconds) * 1000;
+    const isTokenExpired = (expiresAt = 0) => {
         return Date.now() > expiresAt;
     };
 
     return (
-        <AuthContext.Provider value={{ token, login, logout, user, setUser }}>
+        <AuthContext.Provider value={{ token, login, logout, user, setUser, isTokenExpired }}>
             {children}
         </AuthContext.Provider>
     );
