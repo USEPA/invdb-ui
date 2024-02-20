@@ -1,18 +1,49 @@
 import { AuthContext } from '@/context/AuthContext';
+import { IToken } from '@/models/IToken';
 import { IUser } from '@/models/IUser';
-import { useState } from 'react';
+import { LocalStorage } from '@/models/LocalStorage';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const AuthProvider = ({ children }) => {
-    const [token, setToken] = useState('');
-    const [user, setUser] = useState<IUser | null>(null);
+    const navigate = useNavigate();
+    const [token, setToken] = useState<IToken>();
+    const [user, setUser] = useState<IUser>();
 
-    const login = (token) => {
+    useEffect(() => {
+        // Check if the user object is empty
+        if (!user) {
+            // Retrieve user object from local storage
+            const storedUser = LocalStorage.loadUser();
+            const storedToken = LocalStorage.loadToken();
+            if (storedUser && storedToken) {
+                setUser(storedUser);
+                // Check if token is expired or not
+                if (isTokenExpired(storedToken.expires_in)) {
+                    navigate('/login');
+                }
+                setToken(storedToken);
+            } else {
+                // If local storage is empty, redirect to login page
+                navigate('/login');
+            }
+        }
+    }, [user, navigate]);
+    const login = (token, user) => {
+        //setToken(LocalStorage.loadToken())
         setToken(token);
+        LocalStorage.saveToken(token);
+        LocalStorage.saveUser(user);
+        navigate('/');
     };
 
     const logout = () => {
-        setToken('');
-        //navigate('/login', { replace: true });
+        LocalStorage.removeToken();
+        LocalStorage.removeUser();
+        navigate('/login', { replace: true });
+    };
+    const isTokenExpired = (expiryDate: number) => {
+        return Date.now() > expiryDate;
     };
 
     return (

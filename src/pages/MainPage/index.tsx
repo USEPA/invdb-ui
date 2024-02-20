@@ -1,10 +1,10 @@
-import { Outlet, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { MainMenu } from '@/components/MainMenu';
+import YearDialog from '@/components/YearDialog';
+import { PAGE_DETAILS } from '@/constants/PageDetails';
+import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ILayer } from '@/models/ILayer';
-import { dimService } from '@/services/dimService';
-import { useQuery } from '@tanstack/react-query';
 import { IPublicationYear } from '@/models/IPublicationYear';
-import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
+import { dimService } from '@/services/dimService';
 import {
     Box,
     Button,
@@ -14,10 +14,10 @@ import {
     ToggleButton,
     ToggleButtonGroup
 } from '@mui/material';
-import YearDialog from '@/components/YearDialog';
-import { PAGE_DETAILS } from '@/constants/PageDetails';
-import { MainMenu } from '@/components/MainMenu';
-import { YearUsecaseContext } from '@/context/YearUsecaseContext';
+import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 
 export default function MainPage() {
     const location = useLocation();

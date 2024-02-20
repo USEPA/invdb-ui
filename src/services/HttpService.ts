@@ -1,27 +1,36 @@
 import { ENVVARIABLE } from '@/config';
-import axios, { AxiosHeaders } from 'axios';
+import { LocalStorage } from '@/models/LocalStorage';
+import axios, { AxiosHeaders, AxiosInstance } from 'axios';
 
 export class HttpService {
-    private baseURL: string;
-    constructor(baseUrl?: string) {
-        this.baseURL = baseUrl ? baseUrl : ENVVARIABLE.invdbMsApiUrl;
+    private axiosInstance: AxiosInstance;
+    constructor(withCredentials = true, baseUrl?: string) {
+        this.axiosInstance = axios.create({
+            baseURL: baseUrl ? baseUrl : ENVVARIABLE.invdbMsApiUrl,
+            withCredentials: withCredentials,
+            headers: withCredentials
+                ? {
+                      Authorization: 'Bearer ' + LocalStorage.loadToken()?.access_token
+                  }
+                : {}
+        });
     }
     public async getJSON(url: string, params = {}): Promise<any> {
-        const response = await axios.get(`${this.baseURL}${url}`, {
+        const response = await this.axiosInstance.get(url, {
             params: params
         });
         return response.data;
     }
 
     public async post(url: string, body: any, headers?: AxiosHeaders): Promise<any> {
-        const response = await axios.post(`${this.baseURL}${url}`, body, {
+        const response = await this.axiosInstance.post(url, body, {
             headers: headers ? headers : { 'Content-Type': 'application/x-www-form-urlencoded' }
         });
         return response.data;
     }
 
     public async getBLOB(url: string, params = {}): Promise<any> {
-        const response = await axios.get(`${this.baseURL}${url}`, {
+        const response = await this.axiosInstance.get(url, {
             responseType: 'blob',
             params: params,
             paramsSerializer: (params) => {

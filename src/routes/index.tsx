@@ -1,39 +1,45 @@
+import { AuthLayout } from '@/pages/AuthLayout';
 import Home from '@/pages/Home';
-import Layout from '@/pages/Layout';
 import Login from '@/pages/Login';
 import MainPage from '@/pages/MainPage';
 import NotImplemented from '@/pages/NotImplemented';
+import { PageLayout } from '@/pages/PageLayout';
 import Report from '@/pages/Report';
 import SourceFile from '@/pages/SourceFile';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
 
 const routes: RouteObject[] = [
     {
-        path: '/login',
-        element: <Login />
-    },
-    {
-        element: <Layout />,
+        element: <AuthLayout />,
         children: [
             {
-                path: '/',
-                element: <MainPage />,
+                path: '/login',
+                element: <Login />
+            },
+            {
+                element: <PageLayout />,
                 children: [
                     {
-                        path: 'home',
-                        element: <Home />
-                    },
-                    {
-                        path: 'dataFile',
-                        element: <SourceFile />
-                    },
-                    {
-                        path: 'report',
-                        element: <Report />
-                    },
-                    {
-                        path: 'notImplemented',
-                        element: <NotImplemented />
+                        path: '/',
+                        element: <MainPage />,
+                        children: [
+                            {
+                                index: true,
+                                element: <Home />
+                            },
+                            {
+                                path: '/dataFile',
+                                element: <SourceFile />
+                            },
+                            {
+                                path: '/report',
+                                element: <Report />
+                            },
+                            {
+                                path: '/notImplemented',
+                                element: <NotImplemented />
+                            }
+                        ]
                     }
                 ]
             }

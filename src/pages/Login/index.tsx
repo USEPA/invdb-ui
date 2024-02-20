@@ -1,9 +1,15 @@
-import Paper from '@mui/material/Paper';
-import './styles.scss';
 import epaLogo from '@/assets/images/epa_logo.gif';
 import LoginForm from '@/components/LoginForm';
+import { LocalStorage } from '@/models/LocalStorage';
+import Paper from '@mui/material/Paper';
+import { useEffect } from 'react';
+import './styles.scss';
 
 export default function Login() {
+    useEffect(() => {
+        LocalStorage.removeToken();
+        LocalStorage.removeUser();
+    });
     return (
         <div className="bkgrnd">
             {/* <Helmet> throwing UNSAFE_componentWillMount warning in console

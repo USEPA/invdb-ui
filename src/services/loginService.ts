@@ -1,9 +1,8 @@
-import { ENVVARIABLE } from '@/config';
 import { HttpService } from './HttpService';
 import { AxiosHeaders } from 'axios';
 
 export function loginService() {
-    const httpService = new HttpService(ENVVARIABLE.appAuthMsApiUrl);
+    const httpService = new HttpService(false);
     const loginAuth = async (userName: string, password: string) => {
         return httpService.post(
             '/login',

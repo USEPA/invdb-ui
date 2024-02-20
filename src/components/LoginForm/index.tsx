@@ -17,18 +17,18 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { userService } from '@/services/userService';
 import { IUser } from '@/models/IUser';
 import { CircularProgress } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
 
 export default function LoginForm() {
-    const navigate = useNavigate();
-    const { login, setUser } = useAuth();
+    const { login } = useAuth();
     const [loginErr, setLoginErr] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [usernameError, setUsernameError] = useState('');
     const [userLoading, setUserLoading] = useState(false);
-    const { data, isLoading, refetch } = useQuery({
+    const [tknLoading, setTknLoading] = useState(false);
+    const [userObj, setUserObj] = useState<IUser | null>();
+    const { refetch } = useQuery({
         queryKey: QUERY_KEY.USER_DETAILS(username),
         queryFn: () => userService().getUser(username),
         enabled: false
@@ -36,39 +36,64 @@ export default function LoginForm() {
     const loginMsMutation = useMutation({
         mutationFn: async () => loginService().loginAuth(username, password),
         onSuccess: (response) => {
-            login(response.result.token.access_token);
-            navigate('/home');
+            if (userObj) login(response.result.token, userObj);
+            // const tkn = response.result.token;
+            // // get user obj
+            // if (tkn) {
+            //     LocalStorage.saveToken(tkn);
+            //     // refetch();
+            //     // if (userObj) login(userObj);
+            //     // else setLoginErr('Error loading User details');
+            // } else {
+            //     setLoginErr('Error loading token.');
+            // }
         },
         onError: () => {
             setLoginErr('Invalid username or password. Please try again.');
+            setTknLoading(false);
         }
     });
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
             if (username) {
                 setUserLoading(true);
-                refetch();
+                try {
+                    refetch().then((res) => {
+                        if (res.data) {
+                            setUserObj(res.data as IUser);
+                            setUsernameError('');
+                        } else {
+                            setUserObj(null);
+                            setUsernameError('Not a registered invDB user');
+                        }
+                        setUserLoading(false);
+                    });
+                } catch (error) {
+                    setUserLoading(false);
+                    setLoginErr('Error fetching User data');
+                    console.error('Error fectching data:', error);
+                }
             } else {
                 setUsernameError('');
             }
         }, 1000);
         return () => clearTimeout(delayDebounceFn);
-    }, [username]);
+    }, [username, refetch]);
     const handleUsername = (name: string) => {
         setUsername(name);
     };
-    useEffect(() => {
-        if (!isLoading) {
-            if (data) {
-                setUser(data as IUser);
-                setUsernameError('');
-            } else {
-                setUser(null);
-                setUsernameError('Not a registered invDB user');
-            }
-            setUserLoading(false);
-        }
-    }, [isLoading, data]);
+    // useEffect(() => {
+    //     if (!isLoading) {
+    //         if (data) {
+    //             setUserObj(data as IUser);
+    //             setUsernameError('');
+    //         } else {
+    //             setUserObj(null);
+    //             setUsernameError('Not a registered invDB user');
+    //         }
+    //         setUserLoading(false);
+    //     }
+    // }, [refetch]);
     const handleClickShowPassword = () => setShowPassword((show) => !show);
     const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
@@ -76,6 +101,7 @@ export default function LoginForm() {
 
     const onLogin = (e: any) => {
         e.preventDefault();
+        setTknLoading(true);
         loginMsMutation.mutate();
     };
 
@@ -116,7 +142,7 @@ export default function LoginForm() {
                             </InputAdornment>
                         }
                         label="Password"
-                        disabled={!!usernameError || username === ''}
+                        disabled={!!usernameError || username === '' || userLoading}
                     />
                 </FormControl>
                 <div className="err">{loginErr}</div>
@@ -124,9 +150,9 @@ export default function LoginForm() {
                     sx={{ mt: 2, width: '100%' }}
                     variant="contained"
                     type="submit"
-                    disabled={!!usernameError || username === '' || password === ''}
+                    disabled={!!usernameError || username === '' || password === '' || tknLoading}
                 >
-                    Login
+                    Login {tknLoading && <CircularProgress size={20} />}
                 </Button>
             </form>
         </Box>
