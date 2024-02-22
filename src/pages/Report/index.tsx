@@ -2,6 +2,7 @@ import { Box, Card, CardContent, Grid } from '@mui/material';
 import ReportDisplay from '@/components/report/Display';
 import ReportUpload from '@/components/report/Upload';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import ReportProcess from '@/components/report/Process';
 
 export default function Report() {
     const { usecase, year } = useYearUsecase();
@@ -23,6 +24,7 @@ export default function Report() {
                         <Card>
                             <CardContent>
                                 <h4>Process Reports (ETL)</h4>
+                                <ReportProcess />
                             </CardContent>
                         </Card>
                     </Box>

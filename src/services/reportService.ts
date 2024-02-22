@@ -24,10 +24,18 @@ export function reportService() {
             reportId: reportId
         });
     };
+
+    const processReports = async (layerId: number, reportingYear: number) => {
+        return httpService.post('/reports/process', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
     return {
         getReports,
         createReports,
         downloadReports,
-        getErrorLogs
+        getErrorLogs,
+        processReports
     };
 }
