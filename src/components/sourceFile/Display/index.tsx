@@ -75,6 +75,11 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
             }
         },
         {
+            field: 'loadedBy',
+            headerName: 'Loaded',
+            flex: 0.75
+        },
+        {
             field: 'hasError',
             headerName: 'Load Errors',
             flex: 0.4,

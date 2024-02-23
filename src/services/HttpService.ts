@@ -7,6 +7,9 @@ export class HttpService {
     constructor(withCredentials = true, baseUrl?: string) {
         this.axiosInstance = axios.create({
             baseURL: baseUrl ? baseUrl : ENVVARIABLE.invdbMsApiUrl,
+            params: {
+                user: LocalStorage.loadUser()?.userId
+            },
             withCredentials: withCredentials,
             headers: withCredentials
                 ? {

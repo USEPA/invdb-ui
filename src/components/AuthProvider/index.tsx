@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
     }, [user, navigate]);
     const login = (token, user) => {
         //set expiration time
-        token.expires_at = Date.now() + (token.expires_in ? 60 : 0) * 1000;
+        token.expires_at = Date.now() + (token.expires_in ? token.expires_in : 0) * 1000;
         setToken(token);
         setUser(user);
         LocalStorage.saveToken(token);
