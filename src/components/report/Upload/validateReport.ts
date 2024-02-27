@@ -40,7 +40,7 @@ export async function validateReport(file: File): Promise<string[]> {
                 errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName3));
             }
             //6. Check for Queries_Results tab
-            const sheetName4 = 'Queries_Results';
+            const sheetName4 = 'Query_Results';
             if (!workbook.SheetNames.includes(sheetName4)) {
                 errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName4));
             }
