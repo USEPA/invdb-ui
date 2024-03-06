@@ -1,3 +1,4 @@
+import Unredacted from '@/components/publication/Unredacted';
 import { AuthLayout } from '@/pages/AuthLayout';
 import Home from '@/pages/Home';
 import Login from '@/pages/Login';
@@ -6,6 +7,7 @@ import NotImplemented from '@/pages/NotImplemented';
 import { PageLayout } from '@/pages/PageLayout';
 import Report from '@/pages/Report';
 import SourceFile from '@/pages/SourceFile';
+import Publication from '@/pages/Publication';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
 
 const routes: RouteObject[] = [
@@ -28,12 +30,26 @@ const routes: RouteObject[] = [
                                 element: <Home />
                             },
                             {
-                                path: '/dataFile',
+                                path: 'dataFile',
                                 element: <SourceFile />
                             },
                             {
-                                path: '/report',
+                                path: 'report',
                                 element: <Report />
+                            },
+                            {
+                                path: 'publication',
+                                element: <Publication />,
+                                children: [
+                                    {
+                                        path: 'unredacted',
+                                        element: <Unredacted />
+                                    },
+                                    {
+                                        path: 'refined',
+                                        element: <NotImplemented />
+                                    }
+                                ]
                             },
                             {
                                 path: '/notImplemented',

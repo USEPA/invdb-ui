@@ -50,7 +50,7 @@ export function ListDisplay() {
                     <Collapse in={openItem === 2} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
                             <ListItemButton sx={{ pl: 4 }}>
-                                <Link to="/notImplemented">Unredacted Data Tables</Link>
+                                <Link to="/publication/unredacted">Unredacted Data Tables</Link>
                             </ListItemButton>
                             <ListItemButton sx={{ pl: 4 }}>
                                 <Link to="/notImplemented">Refined Data Tables</Link>

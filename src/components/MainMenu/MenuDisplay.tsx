@@ -41,7 +41,7 @@ export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
                 </MenuItem>
                 <Divider />
                 <MenuItem>
-                    <Link to="/notImplemented" onClick={handleClose}>
+                    <Link to="/publication/unredacted" onClick={handleClose}>
                         Publication
                     </Link>
                 </MenuItem>

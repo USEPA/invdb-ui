@@ -42,5 +42,26 @@ export const PAGE_DETAILS: IPageDetails[] = [
             values in reports or templates.
         </p>`
         }
+    },
+    {
+        path: '/publication/unredacted',
+        details: {
+            title: 'Publication',
+            description: ` <p>
+            On this screen underacted data tables are created by importing archive data from
+            Source Files and Reports that have been loaded and undergone quality control review.
+        </p>`
+        }
+    },
+    {
+        path: '/publication/refined',
+        details: {
+            title: 'Publication',
+            description: ` <p>
+            On this screen previously created underacted data tables are redacted and refined in 
+            order to create and review refined data tables. JSONs will be created from these 
+            refined data tables.
+        </p>`
+        }
     }
 ];

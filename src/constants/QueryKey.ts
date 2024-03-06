@@ -6,5 +6,7 @@ export const QUERY_KEY = {
     SOURCE_FILE_ATTACHMENTS: (sourceFileId: number) => ['sourceFileAttachments', sourceFileId],
     REPORTS: (usecaseId: number, year: number) => ['report', usecaseId, year],
     JOB_EVENT: (jobName: JobName, usecaseId: number, year: number) => [jobName, usecaseId, year],
-    USER_DETAILS: (username: string) => ['user', username]
+    USER_DETAILS: (username: string) => ['user', username],
+    PUB_VERSIONS: (usecaseId: number, year: number) => ['pubVersions', usecaseId, year],
+    PUB_OBJECTS: (versionId: number) => ['pubObjects', versionId]
 };

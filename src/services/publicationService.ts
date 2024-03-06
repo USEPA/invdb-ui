@@ -1,0 +1,31 @@
+import { HttpService } from './HttpService';
+
+export function publicationService() {
+    const httpService = new HttpService();
+    const getVersions = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/publication/versions', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+
+    const createVersion = async (layerId: number, yearId: number, version: string) => {
+        const formData = new FormData();
+        formData.append('layer', layerId + '');
+        formData.append('year', yearId + '');
+        formData.append('version', version);
+        return httpService.post('/publication/createVersion', formData);
+    };
+
+    const getPublicationObjects = async (pubVersionId: number) => {
+        return httpService.getJSON('/publication/pubObjects', {
+            version: pubVersionId
+        });
+    };
+
+    return {
+        getVersions,
+        createVersion,
+        getPublicationObjects
+    };
+}

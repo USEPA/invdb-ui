@@ -1,7 +1,7 @@
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import { dimService } from '@/services/dimService';
 import { useQuery } from '@tanstack/react-query';
-import { MenuItem } from '@mui/material';
+import MenuItem from '@mui/material/MenuItem';
 import { useState } from 'react';
 import { IDimPublicationYear } from '@/models/IDimPublicationYear';
 
