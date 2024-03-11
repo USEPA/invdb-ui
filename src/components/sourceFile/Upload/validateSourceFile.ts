@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { readExcelCell } from '@/components/common/FileDropzone/readExcelCellData';
+import { readExcelCell } from '@/utils/readExcelCellData';
 import { ISourceName } from '@/models/ISourceName';
 import { ERROR_MESSAGE } from '@/constants/ErrorMessage';
 import { SOURCEFILE_HEADERS } from '@/constants/SourceFileHeaders';

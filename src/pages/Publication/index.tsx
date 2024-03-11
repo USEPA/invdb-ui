@@ -1,25 +1,19 @@
 import ConfirmationDialog from '@/components/ConfirmationDialog';
+import PublicationData from '@/components/publication/Data';
+import PublicationVersion from '@/components/publication/Version';
+import { PubVersion } from '@/constants/PubVersion';
 import { QUERY_KEY } from '@/constants/QueryKey';
-import { PublicationContext } from '@/context/PublicationContext';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IPublicationObject } from '@/models/IPublicationObject';
 import { IPublicationVersion } from '@/models/IPublicationVersion';
 import { publicationService } from '@/services/publicationService';
-import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
-import PublicationVersion from '@/components/publication/Version';
-import CircularProgress from '@mui/material/CircularProgress';
-import { PubVersion } from '@/constants/PubVersion';
-import { IPublicationObject } from '@/models/IPublicationObject';
-import PublicationData from '@/components/publication/Data';
 
 export default function Publication() {
     const { usecase, year } = useYearUsecase();
-    const location = useLocation();
     const queryClient = useQueryClient();
     const [versionName, setVersionName] = useState('');
     const [versionId, setVersionId] = useState<number>(0);

@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { readExcelCell } from '@/components/common/FileDropzone/readExcelCellData';
+import { readExcelCell } from '@/utils/readExcelCellData';
 import { ERROR_MESSAGE } from '@/constants/ErrorMessage';
 
 export async function validateReport(file: File): Promise<string[]> {

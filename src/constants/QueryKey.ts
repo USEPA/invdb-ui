@@ -8,5 +8,6 @@ export const QUERY_KEY = {
     JOB_EVENT: (jobName: JobName, usecaseId: number, year: number) => [jobName, usecaseId, year],
     USER_DETAILS: (username: string) => ['user', username],
     PUB_VERSIONS: (usecaseId: number, year: number) => ['pubVersions', usecaseId, year],
-    PUB_OBJECTS: (versionId: number) => ['pubObjects', versionId]
+    PUB_OBJECTS: (versionId: number) => ['pubObjects', versionId],
+    PUB_OBJECT_RAWDATA: (pubObjId: number) => ['pubObjRawData', pubObjId]
 };

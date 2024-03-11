@@ -23,9 +23,21 @@ export function publicationService() {
         });
     };
 
+    const savePublicationObject = async (formData: FormData) => {
+        return httpService.post('/publication/save', formData);
+    };
+
+    const getPubObjRawData = async (pubObjectId: number) => {
+        return httpService.getJSON('/publication/pubObjRawData', {
+            pubObjectId: pubObjectId
+        });
+    };
+
     return {
         getVersions,
         createVersion,
-        getPublicationObjects
+        getPublicationObjects,
+        savePublicationObject,
+        getPubObjRawData
     };
 }

@@ -15,7 +15,9 @@ export default function PublicationData({ versionId }: { versionId: number }) {
         queryFn: () => publicationService().getPublicationObjects(versionId)
     });
     return (
-        <PublicationContext.Provider value={{ pubObjects: pubObjectQuery.data }}>
+        <PublicationContext.Provider
+            value={{ pubObjects: pubObjectQuery.data, versionId: versionId }}
+        >
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Tabs value={location.pathname} aria-label="Publication Steps">
                     <Tab

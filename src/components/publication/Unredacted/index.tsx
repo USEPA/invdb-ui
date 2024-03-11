@@ -1,23 +1,43 @@
+import FileUploadButton from '@/components/FileUploadButton';
 import DataTable from '@/components/base/DataTable';
+import { QUERY_KEY } from '@/constants/QueryKey';
 import { usePublication } from '@/context/PublicationContext';
+import { publicationService } from '@/services/publicationService';
 import { formatDate } from '@/utils/dateUtil';
-import { Button } from '@mui/material';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { QueryKey } from '@tanstack/react-query';
+import { validatePubFile } from './validatePubFile';
+import Button from '@mui/material/Button';
+import { useState } from 'react';
+import JsonView from '../JsonView';
 
 export default function Unredacted() {
-    const { pubObjects } = usePublication();
+    const { pubObjects, versionId } = usePublication();
+    const invalidateQueryKey: QueryKey = QUERY_KEY.PUB_OBJECTS(versionId);
+    const queryFunction = (formData: FormData) =>
+        publicationService().savePublicationObject(formData);
+    const [isJsonDialogOpen, setJsonDialogOpen] = useState(false);
+    const [pubObjId, setPubObjId] = useState(0);
+    const handleViewJson = (val: number) => {
+        setPubObjId(val);
+        setJsonDialogOpen(true);
+    };
     const headers: GridColDef[] = [
         {
             field: 'pubObjectId',
             headerName: '',
             width: 7,
             renderCell: (params: GridRenderCellParams) => (
-                <>
-                    <Button>{params.row.prepareButtonText}</Button>
-                </>
+                <FileUploadButton
+                    buttonName={params.row.prepareButtonText}
+                    queryFunction={queryFunction}
+                    invalidateQueryKey={invalidateQueryKey}
+                    formDataAdditionalParams={[{ paramName: 'pubObjId', paramValue: params.value }]}
+                    fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
+                />
             )
         },
         {
@@ -28,7 +48,21 @@ export default function Unredacted() {
         {
             field: 'totalRecordsRaw',
             headerName: 'Records',
-            flex: 0.25
+            flex: 0.25,
+            renderCell: (params: GridRenderCellParams) =>
+                params.value && (
+                    <>
+                        {params.value}(
+                        <Button
+                            variant="text"
+                            onClick={() => handleViewJson(params.row.pubObjectId)}
+                            style={{ textTransform: 'none', paddingLeft: '0px' }}
+                        >
+                            View
+                        </Button>
+                        )
+                    </>
+                )
         },
         {
             field: 'lastImportDate',
@@ -59,12 +93,21 @@ export default function Unredacted() {
         }
     ];
     return (
-        <Box>
-            <Card>
-                <CardContent>
-                    <DataTable columns={headers} rows={pubObjects} rowIdColumn="pubObjectId" />
-                </CardContent>
-            </Card>
-        </Box>
+        <>
+            <Box>
+                <Card>
+                    <CardContent>
+                        <DataTable columns={headers} rows={pubObjects} rowIdColumn="pubObjectId" />
+                    </CardContent>
+                </Card>
+            </Box>
+            {isJsonDialogOpen && (
+                <JsonView
+                    pubObjectId={pubObjId}
+                    open={isJsonDialogOpen}
+                    handleClose={() => setJsonDialogOpen(false)}
+                />
+            )}
+        </>
     );
 }
