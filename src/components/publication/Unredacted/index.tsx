@@ -25,25 +25,39 @@ export default function Unredacted() {
         setPubObjId(val);
         setJsonDialogOpen(true);
     };
+    const handleButtonClick = () => {
+        alert('Not Implemented. Requires Python script.');
+    };
     const headers: GridColDef[] = [
         {
             field: 'pubObjectId',
             headerName: '',
             width: 7,
-            renderCell: (params: GridRenderCellParams) => (
-                <FileUploadButton
-                    buttonName={params.row.prepareButtonText}
-                    queryFunction={queryFunction}
-                    invalidateQueryKey={invalidateQueryKey}
-                    formDataAdditionalParams={[{ paramName: 'pubObjId', paramValue: params.value }]}
-                    fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
-                />
-            )
+            renderCell: (params: GridRenderCellParams) =>
+                params.row.prepareButtonScript === 'na' ? (
+                    <FileUploadButton
+                        buttonName={params.row.prepareButtonText}
+                        queryFunction={queryFunction}
+                        invalidateQueryKey={invalidateQueryKey}
+                        formDataAdditionalParams={[
+                            { paramName: 'pubObjId', paramValue: params.value },
+                            {
+                                paramName: 'prepareScript',
+                                paramValue: params.row.prepareButtonScript
+                            }
+                        ]}
+                        fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
+                    />
+                ) : (
+                    <Button onClick={handleButtonClick} variant="contained">
+                        {params.row.prepareButtonText}
+                    </Button>
+                )
         },
         {
             field: 'rowName',
             headerName: 'Unredacted Table Name',
-            flex: 0.75
+            flex: 0.5
         },
         {
             field: 'totalRecordsRaw',
