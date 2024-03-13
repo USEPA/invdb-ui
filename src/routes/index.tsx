@@ -9,6 +9,7 @@ import Report from '@/pages/Report';
 import SourceFile from '@/pages/SourceFile';
 import Publication from '@/pages/Publication';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
+import Refined from '@/components/publication/Refined';
 
 const routes: RouteObject[] = [
     {
@@ -47,7 +48,7 @@ const routes: RouteObject[] = [
                                     },
                                     {
                                         path: 'refined',
-                                        element: <NotImplemented />
+                                        element: <Refined />
                                     }
                                 ]
                             },

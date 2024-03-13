@@ -33,7 +33,6 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: 'key',
             headerName: '',
-            width: 7,
             renderCell: (params: GridRenderCellParams) => (
                 <>
                     <Checkbox
@@ -51,7 +50,6 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: 'sourceName',
             headerName: 'Source Name',
-            flex: 1,
             renderCell: (params: GridRenderCellParams) => (
                 <>
                     {params.row.validationStatus === ValidationStatus.Failed && (
@@ -62,11 +60,10 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                 </>
             )
         },
-        { field: 'sectorName', headerName: 'Sector', flex: 0.5 },
+        { field: 'sectorName', headerName: 'Sector' },
         {
             field: 'loadedDate',
             headerName: 'Loaded',
-            flex: 0.75,
             valueFormatter: (params: GridValueFormatterParams<string>) => {
                 if (params.value == null) {
                     return '';
@@ -76,13 +73,11 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         },
         {
             field: 'loadedBy',
-            headerName: 'Loaded',
-            flex: 0.75
+            headerName: 'Loaded'
         },
         {
             field: 'hasError',
             headerName: 'Load Errors',
-            flex: 0.4,
             renderCell: (params: GridRenderCellParams<any, boolean>) => (
                 <>
                     {params.value && (
@@ -100,7 +95,6 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: 'processedDate',
             headerName: 'Processed',
-            flex: 0.75,
             valueFormatter: (params: GridValueFormatterParams<string>) => {
                 if (params.value == null) {
                     return '';
@@ -108,11 +102,10 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                 return formatDate(params.value);
             }
         },
-        { field: 'attachmentName', headerName: 'Data File Name', flex: 1 },
+        { field: 'attachmentName', headerName: 'Data File Name' },
         {
             field: '',
             headerName: 'History',
-            flex: 0.25,
             renderCell: (params: GridRenderCellParams) => (
                 <Button
                     variant="text"

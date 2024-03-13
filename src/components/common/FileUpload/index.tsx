@@ -9,8 +9,8 @@ import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
-import CircularProgress from '@mui/material/CircularProgress';
 import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
+import Loading from '@/components/Loading';
 
 export default function FileUpload({
     queryFunction,
@@ -93,24 +93,7 @@ export default function FileUpload({
     };
     return (
         <>
-            {isDisabled && (
-                <div
-                    style={{
-                        position: 'fixed',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        background: 'rgba(255, 255, 255, 0.7)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        zIndex: 9999
-                    }}
-                >
-                    <CircularProgress />
-                </div>
-            )}
+            {isDisabled && <Loading />}
             <FileDropzone onDrop={handleDrop} />
             {fileErrors.length > 0 && (
                 <Alert

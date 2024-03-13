@@ -5,7 +5,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
-import CircularProgress from '@mui/material/CircularProgress';
+import Loading from '@/components/Loading';
 
 export default function FileUploadButton({
     buttonName,
@@ -71,24 +71,7 @@ export default function FileUploadButton({
     };
     return (
         <>
-            {isDisabled && (
-                <div
-                    style={{
-                        position: 'fixed',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        background: 'rgba(255, 255, 255, 0.7)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        zIndex: 9999
-                    }}
-                >
-                    <CircularProgress />
-                </div>
-            )}
+            {isDisabled && <Loading />}
             <div>
                 <input
                     type="file"

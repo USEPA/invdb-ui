@@ -18,18 +18,20 @@ export default function DataTable({
         return <div>No data available</div>;
     }
     return (
-        <div style={{ height: 370, width: '100%' }}>
+        <div style={{ width: '100%', overflowX: 'auto' }}>
             {loading ? (
                 <CircularProgress />
             ) : (
                 <DataGrid
                     initialState={{
-                        pagination: { paginationModel: { pageSize: 5 } }
+                        pagination: { paginationModel: { pageSize: rows.length } } // Set pageSize to display all rows without pagination
                     }}
                     columns={columns}
                     rows={rows}
                     getRowId={getRowId}
-                    pageSizeOptions={[5, 10, 25]}
+                    density="compact"
+                    hideFooterPagination
+                    autoHeight // Enable auto height mode if needed
                 />
             )}
         </div>

@@ -1,13 +1,12 @@
 import ConfirmationDialog from '@/components/ConfirmationDialog';
+import Loading from '@/components/Loading';
 import PublicationData from '@/components/publication/Data';
 import PublicationVersion from '@/components/publication/Version';
 import { PubVersion } from '@/constants/PubVersion';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
-import { IPublicationObject } from '@/models/IPublicationObject';
 import { IPublicationVersion } from '@/models/IPublicationVersion';
 import { publicationService } from '@/services/publicationService';
-import CircularProgress from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
@@ -25,7 +24,6 @@ export default function Publication() {
         queryKey: QUERY_KEY.PUB_VERSIONS(usecase.id, year),
         queryFn: () => publicationService().getVersions(usecase.id, year)
     });
-    const [pubObjects, setPubObjects] = useState<IPublicationObject[]>([]);
     const addVersion = useMutation({
         mutationFn: async () => publicationService().createVersion(usecase.id, year, versionName),
         onSuccess: () => {
@@ -84,24 +82,7 @@ export default function Publication() {
     if (isLoading) return <div>Loading...</div>;
     return (
         <>
-            {isDisabled && (
-                <div
-                    style={{
-                        position: 'fixed',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        background: 'rgba(255, 255, 255, 0.7)',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        zIndex: 9999
-                    }}
-                >
-                    <CircularProgress />
-                </div>
-            )}
+            {isDisabled && <Loading />}
             <Grid container spacing={2}>
                 <Grid xs={6}>
                     <PublicationVersion

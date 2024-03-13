@@ -9,5 +9,6 @@ export const QUERY_KEY = {
     USER_DETAILS: (username: string) => ['user', username],
     PUB_VERSIONS: (usecaseId: number, year: number) => ['pubVersions', usecaseId, year],
     PUB_OBJECTS: (versionId: number) => ['pubObjects', versionId],
-    PUB_OBJECT_RAWDATA: (pubObjId: number) => ['pubObjRawData', pubObjId]
+    PUB_OBJECT_RAWDATA: (pubObjId: number) => ['pubObjRawData', pubObjId],
+    PUB_OBJECT_REFINEDDATA: (pubObjId: number) => ['pubObjRefinedData', pubObjId]
 };

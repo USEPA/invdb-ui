@@ -33,11 +33,22 @@ export function publicationService() {
         });
     };
 
+    const executeRefine = async (formData: FormData) => {
+        return httpService.post('/publication/refine', formData);
+    };
+
+    const getPubObjRefinedData = async (pubObjectId: number) => {
+        return httpService.getJSON('/publication/pubObjRefinedData', {
+            pubObjectId: pubObjectId
+        });
+    };
     return {
         getVersions,
         createVersion,
         getPublicationObjects,
         savePublicationObject,
-        getPubObjRawData
+        getPubObjRawData,
+        executeRefine,
+        getPubObjRefinedData
     };
 }

@@ -1,25 +1,25 @@
-import { QUERY_KEY } from '@/constants/QueryKey';
-import { publicationService } from '@/services/publicationService';
-import { useQuery } from '@tanstack/react-query';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import Button from '@mui/material/Button';
 import { CircularProgress } from '@mui/material';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { QueryKey, useQuery } from '@tanstack/react-query';
 
 export default function JsonView({
-    pubObjectId,
+    queryFunction,
+    queryKey,
     open,
     handleClose
 }: {
-    pubObjectId: number;
+    queryFunction: () => Promise<any>;
+    queryKey: QueryKey;
     open: boolean;
     handleClose: () => void;
 }) {
     const { isLoading, isError, data, error } = useQuery({
-        queryKey: QUERY_KEY.PUB_OBJECT_RAWDATA(pubObjectId),
-        queryFn: () => publicationService().getPubObjRawData(pubObjectId)
+        queryKey: queryKey,
+        queryFn: queryFunction
     });
     return (
         <Dialog

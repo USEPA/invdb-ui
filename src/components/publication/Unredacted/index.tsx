@@ -13,8 +13,11 @@ import { validatePubFile } from './validatePubFile';
 import Button from '@mui/material/Button';
 import { useState } from 'react';
 import JsonView from '../JsonView';
+import { PUBFILE_HEADERS } from '@/constants/PubFileHeaders';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function Unredacted() {
+    const { year } = useYearUsecase();
     const { pubObjects, versionId } = usePublication();
     const invalidateQueryKey: QueryKey = QUERY_KEY.PUB_OBJECTS(versionId);
     const queryFunction = (formData: FormData) =>
@@ -30,7 +33,7 @@ export default function Unredacted() {
     };
     const headers: GridColDef[] = [
         {
-            field: 'pubObjectId',
+            field: 'rowPrefix',
             headerName: '',
             width: 7,
             renderCell: (params: GridRenderCellParams) =>
@@ -40,10 +43,16 @@ export default function Unredacted() {
                         queryFunction={queryFunction}
                         invalidateQueryKey={invalidateQueryKey}
                         formDataAdditionalParams={[
-                            { paramName: 'pubObjId', paramValue: params.value },
+                            { paramName: 'pubObjId', paramValue: params.row.pubObjectId },
                             {
                                 paramName: 'prepareScript',
                                 paramValue: params.row.prepareButtonScript
+                            },
+                            {
+                                paramName: 'tableName',
+                                paramValue: `${PUBFILE_HEADERS.get(params.value)?.rowPrefix}_${
+                                    PUBFILE_HEADERS.get(params.value)?.rowSuffixPrepare
+                                }_${year}`
                             }
                         ]}
                         fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
@@ -117,7 +126,8 @@ export default function Unredacted() {
             </Box>
             {isJsonDialogOpen && (
                 <JsonView
-                    pubObjectId={pubObjId}
+                    queryFunction={() => publicationService().getPubObjRawData(pubObjId)}
+                    queryKey={QUERY_KEY.PUB_OBJECT_RAWDATA(pubObjId)}
                     open={isJsonDialogOpen}
                     handleClose={() => setJsonDialogOpen(false)}
                 />
