@@ -18,7 +18,7 @@ export default function DataTable({
         return <div>No data available</div>;
     }
     return (
-        <div style={{ width: '100%', overflowX: 'auto' }}>
+        <div style={{ width: '100%', overflowX: 'scroll' }}>
             {loading ? (
                 <CircularProgress />
             ) : (

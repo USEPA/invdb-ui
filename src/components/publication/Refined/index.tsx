@@ -14,6 +14,7 @@ import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import JsonView from '../JsonView';
+import BaseButton from '@/components/base/Button';
 
 export default function Refined() {
     const { year } = useYearUsecase();
@@ -62,9 +63,9 @@ export default function Refined() {
         {
             field: 'rowPrefix',
             headerName: '',
-            width: 7,
+            flex: 0.25,
             renderCell: (params: GridRenderCellParams) => (
-                <Button
+                <BaseButton
                     onClick={() =>
                         handleButtonClick(
                             params.row.pubObjectId,
@@ -76,8 +77,8 @@ export default function Refined() {
                     }
                     variant="contained"
                 >
-                    {params.row.prepareButtonText}
-                </Button>
+                    {params.row.refineButtonText}
+                </BaseButton>
             )
         },
         {

@@ -15,6 +15,7 @@ import { useState } from 'react';
 import JsonView from '../JsonView';
 import { PUBFILE_HEADERS } from '@/constants/PubFileHeaders';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import BaseButton from '@/components/base/Button';
 
 export default function Unredacted() {
     const { year } = useYearUsecase();
@@ -35,7 +36,7 @@ export default function Unredacted() {
         {
             field: 'rowPrefix',
             headerName: '',
-            width: 7,
+            flex: 0.25,
             renderCell: (params: GridRenderCellParams) =>
                 params.row.prepareButtonScript === 'na' ? (
                     <FileUploadButton
@@ -58,9 +59,9 @@ export default function Unredacted() {
                         fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
                     />
                 ) : (
-                    <Button onClick={handleButtonClick} variant="contained">
+                    <BaseButton onClick={handleButtonClick} variant="contained">
                         {params.row.prepareButtonText}
-                    </Button>
+                    </BaseButton>
                 )
         },
         {

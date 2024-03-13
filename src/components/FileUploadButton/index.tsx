@@ -6,6 +6,7 @@ import DialogActions from '@mui/material/DialogActions';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import Loading from '@/components/Loading';
+import BaseButton from '@/components/base/Button';
 
 export default function FileUploadButton({
     buttonName,
@@ -81,9 +82,9 @@ export default function FileUploadButton({
                     accept=".xlsx" // Specify accepted file types if needed
                     multiple={false} // Allow only one file to be selected
                 />
-                <Button variant="contained" onClick={handleButtonClick}>
+                <BaseButton variant="contained" onClick={handleButtonClick}>
                     {buttonName}
-                </Button>
+                </BaseButton>
             </div>
             <Dialog
                 open={openErrDialog}

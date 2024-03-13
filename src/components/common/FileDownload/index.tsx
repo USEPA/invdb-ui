@@ -5,6 +5,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 import { MdDownload } from 'react-icons/md';
+import BaseButton from '@/components/base/Button';
 
 export function FileDownload({
     fileIds,
@@ -66,7 +67,7 @@ export function FileDownload({
         //     }}
         // >
         <div>
-            <Button
+            <BaseButton
                 variant="text"
                 onClick={handleDownload}
                 disabled={isLoading}
@@ -74,7 +75,7 @@ export function FileDownload({
             >
                 <MdDownload /> Download Selected&nbsp;
                 {isLoading && <CircularProgress size={24} color="inherit" />}
-            </Button>
+            </BaseButton>
             <Snackbar
                 open={isError}
                 anchorOrigin={{ vertical: 'top', horizontal: 'right' }}

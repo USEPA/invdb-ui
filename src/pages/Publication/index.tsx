@@ -20,13 +20,19 @@ export default function Publication() {
     const [versions, setVersions] = useState<IPublicationVersion[]>([]);
     const [isDisabled, setDisabled] = useState(false);
     const version = useRef('');
+    useEffect(() => {
+        setVersionName('');
+        setVersionId(0);
+    }, [usecase.id, year]);
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.PUB_VERSIONS(usecase.id, year),
         queryFn: () => publicationService().getVersions(usecase.id, year)
     });
     const addVersion = useMutation({
         mutationFn: async () => publicationService().createVersion(usecase.id, year, versionName),
-        onSuccess: () => {
+        onSuccess: (data) => {
+            setVersionId(data);
+            setVersions([]);
             setDisabled(false);
         },
         onError: (error) => {
@@ -35,10 +41,7 @@ export default function Publication() {
         },
         onSettled: () => {
             queryClient.invalidateQueries({
-                queryKey: [
-                    QUERY_KEY.PUB_VERSIONS(usecase.id, year),
-                    QUERY_KEY.PUB_OBJECTS(versionId)
-                ]
+                queryKey: QUERY_KEY.PUB_VERSIONS(usecase.id, year)
             });
         }
     });
@@ -58,25 +61,39 @@ export default function Publication() {
     };
     useEffect(() => {
         if (data) {
+            const tempVersions: IPublicationVersion[] = [];
             const existingVersions = data as IPublicationVersion[];
-            const newVersions: IPublicationVersion[] = existingVersions.map((version, index) => {
-                return {
-                    ...version,
-                    groupHeader: index === 0 ? 'Existing Version(s)' : ''
-                };
-            });
-            let index = -1;
             for (const key in PubVersion) {
-                index++;
-                const iVersion = existingVersions.findIndex((ev) => ev.versionName === key);
-                if (iVersion < 0) {
-                    newVersions.push({
-                        versionName: key,
-                        groupHeader: index === 0 ? 'Create Version(s)' : ''
+                const tempVersion = existingVersions.find((ev) => ev.versionName === key);
+                if (tempVersion) {
+                    tempVersions.push({
+                        ...tempVersion
+                    });
+                } else {
+                    tempVersions.push({
+                        versionName: key
                     });
                 }
             }
-            setVersions(newVersions);
+            setVersions(tempVersions);
+            // const newVersions: IPublicationVersion[] = existingVersions.map((version, index) => {
+            //     return {
+            //         ...version,
+            //         groupHeader: index === 0 ? 'Existing Version(s)' : ''
+            //     };
+            // });
+            // let index = -1;
+            // for (const key in PubVersion) {
+            //     index++;
+            //     const iVersion = existingVersions.findIndex((ev) => ev.versionName === key);
+            //     if (iVersion < 0) {
+            //         newVersions.push({
+            //             versionName: key,
+            //             groupHeader: index === 0 ? 'Create Version(s)' : ''
+            //         });
+            //     }
+            // }
+            // setVersions(newVersions);
         }
     }, [data]);
     if (isLoading) return <div>Loading...</div>;
