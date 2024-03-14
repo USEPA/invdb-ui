@@ -1,0 +1,35 @@
+:root {
+    --font-one: 'Abel', sans-serif;
+    --font-two: 'PT Sans Narrow', sans-serif;
+}
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Abel', sans-serif;
+}
+.fnt-abel{
+    font-family: 'Abel', sans-serif;
+}
+.fnt-pt {
+    font-family: 'PT Sans Narrow', sans-serif;
+}
+
+.lnk {
+    color: #1976d2;
+}
+.lnk-clr {
+    color: inherit;
+}
+
+h1, h2 {
+    font-weight: 400;
+    font-family: var(--font-two);
+}
+section {
+    padding: 50px 0px;
+}
+
+.main-cntr {
+    padding: 50px 5vw;
+}
+

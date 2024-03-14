@@ -3,11 +3,10 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 
-import Button from '@mui/material/Button';
-
+import { IDimPublicationYear } from '@/models/IDimPublicationYear';
 import { IPublicationYear } from '@/models/IPublicationYear';
 import { YearDropdown } from '../YearDropdown';
-import { IDimPublicationYear } from '@/models/IDimPublicationYear';
+import BaseButton from '../base/Button';
 
 interface YearDialogProps {
     open: boolean;
@@ -17,7 +16,7 @@ interface YearDialogProps {
 }
 
 export default function YearDialog(props: YearDialogProps) {
-    const selectedYear : IPublicationYear = {} as IPublicationYear;
+    const selectedYear: IPublicationYear = {} as IPublicationYear;
     const handleSelectYear = (value: IDimPublicationYear) => {
         selectedYear.pubYearId = value.pubYearId;
         selectedYear.pubYear = value.pubYear;
@@ -35,7 +34,9 @@ export default function YearDialog(props: YearDialogProps) {
                 />
             </DialogContent>
             <DialogActions>
-                <Button onClick={() => props.onChangeYear(selectedYear)}>Change Year</Button>
+                <BaseButton onClick={() => props.onChangeYear(selectedYear)}>
+                    Change Year
+                </BaseButton>
             </DialogActions>
         </Dialog>
     );

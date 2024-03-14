@@ -17,6 +17,7 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { userService } from '@/services/userService';
 import { IUser } from '@/models/IUser';
 import { CircularProgress } from '@mui/material';
+import BaseButton from '../base/Button';
 
 export default function LoginForm() {
     const { login } = useAuth();
@@ -146,14 +147,14 @@ export default function LoginForm() {
                     />
                 </FormControl>
                 <div className="err">{loginErr}</div>
-                <Button
+                <BaseButton
                     sx={{ mt: 2, width: '100%' }}
                     variant="contained"
                     type="submit"
                     disabled={!!usernameError || username === '' || password === '' || tknLoading}
                 >
                     Login {tknLoading && <CircularProgress size={20} />}
-                </Button>
+                </BaseButton>
             </form>
         </Box>
     );

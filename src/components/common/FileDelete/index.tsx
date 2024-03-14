@@ -5,6 +5,7 @@ import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 import { MdDeleteForever } from 'react-icons/md';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import BaseButton from '@/components/base/Button';
 
 export function FileDelete({
     fileIds,
@@ -47,7 +48,7 @@ export function FileDelete({
 
     return (
         <div>
-            <Button
+            <BaseButton
                 variant="text"
                 onClick={handleDelete}
                 disabled={isLoading}
@@ -55,7 +56,7 @@ export function FileDelete({
             >
                 <MdDeleteForever /> Delete Selected&nbsp;
                 {isLoading && <CircularProgress size={24} color="inherit" />}
-            </Button>
+            </BaseButton>
             <Snackbar
                 open={open}
                 anchorOrigin={{ vertical: 'top', horizontal: 'right' }}

@@ -1,16 +1,16 @@
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import { MdOutlineWarning } from 'react-icons/md';
-import { useState } from 'react';
-import SummaryInfo from '@/components/common/SummaryInfo';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
-import { GridColDef } from '@mui/x-data-grid';
-import { ISourceName } from '@/models/ISourceName';
-import { ISourceFile } from '@/models/ISourceFile';
+import SummaryInfo from '@/components/common/SummaryInfo';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { ISourceFile } from '@/models/ISourceFile';
+import { ISourceName } from '@/models/ISourceName';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { GridColDef } from '@mui/x-data-grid';
+import { useState } from 'react';
+import { MdOutlineWarning } from 'react-icons/md';
 
 export default function SourceFileMissing({
     sourceNames,
@@ -77,13 +77,13 @@ export default function SourceFileMissing({
                     padding: '10px'
                 }}
             >
-                <Button
+                <BaseButton
                     variant="text"
                     onClick={() => setOpen(true)}
                     style={{ textTransform: 'none' }}
                 >
                     <MdOutlineWarning /> Missing Data Files
-                </Button>
+                </BaseButton>
             </div>
             <Dialog
                 open={open}
@@ -103,7 +103,7 @@ export default function SourceFileMissing({
                     <DataTable columns={headers} rows={missingSourceFiles} />
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={onClose}>Close</Button>
+                    <BaseButton onClick={onClose}>Close</BaseButton>
                 </DialogActions>
             </Dialog>
         </>

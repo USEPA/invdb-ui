@@ -1,5 +1,5 @@
+import BaseButton from '@/components/base/Button';
 import { CircularProgress } from '@mui/material';
-import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -41,7 +41,7 @@ export default function JsonView({
                 )}
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleClose}>Close</Button>
+                <BaseButton onClick={handleClose}>Close</BaseButton>
             </DialogActions>
         </Dialog>
     );

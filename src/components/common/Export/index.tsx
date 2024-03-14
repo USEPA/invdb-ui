@@ -1,4 +1,4 @@
-import Button from '@mui/material/Button';
+import BaseButton from '@/components/base/Button';
 import * as XLSX from 'xlsx';
 
 export default function Export({
@@ -27,5 +27,5 @@ export default function Export({
         // Save the workbook as an Excel file
         XLSX.writeFile(wb, `${exportFilename}.xlsx`);
     };
-    return <Button onClick={exportToExcel}>Export to Excel</Button>;
+    return <BaseButton onClick={exportToExcel}>Export to Excel</BaseButton>;
 }

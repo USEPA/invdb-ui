@@ -1,18 +1,18 @@
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import Button from '@mui/material/Button';
-import { useQuery } from '@tanstack/react-query';
-import { GridColDef } from '@mui/x-data-grid';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
 import Export from '@/components/common/Export';
+import SummaryInfo from '@/components/common/SummaryInfo';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IReport } from '@/models/IReport';
-import SummaryInfo from '@/components/common/SummaryInfo';
-import { formatDate } from '@/utils/dateUtil';
-import { reportService } from '@/services/reportService';
 import { IReportErrorLog } from '@/models/IReportErrorLog';
+import { reportService } from '@/services/reportService';
+import { formatDate } from '@/utils/dateUtil';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { GridColDef } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
 
 export default function ReportErrorLog({
     report,
@@ -79,7 +79,7 @@ export default function ReportErrorLog({
                         data={reportErrorLogs}
                         exportFilename="Report Error Logs"
                     />
-                    <Button onClick={onClose}>Close</Button>
+                    <BaseButton onClick={onClose}>Close</BaseButton>
                 </DialogActions>
             </Dialog>
         </>

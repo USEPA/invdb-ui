@@ -4,6 +4,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
+import BaseButton from '../base/Button';
 
 export default function ConfirmationDialog({
     open,
@@ -28,12 +29,12 @@ export default function ConfirmationDialog({
                 <DialogContentText id="alert-dialog-description">{dialogTxt}</DialogContentText>
             </DialogContent>
             <DialogActions>
-                <Button onClick={onClose} color="primary">
+                <BaseButton onClick={onClose} color="primary">
                     No
-                </Button>
-                <Button onClick={onConfirm} color="primary" autoFocus>
+                </BaseButton>
+                <BaseButton onClick={onConfirm} color="primary" autoFocus>
                     Yes
-                </Button>
+                </BaseButton>
             </DialogActions>
         </Dialog>
     );

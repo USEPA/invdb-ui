@@ -1,18 +1,18 @@
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import Button from '@mui/material/Button';
-import { useQuery } from '@tanstack/react-query';
-import { sourceFileService } from '@/services/sourceFileService';
-import { GridColDef } from '@mui/x-data-grid';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
-import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
-import { ISourceFile } from '@/models/ISourceFile';
 import Export from '@/components/common/Export';
 import SummaryInfo from '@/components/common/SummaryInfo';
-import { formatDate } from '@/utils/dateUtil';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { ISourceFile } from '@/models/ISourceFile';
+import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
+import { sourceFileService } from '@/services/sourceFileService';
+import { formatDate } from '@/utils/dateUtil';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { GridColDef } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
 
 export default function SourceFileErrorLog({
     sourceFile,
@@ -79,7 +79,7 @@ export default function SourceFileErrorLog({
                         data={sourceFileErrorLogs}
                         exportFilename="Error Logs"
                     />
-                    <Button onClick={onClose}>Close</Button>
+                    <BaseButton onClick={onClose}>Close</BaseButton>
                 </DialogActions>
             </Dialog>
         </>

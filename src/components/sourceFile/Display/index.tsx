@@ -1,23 +1,24 @@
-import { ISourceFile } from '@/models/ISourceFile';
-import { sourceFileService } from '@/services/sourceFileService';
-import { useQuery } from '@tanstack/react-query';
-import { useState, useRef } from 'react';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
-import Checkbox from '@mui/material/Checkbox';
+import { QUERY_KEY } from '@/constants/QueryKey';
+import { ValidationStatus } from '@/constants/ValidationStatus';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { ISourceFile } from '@/models/ISourceFile';
+import { ISourceName } from '@/models/ISourceName';
+import { sourceFileService } from '@/services/sourceFileService';
 import { formatDate } from '@/utils/dateUtil';
 import Button from '@mui/material/Button';
-import SourceFileHistory from '../History';
-import SourceFileErrorLog from '../ErrorLog';
-import SourceFileDownload from '../Download';
-import { QUERY_KEY } from '@/constants/QueryKey';
+import Checkbox from '@mui/material/Checkbox';
 import Grid from '@mui/material/Unstable_Grid2';
-import SourceFileMissing from '../Missing';
-import { ISourceName } from '@/models/ISourceName';
-import SourceFileDelete from '../Delete';
-import { ValidationStatus } from '@/constants/ValidationStatus';
+import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
 import { MdOutlineWarningAmber } from 'react-icons/md';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
+import SourceFileDelete from '../Delete';
+import SourceFileDownload from '../Download';
+import SourceFileErrorLog from '../ErrorLog';
+import SourceFileHistory from '../History';
+import SourceFileMissing from '../Missing';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
@@ -86,13 +87,13 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
             renderCell: (params: GridRenderCellParams<any, boolean>) => (
                 <>
                     {params.value && (
-                        <Button
+                        <BaseButton
                             variant="text"
                             onClick={() => handleViewError(params.row)}
                             style={{ textTransform: 'none' }}
                         >
                             View Errors
-                        </Button>
+                        </BaseButton>
                     )}
                 </>
             )
@@ -114,13 +115,13 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
             headerName: 'History',
             flex: 1,
             renderCell: (params: GridRenderCellParams) => (
-                <Button
+                <BaseButton
                     variant="text"
                     onClick={() => handleViewHistory(params.row)}
                     style={{ textTransform: 'none', paddingLeft: '0px' }}
                 >
                     View
-                </Button>
+                </BaseButton>
             )
         }
     ];
@@ -155,7 +156,6 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
     const sourceFiles: ISourceFile[] = data ? (data as ISourceFile[]) : [];
     return (
         <>
-            <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
             <Grid container rowSpacing={1}>
                 <Grid xs={6}>
                     {sourceFiles.length > 0 && (
@@ -173,6 +173,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                     <SourceFileMissing sourceNames={sourceNames} sourceFiles={sourceFiles} />
                 </Grid>
             </Grid>
+            <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
             {isHistoryDialogOpen && historySourceFile.current && (
                 <SourceFileHistory
                     sourceFile={historySourceFile.current}

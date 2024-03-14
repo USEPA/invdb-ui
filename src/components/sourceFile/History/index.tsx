@@ -1,23 +1,23 @@
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
-import { useQuery } from '@tanstack/react-query';
-import { sourceFileService } from '@/services/sourceFileService';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
-import { areDatesEqual, formatDate } from '@/utils/dateUtil';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
-import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
-import { useRef, useState } from 'react';
-import SourceFileRevert from '../Revert';
-import { ISourceFile } from '@/models/ISourceFile';
-import SourceFileErrorLog from '../ErrorLog';
 import SummaryInfo from '@/components/common/SummaryInfo';
-import SourceFileDownload from '../Download';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { ISourceFile } from '@/models/ISourceFile';
+import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
+import { sourceFileService } from '@/services/sourceFileService';
+import { areDatesEqual, formatDate } from '@/utils/dateUtil';
+import Checkbox from '@mui/material/Checkbox';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
+import SourceFileDownload from '../Download';
+import SourceFileErrorLog from '../ErrorLog';
+import SourceFileRevert from '../Revert';
 
 export default function SourceFileHistory({
     sourceFile,
@@ -71,13 +71,13 @@ export default function SourceFileHistory({
             renderCell: (params: GridRenderCellParams<any, boolean>) => (
                 <>
                     {params.value && (
-                        <Button
+                        <BaseButton
                             variant="text"
                             onClick={() => handleViewError(params.row)}
                             style={{ textTransform: 'none' }}
                         >
                             View
-                        </Button>
+                        </BaseButton>
                     )}
                 </>
             )
@@ -104,13 +104,13 @@ export default function SourceFileHistory({
                     {areDatesEqual(params.row.lastSrcfileLinkedDt, lastAttchLinkedDt) ? (
                         <span>N/A</span>
                     ) : (
-                        <Button
+                        <BaseButton
                             variant="text"
                             onClick={() => handleRevert(params.row.attachmentId)}
                             style={{ textTransform: 'none', paddingLeft: '0px' }}
                         >
                             Revert
-                        </Button>
+                        </BaseButton>
                     )}
                 </>
             )
@@ -172,7 +172,7 @@ export default function SourceFileHistory({
                     )}
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={onClose}>Close</Button>
+                    <BaseButton onClick={onClose}>Close</BaseButton>
                 </DialogActions>
             </Dialog>
             {isRevert && revertAttachmentId && (

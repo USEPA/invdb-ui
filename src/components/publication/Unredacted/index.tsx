@@ -1,7 +1,10 @@
 import FileUploadButton from '@/components/FileUploadButton';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
+import { PUBFILE_HEADERS } from '@/constants/PubFileHeaders';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { usePublication } from '@/context/PublicationContext';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { publicationService } from '@/services/publicationService';
 import { formatDate } from '@/utils/dateUtil';
 import Box from '@mui/material/Box';
@@ -9,13 +12,9 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { QueryKey } from '@tanstack/react-query';
-import { validatePubFile } from './validatePubFile';
-import Button from '@mui/material/Button';
 import { useState } from 'react';
 import JsonView from '../JsonView';
-import { PUBFILE_HEADERS } from '@/constants/PubFileHeaders';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
-import BaseButton from '@/components/base/Button';
+import { validatePubFile } from './validatePubFile';
 
 export default function Unredacted() {
     const { year } = useYearUsecase();
@@ -77,13 +76,13 @@ export default function Unredacted() {
                 params.value && (
                     <>
                         {params.value}(
-                        <Button
+                        <BaseButton
                             variant="text"
                             onClick={() => handleViewJson(params.row.pubObjectId)}
                             style={{ textTransform: 'none', paddingLeft: '0px' }}
                         >
                             View
-                        </Button>
+                        </BaseButton>
                         )
                     </>
                 )

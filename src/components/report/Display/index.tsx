@@ -1,16 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
-import { useState, useRef } from 'react';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
-import Checkbox from '@mui/material/Checkbox';
-import { formatDate } from '@/utils/dateUtil';
-import Button from '@mui/material/Button';
-import { IReport } from '@/models/IReport';
-import { reportService } from '@/services/reportService';
-import ReportDownload from '../Download';
-import ReportErrorLog from '../ErrorLog';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IReport } from '@/models/IReport';
+import { reportService } from '@/services/reportService';
+import { formatDate } from '@/utils/dateUtil';
+import Checkbox from '@mui/material/Checkbox';
+import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
+import ReportDownload from '../Download';
+import ReportErrorLog from '../ErrorLog';
 
 const label = { inputProps: { 'aria-label': 'Select Report' } };
 
@@ -57,13 +57,13 @@ export default function ReportDisplay() {
             renderCell: (params: GridRenderCellParams<any, boolean>) => (
                 <>
                     {params.value && (
-                        <Button
+                        <BaseButton
                             variant="text"
                             onClick={() => handleViewError(params.row)}
                             style={{ textTransform: 'none' }}
                         >
                             View Errors
-                        </Button>
+                        </BaseButton>
                     )}
                 </>
             )

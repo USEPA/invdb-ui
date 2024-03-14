@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 
+import BaseButton from '@/components/base/Button';
 import { JobName } from '@/constants/JobName';
 import { JobStatus } from '@/constants/JobStatus';
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { ISourceFile } from '@/models/ISourceFile';
 import { jobService } from '@/services/jobService';
 import { sourceFileService } from '@/services/sourceFileService';
 import { getJobStatus } from '@/utils/jobUtil';
-import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ISourceFile } from '@/models/ISourceFile';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileLoad() {
     const { usecase, year } = useYearUsecase();
@@ -92,10 +92,10 @@ export default function SourceFileLoad() {
                 )}
             </div>
             <br />
-            <Button size="small" onClick={handleFileProcess} disabled={processRunning}>
+            <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
                 Process Files
                 {processRunning && <CircularProgress size={24} color="inherit" />}
-            </Button>
+            </BaseButton>
         </div>
     );
 }

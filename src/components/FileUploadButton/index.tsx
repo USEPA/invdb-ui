@@ -1,12 +1,11 @@
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useRef, useState } from 'react';
 import Loading from '@/components/Loading';
 import BaseButton from '@/components/base/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
 
 export default function FileUploadButton({
     buttonName,
@@ -103,7 +102,7 @@ export default function FileUploadButton({
                     </ul>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>OK</Button>
+                    <BaseButton onClick={handleClose}>OK</BaseButton>
                 </DialogActions>
             </Dialog>
         </>

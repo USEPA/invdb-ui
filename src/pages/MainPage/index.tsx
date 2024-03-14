@@ -1,5 +1,6 @@
 import { MainMenu } from '@/components/MainMenu';
 import YearDialog from '@/components/YearDialog';
+import BaseButton from '@/components/base/Button';
 import { PAGE_DETAILS } from '@/constants/PageDetails';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ILayer } from '@/models/ILayer';
@@ -39,7 +40,9 @@ export default function MainPage() {
         setYear(usecase.defaultYear);
     };
     const handleUsecaseChange = (_e: React.MouseEvent, newUsecase: ILayer) => {
-        setYearUsecase(newUsecase);
+        if (newUsecase) {
+            setYearUsecase(newUsecase);
+        }
     };
 
     // get current year from data
@@ -125,9 +128,9 @@ export default function MainPage() {
                                     ? 'You are working within the expected/default Year'
                                     : 'You are working OUTSIDE the expected/default Year'}{' '}
                                 (
-                                <Button size="small" onClick={handleClickChange}>
+                                <BaseButton size="small" onClick={handleClickChange}>
                                     Change
-                                </Button>
+                                </BaseButton>
                                 )
                             </CardActions>
                         </Card>
