@@ -7,5 +7,7 @@ export const ERROR_MESSAGE = {
     INVALID_COLUMNHEADER: (header: string, position: string) =>
         `"${header}" is expected in Column: ${position.toUpperCase()} `,
     MISSING_TABLENAME: 'You must provide a Table name in the Table tab cell B2',
-    MISSING_FORMULA: 'On the Queries Tab you must include the column header "Formula"  in Cell C1'
+    MISSING_FORMULA: 'On the Queries Tab you must include the column header "Formula" in Cell C1',
+    MISSING_AGGREGATESTO:
+        'On the Queries Tab you must include the column header "AggregatesTo" in Cell A1'
 };
