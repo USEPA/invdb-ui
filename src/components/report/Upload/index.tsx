@@ -13,7 +13,7 @@ export default function ReportUpload() {
     ];
     const queryKey: QueryKey = QUERY_KEY.REPORTS(usecase.id, year);
     const queryFunction = (formData: FormData) => reportService().createReports(formData);
-    const validateFunction = (file: File) => validateReport(file);
+    const validateFunction = (file: File) => validateReport(file, usecase.name);
 
     return (
         <FileUpload

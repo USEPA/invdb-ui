@@ -2,7 +2,7 @@ import * as XLSX from 'xlsx';
 import { readExcelCell } from '@/utils/readExcelCellData';
 import { ERROR_MESSAGE } from '@/constants/ErrorMessage';
 
-export async function validateReport(file: File): Promise<string[]> {
+export async function validateReport(file: File, usecase: string): Promise<string[]> {
     return new Promise((resolve) => {
         const errors: string[] = [];
         const arrayBuffer = new FileReader();
@@ -28,6 +28,13 @@ export async function validateReport(file: File): Promise<string[]> {
                 errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName2));
             } else {
                 const worksheet = workbook.Sheets[sheetName2];
+                // Cell A1: AGGREGATESTO  if state
+                if (usecase === 'state') {
+                    const cellA1Txt = readExcelCell(worksheet, 'a1');
+                    if ('aggregatesto' !== cellA1Txt.toLowerCase()) {
+                        errors.push(ERROR_MESSAGE.MISSING_AGGREGATESTO);
+                    }
+                }
                 //4. Cell C1: Formula
                 const cellC1Txt = readExcelCell(worksheet, 'c1');
                 if ('formula' !== cellC1Txt.toLowerCase()) {
