@@ -17,9 +17,9 @@ export function getJobStatus(jobEvent: IJobEvent | undefined) {
                     )}`;
                     break;
                 case JobStatus.Inprogress:
-                    status = `${jobEvent.eventName} ${formatDate(jobEvent.eventDate + '')} : ${
-                        jobEvent.eventDetails
-                    }`;
+                    status = `${jobEvent.eventName} <br> <b>${formatDate(
+                        jobEvent.eventDate + ''
+                    )} </b> : ${jobEvent.eventDetails}`;
                     break;
                 case JobStatus.Error:
                     status = `Error occured processing files. Please check server logs for more details.`;

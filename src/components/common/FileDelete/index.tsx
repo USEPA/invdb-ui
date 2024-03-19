@@ -1,11 +1,10 @@
-import Button from '@mui/material/Button';
-import { useState } from 'react';
+import BaseButton from '@/components/base/Button';
+import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
 import Snackbar from '@mui/material/Snackbar';
-import Alert from '@mui/material/Alert';
-import { MdDeleteForever } from 'react-icons/md';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
-import BaseButton from '@/components/base/Button';
+import { useState } from 'react';
+import { MdDeleteForever } from 'react-icons/md';
 
 export function FileDelete({
     fileIds,
@@ -23,6 +22,7 @@ export function FileDelete({
     const deleteFiles = useMutation({
         mutationFn: async () => {
             const resp = await queryFunction(fileIds);
+            setOpen(true);
             setIsLoading(false);
             setIsError(false);
             return resp;

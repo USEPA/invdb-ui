@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import BaseButton from '@/components/base/Button';
 import { JobName } from '@/constants/JobName';
@@ -18,6 +18,7 @@ export default function ReportProcess() {
     const [processRunning, setProcessRunning] = useState(false);
     const [status, setStatus] = useState('');
     const [noOfFiles, setNoOfFiles] = useState(0);
+    const intervalId = useRef<NodeJS.Timeout>();
     const jobName: JobName = JobName.ReportProcess;
     const { data, isLoading, refetch } = useQuery({
         queryKey: QUERY_KEY.JOB_EVENT(jobName, usecase.id, year),
@@ -28,21 +29,18 @@ export default function ReportProcess() {
         queryFn: () => reportService().getReports(usecase.id, year)
     });
     useEffect(() => {
-        let intervalId;
-        console.log('inside useeffect');
         setStatus(getJobStatus(data));
 
         // Set up an interval to fetch data every 5 sec (5000 milliseconds)
-        if (data && data.jobStatus === JobStatus.Inprogress) {
-            console.log('inside setInterval');
-            intervalId = setInterval(() => {
+        if (processRunning) {
+            intervalId.current = setInterval(() => {
                 refetch();
             }, 5000);
         }
 
         // Clean up the interval when the component is unmounted or when the condition changes
-        return () => clearInterval(intervalId);
-    }, [data]);
+        return () => clearInterval(intervalId.current);
+    }, [data, refetch, processRunning]);
     useEffect(() => {
         const reports = queryReports.data ? (queryReports.data as IReport[]) : [];
         let count = 0;
@@ -54,13 +52,13 @@ export default function ReportProcess() {
     const processFiles = useMutation({
         mutationFn: async () => {
             const resp = await reportService().processReports(usecase.id, year);
-            setStatus('Finished processing files.');
+            data.jobStatus = JobStatus.Complete;
             setProcessRunning(false);
             return resp;
         },
         onError: (error) => {
             console.log(error);
-            setStatus('Error occured processing files. Please check logs for more details.');
+            data.jobStatus = JobStatus.Error;
             setProcessRunning(false);
         },
         onSuccess: () => {
@@ -82,7 +80,7 @@ export default function ReportProcess() {
                 {processFiles.isError || data.jobStatus === JobStatus.Error ? (
                     <span style={{ color: 'red' }}>{status}</span>
                 ) : (
-                    status
+                    <span dangerouslySetInnerHTML={{ __html: status }} />
                 )}
                 <br />
                 {data ? (
@@ -92,10 +90,12 @@ export default function ReportProcess() {
                 )}
             </div>
             <br />
-            <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
-                Process Files
-                {processRunning && <CircularProgress size={24} color="inherit" />}
-            </BaseButton>
+            {noOfFiles > 0 && (
+                <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
+                    Process Files
+                    {processRunning && <CircularProgress size={24} color="inherit" />}
+                </BaseButton>
+            )}
         </div>
     );
 }

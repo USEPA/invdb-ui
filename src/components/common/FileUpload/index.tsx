@@ -11,6 +11,8 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
 import Loading from '@/components/Loading';
+import DisappearingAlert from '@/components/DisappearingAlert';
+import { Snackbar } from '@mui/material';
 
 export default function FileUpload({
     queryFunction,
@@ -25,6 +27,7 @@ export default function FileUpload({
 }) {
     const [fileErrors, setFileErrors] = useState<FileError[]>([]);
     const [openErrDialog, setOpenErrDialog] = useState(false);
+    const [openErrSnackbar, setOpenErrSnackbar] = useState(false);
     const [isDisabled, setDisabled] = useState(false);
     const [fileUpload, setFileUpload] = useState(false);
     const [expanded, setExpanded] = useState<string | false>(false);
@@ -72,6 +75,9 @@ export default function FileUpload({
             }
         }
         setFileErrors([...flErrs]);
+        if (flErrs.length > 0) {
+            setOpenErrSnackbar(true);
+        }
         if (formData.has('files')) {
             formDataAdditionalParams?.forEach((param) => {
                 formData.append(param.paramName, param.paramValue);
@@ -83,6 +89,7 @@ export default function FileUpload({
     };
     const handleClickFileErrors = () => {
         setOpenErrDialog(true);
+        setOpenErrSnackbar(false);
     };
     const handleClose = () => {
         setOpenErrDialog(false);
@@ -95,7 +102,12 @@ export default function FileUpload({
         <>
             {isDisabled && <Loading />}
             <FileDropzone onDrop={handleDrop} />
-            {fileErrors.length > 0 && (
+            <Snackbar
+                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                open={openErrSnackbar}
+                onClose={() => setOpenErrSnackbar(false)}
+                autoHideDuration={30000}
+            >
                 <Alert
                     severity="error"
                     action={
@@ -106,7 +118,7 @@ export default function FileUpload({
                 >
                     Error uploading one or more Data files.
                 </Alert>
-            )}
+            </Snackbar>
             {fileUpload && (
                 <>
                     {addFiles.isLoading ? (
@@ -114,14 +126,18 @@ export default function FileUpload({
                     ) : (
                         <>
                             {addFiles.isError ? (
-                                <Alert severity="error" sx={{ width: '100%' }}>
-                                    Error uploading one or more Data Files
-                                </Alert>
+                                <DisappearingAlert
+                                    message="Error uploading one or more Data Files"
+                                    severity="error"
+                                    duration={6000}
+                                />
                             ) : null}
                             {addFiles.isSuccess ? (
-                                <Alert severity="success" sx={{ width: '100%' }}>
-                                    Successfully uploaded one or more Data Files
-                                </Alert>
+                                <DisappearingAlert
+                                    message="Successfully uploaded one or more Data Files"
+                                    severity="success"
+                                    duration={6000}
+                                />
                             ) : null}
                         </>
                     )}

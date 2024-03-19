@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import BaseButton from '@/components/base/Button';
 import { JobName } from '@/constants/JobName';
@@ -15,11 +15,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 export default function SourceFileLoad() {
     const { usecase, year } = useYearUsecase();
     const queryClient = useQueryClient();
+    const intervalId = useRef<NodeJS.Timeout>();
     const [processRunning, setProcessRunning] = useState(false);
     const [status, setStatus] = useState('');
     const [noOfFiles, setNoOfFiles] = useState(0);
     const jobName: JobName = JobName.SrcfileLoad;
-    const { data, isLoading, refetch } = useQuery({
+    const jobEvents = useQuery({
         queryKey: QUERY_KEY.JOB_EVENT(jobName, usecase.id, year),
         queryFn: () => jobService().getJobEvent(jobName, usecase.id, year)
     });
@@ -28,21 +29,17 @@ export default function SourceFileLoad() {
         queryFn: () => sourceFileService().getSourceFiles(usecase.id, year)
     });
     useEffect(() => {
-        let intervalId;
-        console.log('inside useeffect');
-        setStatus(getJobStatus(data));
+        setStatus(getJobStatus(jobEvents.data));
 
-        // Set up an interval to fetch data every 5 sec (5000 milliseconds)
-        if (data && data.jobStatus === JobStatus.Inprogress) {
-            console.log('inside setInterval');
-            intervalId = setInterval(() => {
-                refetch();
+        // Set up an interval to fetch data every 5sec
+        if (processRunning) {
+            intervalId.current = setInterval(() => {
+                jobEvents.refetch();
             }, 5000);
         }
-
         // Clean up the interval when the component is unmounted or when the condition changes
-        return () => clearInterval(intervalId);
-    }, [data]);
+        return () => clearInterval(intervalId.current);
+    }, [jobEvents, processRunning]);
     useEffect(() => {
         const sourceFiles = querySourceFiles.data ? (querySourceFiles.data as ISourceFile[]) : [];
         let count = 0;
@@ -54,13 +51,13 @@ export default function SourceFileLoad() {
     const processFiles = useMutation({
         mutationFn: async () => {
             const resp = await sourceFileService().processSourceFiles(usecase.id, year);
-            setStatus('Finished processing files.');
+            jobEvents.data.jobStatus = JobStatus.Complete;
             setProcessRunning(false);
             return resp;
         },
         onError: (error) => {
             console.log(error);
-            setStatus('Error occured processing files. Please check logs for more details.');
+            jobEvents.data.jobStatus = JobStatus.Error;
             setProcessRunning(false);
         },
         onSuccess: () => {
@@ -74,28 +71,30 @@ export default function SourceFileLoad() {
         setStatus('Process initiated....');
         processFiles.mutate();
     };
-    if (isLoading) return <>Loading...</>;
+    if (jobEvents.isLoading) return <>Loading...</>;
     return (
         <div>
             <div>
                 <b>Status: </b>
-                {processFiles.isError || data.jobStatus === JobStatus.Error ? (
+                {processFiles.isError || jobEvents.data.jobStatus === JobStatus.Error ? (
                     <span style={{ color: 'red' }}>{status}</span>
                 ) : (
-                    status
+                    <span dangerouslySetInnerHTML={{ __html: status }} />
                 )}
                 <br />
-                {data ? (
+                {jobEvents.data ? (
                     <p>( {noOfFiles} Data Files uploaded since last Data File processing ) </p>
                 ) : (
                     <br />
                 )}
             </div>
             <br />
-            <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
-                Process Files
-                {processRunning && <CircularProgress size={24} color="inherit" />}
-            </BaseButton>
+            {noOfFiles > 0 && (
+                <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
+                    Process Files
+                    {processRunning && <CircularProgress size={24} color="inherit" />}
+                </BaseButton>
+            )}
         </div>
     );
 }

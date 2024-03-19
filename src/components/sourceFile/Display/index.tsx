@@ -67,7 +67,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: 'loadedDate',
             headerName: 'Loaded',
-            flex: 1,
+            flex: 0.9,
             valueFormatter: (params: GridValueFormatterParams<string>) => {
                 if (params.value == null) {
                     return '';
@@ -78,12 +78,12 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: 'loadedBy',
             headerName: 'Loaded By',
-            flex: 1
+            flex: 0.6
         },
         {
             field: 'hasError',
-            headerName: 'Load Errors',
-            flex: 1,
+            headerName: 'Errors',
+            flex: 0.5,
             renderCell: (params: GridRenderCellParams<any, boolean>) => (
                 <>
                     {params.value && (
@@ -92,7 +92,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                             onClick={() => handleViewError(params.row)}
                             style={{ textTransform: 'none' }}
                         >
-                            View Errors
+                            View
                         </BaseButton>
                     )}
                 </>
@@ -113,7 +113,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
         {
             field: '',
             headerName: 'History',
-            flex: 1,
+            flex: 0.5,
             renderCell: (params: GridRenderCellParams) => (
                 <BaseButton
                     variant="text"
