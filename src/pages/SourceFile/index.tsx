@@ -7,9 +7,13 @@ import { dimService } from '@/services/dimService';
 import { ISourceName } from '@/models/ISourceName';
 import SourceFileLoad from '@/components/sourceFile/Load';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { useEffect } from 'react';
 
 export default function SourceFile() {
     const { usecase, year } = useYearUsecase();
+    useEffect(() => {
+        document.title = 'InvDB Data Files';
+    });
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.SOURCE_NAMES(usecase.id),
         queryFn: () => dimService().getSourceNamesByLayer(usecase.id)

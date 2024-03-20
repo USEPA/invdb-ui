@@ -9,6 +9,7 @@ export default function Login() {
     useEffect(() => {
         LocalStorage.removeToken();
         LocalStorage.removeUser();
+        document.title = 'InvDB Login';
     });
     return (
         <div className="bkgrnd">

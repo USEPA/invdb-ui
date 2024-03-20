@@ -23,6 +23,7 @@ export default function Publication() {
     useEffect(() => {
         setVersionName('');
         setVersionId(0);
+        document.title = 'InvDB Publication';
     }, [usecase.id, year]);
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.PUB_VERSIONS(usecase.id, year),

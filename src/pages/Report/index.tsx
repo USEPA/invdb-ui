@@ -3,9 +3,13 @@ import ReportDisplay from '@/components/report/Display';
 import ReportUpload from '@/components/report/Upload';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import ReportProcess from '@/components/report/Process';
+import { useEffect } from 'react';
 
 export default function Report() {
     const { usecase, year } = useYearUsecase();
+    useEffect(() => {
+        document.title = 'InvDB Reports';
+    });
     return (
         <>
             <Grid container spacing={2}>
