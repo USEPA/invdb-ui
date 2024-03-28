@@ -53,10 +53,7 @@ export function ListDisplay() {
                                 <Link to="/publication/unredacted">Unredacted Data Tables</Link>
                             </ListItemButton>
                             <ListItemButton sx={{ pl: 4 }}>
-                                <Link to="/notImplemented">Refined Data Tables</Link>
-                            </ListItemButton>
-                            <ListItemButton sx={{ pl: 4 }}>
-                                <Link to="/notImplemented">JSONs</Link>
+                                <Link to="/publication/refined">Refined Data Tables</Link>
                             </ListItemButton>
                         </List>
                     </Collapse>

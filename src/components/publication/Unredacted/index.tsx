@@ -28,40 +28,32 @@ export default function Unredacted() {
         setPubObjId(val);
         setJsonDialogOpen(true);
     };
-    const handleButtonClick = () => {
-        alert('Not Implemented. Requires Python script.');
-    };
     const headers: GridColDef[] = [
         {
             field: 'rowPrefix',
             headerName: '',
             flex: 0.25,
-            renderCell: (params: GridRenderCellParams) =>
-                params.row.prepareButtonScript === 'na' ? (
-                    <FileUploadButton
-                        buttonName={params.row.prepareButtonText}
-                        queryFunction={queryFunction}
-                        invalidateQueryKey={invalidateQueryKey}
-                        formDataAdditionalParams={[
-                            { paramName: 'pubObjId', paramValue: params.row.pubObjectId },
-                            {
-                                paramName: 'prepareScript',
-                                paramValue: params.row.prepareButtonScript
-                            },
-                            {
-                                paramName: 'tableName',
-                                paramValue: `${PUBFILE_HEADERS.get(params.value)?.rowPrefix}_${
-                                    PUBFILE_HEADERS.get(params.value)?.rowSuffixPrepare
-                                }_${year}`
-                            }
-                        ]}
-                        fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
-                    />
-                ) : (
-                    <BaseButton onClick={handleButtonClick} variant="contained">
-                        {params.row.prepareButtonText}
-                    </BaseButton>
-                )
+            renderCell: (params: GridRenderCellParams) => (
+                <FileUploadButton
+                    buttonName={params.row.prepareButtonText}
+                    queryFunction={queryFunction}
+                    invalidateQueryKey={invalidateQueryKey}
+                    formDataAdditionalParams={[
+                        { paramName: 'pubObjId', paramValue: params.row.pubObjectId },
+                        {
+                            paramName: 'prepareScript',
+                            paramValue: params.row.prepareButtonScript
+                        },
+                        {
+                            paramName: 'tableName',
+                            paramValue: `${PUBFILE_HEADERS.get(params.value)?.rowPrefix}_${
+                                PUBFILE_HEADERS.get(params.value)?.rowSuffixPrepare
+                            }_${year}`
+                        }
+                    ]}
+                    fileValidateFn={(file: File) => validatePubFile(file, params.row.rowPrefix)}
+                />
+            )
         },
         {
             field: 'rowName',

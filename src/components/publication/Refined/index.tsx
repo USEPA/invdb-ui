@@ -43,15 +43,12 @@ export default function Refined() {
         setJsonDialogOpen(true);
     };
     const handleButtonClick = (id: number, refineScript: string, tableName: string) => {
-        if (refineScript === 'na') {
-            const formData = new FormData();
-            formData.append('pubObjId', id + '');
-            formData.append('refineScript', refineScript);
-            formData.append('tableName', `${tableName}_${year}`);
-            redactFile.mutate(formData);
-        } else {
-            alert('Not Implemented. Requires Python script.');
-        }
+        setDisabled(true);
+        const formData = new FormData();
+        formData.append('pubObjId', id + '');
+        formData.append('refineScript', refineScript);
+        formData.append('tableName', `${tableName}_${year}`);
+        redactFile.mutate(formData);
     };
     const headers: GridColDef[] = [
         {

@@ -31,11 +31,11 @@ export default function SourceFileLoad() {
     useEffect(() => {
         setStatus(getJobStatus(jobEvents.data));
 
-        // Set up an interval to fetch data every 5sec
+        // Set up an interval to fetch data every 2sec
         if (processRunning) {
             intervalId.current = setInterval(() => {
                 jobEvents.refetch();
-            }, 5000);
+            }, 2000);
         }
         // Clean up the interval when the component is unmounted or when the condition changes
         return () => clearInterval(intervalId.current);
