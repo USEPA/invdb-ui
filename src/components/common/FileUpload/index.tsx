@@ -54,6 +54,7 @@ export default function FileUpload({
         const fileSizeError = checkFileSize(files);
         if (fileSizeError) {
             alert(fileSizeError);
+            setDisabled(false);
             return;
         }
         const formData = new FormData();
@@ -106,7 +107,6 @@ export default function FileUpload({
                 anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
                 open={openErrSnackbar}
                 onClose={() => setOpenErrSnackbar(false)}
-                autoHideDuration={30000}
             >
                 <Alert
                     severity="error"
