@@ -23,8 +23,12 @@ export function publicationService() {
         });
     };
 
-    const savePublicationObject = async (formData: FormData) => {
-        return httpService.post('/publication/save', formData);
+    const importPublicationObject = async (formData: FormData) => {
+        return httpService.post('/publication/import', formData);
+    };
+
+    const preparePublicationObject = async (formData: FormData) => {
+        return httpService.post('/publication/prepare', formData);
     };
 
     const getPubObjRawData = async (pubObjectId: number) => {
@@ -46,7 +50,8 @@ export function publicationService() {
         getVersions,
         createVersion,
         getPublicationObjects,
-        savePublicationObject,
+        importPublicationObject,
+        preparePublicationObject,
         getPubObjRawData,
         executeRefine,
         getPubObjRefinedData
