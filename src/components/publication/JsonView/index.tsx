@@ -10,12 +10,14 @@ export default function JsonView({
     queryFunction,
     queryKey,
     open,
-    handleClose
+    handleClose,
+    filename
 }: {
     queryFunction: () => Promise<any>;
     queryKey: QueryKey;
     open: boolean;
     handleClose: () => void;
+    filename: string;
 }) {
     const { isLoading, isError, data, error } = useQuery({
         queryKey: queryKey,
@@ -30,7 +32,7 @@ export default function JsonView({
             maxWidth="lg"
             fullWidth
         >
-            <DialogTitle id="alert-dialog-title">Data File History</DialogTitle>
+            <DialogTitle id="alert-dialog-title">{filename}</DialogTitle>
             <DialogContent>
                 {isLoading ? (
                     <CircularProgress />

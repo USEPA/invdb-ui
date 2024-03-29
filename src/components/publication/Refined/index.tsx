@@ -10,10 +10,15 @@ import { formatDate } from '@/utils/dateUtil';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import Checkbox from '@mui/material/Checkbox';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import JsonView from '../JsonView';
+import { CardActions } from '@mui/material';
+import PublicationDownload from '../Download';
+
+const label = { inputProps: { 'aria-label': 'Select Json File' } };
 
 export default function Refined() {
     const { year } = useYearUsecase();
@@ -21,7 +26,9 @@ export default function Refined() {
     const { pubObjects, versionId } = usePublication();
     const [isJsonDialogOpen, setJsonDialogOpen] = useState(false);
     const [pubObjId, setPubObjId] = useState(0);
+    const [filename, setFilename] = useState('');
     const [isDisabled, setDisabled] = useState(false);
+    const downloadAttachmentIds = useRef<number[]>([]);
     const redactFile = useMutation({
         mutationFn: async (formData: FormData) => {
             const resp = await publicationService().executeRefine(formData);
@@ -38,8 +45,9 @@ export default function Refined() {
             });
         }
     });
-    const handleViewJson = (val: number) => {
+    const handleViewJson = (val: number, filename: string) => {
         setPubObjId(val);
+        setFilename(filename);
         setJsonDialogOpen(true);
     };
     const handleButtonClick = (id: number, refineScript: string, tableName: string) => {
@@ -80,7 +88,7 @@ export default function Refined() {
         {
             field: 'refinedTablename',
             headerName: 'Refined Table Name',
-            flex: 0.25
+            flex: 0.75
         },
         {
             field: 'lastRefinedDate',
@@ -101,15 +109,40 @@ export default function Refined() {
                     <>
                         <BaseButton
                             variant="text"
-                            onClick={() => handleViewJson(params.row.pubObjectId)}
+                            onClick={() =>
+                                handleViewJson(params.row.pubObjectId, params.row.refinedTablename)
+                            }
                             style={{ textTransform: 'none', paddingLeft: '0px' }}
                         >
                             View
                         </BaseButton>
                     </>
                 )
+        },
+        {
+            field: 'pubObjectId',
+            headerName: 'Download',
+            flex: 0.3,
+            renderCell: (params: GridRenderCellParams) =>
+                params.row.refinedTablename && (
+                    <>
+                        <Checkbox
+                            {...label}
+                            onChange={(event) => handleChange(`${params.value}`, event)}
+                        />
+                    </>
+                )
         }
     ];
+    const handleChange = (id: string, event: React.ChangeEvent<HTMLInputElement>) => {
+        const pubObjId = Number(id);
+        if (event.target.checked) {
+            downloadAttachmentIds.current.push(pubObjId);
+        } else {
+            const index = downloadAttachmentIds.current.findIndex((a) => a === pubObjId);
+            if (index >= 0) downloadAttachmentIds.current.splice(index, 1);
+        }
+    };
     return (
         <>
             {isDisabled && <Loading />}
@@ -118,6 +151,9 @@ export default function Refined() {
                     <CardContent>
                         <DataTable columns={headers} rows={pubObjects} rowIdColumn="pubObjectId" />
                     </CardContent>
+                    <CardActions>
+                        <PublicationDownload ids={downloadAttachmentIds.current} />
+                    </CardActions>
                 </Card>
             </Box>
             {isJsonDialogOpen && (
@@ -126,6 +162,7 @@ export default function Refined() {
                     queryKey={QUERY_KEY.PUB_OBJECT_REFINEDDATA(pubObjId)}
                     open={isJsonDialogOpen}
                     handleClose={() => setJsonDialogOpen(false)}
+                    filename={filename}
                 />
             )}
         </>

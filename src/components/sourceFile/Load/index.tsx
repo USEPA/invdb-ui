@@ -28,13 +28,19 @@ export default function SourceFileLoad() {
         queryKey: QUERY_KEY.SOURCE_FILES(usecase.id, year),
         queryFn: () => sourceFileService().getSourceFiles(usecase.id, year)
     });
+    const [jobEventsInitalLoad, setJobEventsInitalLoad] = useState(true);
     useEffect(() => {
-        setStatus(getJobStatus(jobEvents.data));
-
+        if (jobEvents.data && jobEventsInitalLoad) {
+            setStatus(getJobStatus(jobEvents.data));
+            setJobEventsInitalLoad(false);
+        }
+    }, [jobEvents, jobEventsInitalLoad]);
+    useEffect(() => {
         // Set up an interval to fetch data every 2sec
         if (processRunning) {
             intervalId.current = setInterval(() => {
                 jobEvents.refetch();
+                setStatus(getJobStatus(jobEvents.data));
             }, 2000);
         }
         // Clean up the interval when the component is unmounted or when the condition changes
@@ -51,13 +57,13 @@ export default function SourceFileLoad() {
     const processFiles = useMutation({
         mutationFn: async () => {
             const resp = await sourceFileService().processSourceFiles(usecase.id, year);
-            jobEvents.data.jobStatus = JobStatus.Complete;
+            setStatus('Finished Processing.');
             setProcessRunning(false);
             return resp;
         },
         onError: (error) => {
             console.log(error);
-            jobEvents.data.jobStatus = JobStatus.Error;
+            setStatus('Error occured processing files. Please check server logs for more details.');
             setProcessRunning(false);
         },
         onSuccess: () => {
@@ -67,8 +73,8 @@ export default function SourceFileLoad() {
         }
     });
     const handleFileProcess = () => {
-        setProcessRunning(true);
         setStatus('Process initiated....');
+        setProcessRunning(true);
         processFiles.mutate();
     };
     if (jobEvents.isLoading) return <>Loading...</>;
@@ -82,7 +88,7 @@ export default function SourceFileLoad() {
                     <span dangerouslySetInnerHTML={{ __html: status }} />
                 )}
                 <br />
-                {jobEvents.data ? (
+                {!processRunning && jobEvents.data ? (
                     <p>( {noOfFiles} Data Files uploaded since last Data File processing ) </p>
                 ) : (
                     <br />

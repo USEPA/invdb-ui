@@ -16,6 +16,7 @@ import { useState } from 'react';
 import JsonView from '../JsonView';
 import { validatePubFile } from './validatePubFile';
 import Loading from '@/components/Loading';
+import { CardActions } from '@mui/material';
 
 export default function Unredacted() {
     const { year } = useYearUsecase();
@@ -28,9 +29,11 @@ export default function Unredacted() {
         publicationService().preparePublicationObject(formData);
     const [isJsonDialogOpen, setJsonDialogOpen] = useState(false);
     const [pubObjId, setPubObjId] = useState(0);
+    const [filename, setFilename] = useState('');
     const [isDisabled, setDisabled] = useState(false);
-    const handleViewJson = (val: number) => {
+    const handleViewJson = (val: number, filename: string) => {
         setPubObjId(val);
+        setFilename(filename);
         setJsonDialogOpen(true);
     };
     const addFiles = useMutation({
@@ -100,22 +103,23 @@ export default function Unredacted() {
             renderCell: (params: GridRenderCellParams) =>
                 params.value && (
                     <>
-                        {params.value}(
+                        {params.value}
                         <BaseButton
                             variant="text"
-                            onClick={() => handleViewJson(params.row.pubObjectId)}
-                            style={{ textTransform: 'none', paddingLeft: '0px' }}
+                            onClick={() =>
+                                handleViewJson(params.row.pubObjectId, params.row.rawTablename)
+                            }
+                            style={{ textTransform: 'none', padding: '0px' }}
                         >
-                            View
+                            ( View )
                         </BaseButton>
-                        )
                     </>
                 )
         },
         {
             field: 'lastImportDate',
             headerName: 'Last Import',
-            flex: 0.75,
+            flex: 0.5,
             valueFormatter: (params: GridValueFormatterParams<string>) => {
                 if (params.value == null) {
                     return '';
@@ -126,7 +130,7 @@ export default function Unredacted() {
         {
             field: 'lastRefinedDate',
             headerName: 'Last Redacted/Refined',
-            flex: 0.75,
+            flex: 0.5,
             valueFormatter: (params: GridValueFormatterParams<string>) => {
                 if (params.value == null) {
                     return '';
@@ -137,7 +141,7 @@ export default function Unredacted() {
         {
             field: 'refinedTablename',
             headerName: 'Refined Table Name',
-            flex: 0.25
+            flex: 0.75
         }
     ];
     return (
@@ -148,6 +152,7 @@ export default function Unredacted() {
                     <CardContent>
                         <DataTable columns={headers} rows={pubObjects} rowIdColumn="pubObjectId" />
                     </CardContent>
+                    <CardActions></CardActions>
                 </Card>
             </Box>
             {isJsonDialogOpen && (
@@ -156,6 +161,7 @@ export default function Unredacted() {
                     queryKey={QUERY_KEY.PUB_OBJECT_RAWDATA(pubObjId)}
                     open={isJsonDialogOpen}
                     handleClose={() => setJsonDialogOpen(false)}
+                    filename={filename}
                 />
             )}
         </>

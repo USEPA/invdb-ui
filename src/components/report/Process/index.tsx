@@ -31,11 +31,11 @@ export default function ReportProcess() {
     useEffect(() => {
         setStatus(getJobStatus(data));
 
-        // Set up an interval to fetch data every 5 sec (5000 milliseconds)
+        // Set up an interval to fetch data every 2 sec (2000 milliseconds)
         if (processRunning) {
             intervalId.current = setInterval(() => {
                 refetch();
-            }, 5000);
+            }, 2000);
         }
 
         // Clean up the interval when the component is unmounted or when the condition changes
@@ -90,12 +90,10 @@ export default function ReportProcess() {
                 )}
             </div>
             <br />
-            {noOfFiles > 0 && (
-                <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
-                    Process Files
-                    {processRunning && <CircularProgress size={24} color="inherit" />}
-                </BaseButton>
-            )}
+            <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
+                Process Files
+                {processRunning && <CircularProgress size={24} color="inherit" />}
+            </BaseButton>
         </div>
     );
 }
