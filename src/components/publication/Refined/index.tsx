@@ -148,12 +148,12 @@ export default function Refined() {
             {isDisabled && <Loading />}
             <Box>
                 <Card>
-                    <CardContent>
-                        <DataTable columns={headers} rows={pubObjects} rowIdColumn="pubObjectId" />
-                    </CardContent>
-                    <CardActions>
+                    <CardActions style={{ justifyContent: 'flex-end' }}>
                         <PublicationDownload ids={downloadAttachmentIds.current} />
                     </CardActions>
+                    <CardContent sx={{ padding: 0 }}>
+                        <DataTable columns={headers} rows={pubObjects} rowIdColumn="pubObjectId" />
+                    </CardContent>
                 </Card>
             </Box>
             {isJsonDialogOpen && (

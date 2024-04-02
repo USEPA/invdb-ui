@@ -1,23 +1,22 @@
 import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import InputLabel from '@mui/material/InputLabel';
-import InputAdornment from '@mui/material/InputAdornment';
 import FormControl from '@mui/material/FormControl';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
+import InputLabel from '@mui/material/InputLabel';
+import OutlinedInput from '@mui/material/OutlinedInput';
 import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
 import { MdVisibility, MdVisibilityOff } from 'react-icons/md';
 
-import './styles.scss';
-import React, { useEffect, useState } from 'react';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { loginService } from '@/services/loginService';
-import { useAuth } from '@/context/AuthContext';
 import { QUERY_KEY } from '@/constants/QueryKey';
-import { userService } from '@/services/userService';
+import { useAuth } from '@/context/AuthContext';
 import { IUser } from '@/models/IUser';
+import { loginService } from '@/services/loginService';
+import { userService } from '@/services/userService';
 import { CircularProgress } from '@mui/material';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import React, { useEffect, useState } from 'react';
 import BaseButton from '../base/Button';
+import './styles.scss';
 
 export default function LoginForm() {
     const { login } = useAuth();
@@ -83,23 +82,10 @@ export default function LoginForm() {
     const handleUsername = (name: string) => {
         setUsername(name);
     };
-    // useEffect(() => {
-    //     if (!isLoading) {
-    //         if (data) {
-    //             setUserObj(data as IUser);
-    //             setUsernameError('');
-    //         } else {
-    //             setUserObj(null);
-    //             setUsernameError('Not a registered invDB user');
-    //         }
-    //         setUserLoading(false);
-    //     }
-    // }, [refetch]);
     const handleClickShowPassword = () => setShowPassword((show) => !show);
     const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
     };
-
     const onLogin = (e: any) => {
         e.preventDefault();
         setTknLoading(true);
@@ -143,7 +129,6 @@ export default function LoginForm() {
                             </InputAdornment>
                         }
                         label="Password"
-                        disabled={!!usernameError || username === '' || userLoading}
                     />
                 </FormControl>
                 <div className="err">{loginErr}</div>

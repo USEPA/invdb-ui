@@ -46,6 +46,13 @@ export function publicationService() {
             pubObjectId: pubObjectId
         });
     };
+
+    const download = async (pubObjIds: number[], format: string) => {
+        return httpService.getBLOB('/publication/download', {
+            pubObjIds: pubObjIds,
+            format: format
+        });
+    };
     return {
         getVersions,
         createVersion,
@@ -54,6 +61,7 @@ export function publicationService() {
         preparePublicationObject,
         getPubObjRawData,
         executeRefine,
-        getPubObjRefinedData
+        getPubObjRefinedData,
+        download
     };
 }

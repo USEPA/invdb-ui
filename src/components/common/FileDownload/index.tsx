@@ -15,7 +15,7 @@ export function FileDownload({
     queryKeyName: string;
     queryFunction: (ids: number[]) => Promise<any>;
 }) {
-    const [isLoading, setIsLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [isError, setIsError] = useState(false);
     const { refetch } = useQuery({
         queryKey: [queryKeyName, fileIds],
@@ -26,14 +26,14 @@ export function FileDownload({
     const handleDownload = () => {
         if (fileIds && fileIds.length <= 0)
             return alert('Please select atleast one file to download');
-        setIsLoading(true);
+        setLoading(true);
     };
 
     useEffect(() => {
-        if (isLoading) {
+        if (loading) {
             const fetchDataAndUpdateState = () => {
                 try {
-                    refetch().then((res) => {
+                    refetch({ throwOnError: true }).then((res) => {
                         // Create a link and trigger the download
                         const url = window.URL.createObjectURL(
                             new Blob([res.data], { type: 'application/zip' })
@@ -49,12 +49,12 @@ export function FileDownload({
                     setIsError(true);
                     console.error('Error fectching data:', error);
                 } finally {
-                    setIsLoading(false);
+                    setLoading(false);
                 }
             };
             fetchDataAndUpdateState();
         }
-    }, [isLoading, refetch]);
+    }, [loading, refetch]);
 
     return (
         // <div
@@ -69,11 +69,11 @@ export function FileDownload({
             <BaseButton
                 variant="text"
                 onClick={handleDownload}
-                disabled={isLoading}
+                disabled={loading}
                 style={{ textTransform: 'none' }}
             >
                 <MdDownload /> Download Selected&nbsp;
-                {isLoading && <CircularProgress size={24} color="inherit" />}
+                {loading && <CircularProgress size={24} color="inherit" />}
             </BaseButton>
             <Snackbar
                 open={isError}
