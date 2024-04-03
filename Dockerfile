@@ -7,7 +7,4 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
-RUN apk add --no-cache msttcorefonts-installer fontconfig
-RUN update-ms-fonts
-
 CMD ["nginx", "-g", "daemon off;"]
