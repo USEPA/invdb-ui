@@ -27,9 +27,11 @@ export function FileDownload({
         if (fileIds && fileIds.length <= 0)
             return alert('Please select atleast one file to download');
         setLoading(true);
+        alert('handleDownload: ' + loading);
     };
 
     useEffect(() => {
+        alert('inside useEffect: ' + loading);
         if (loading) {
             const fetchDataAndUpdateState = () => {
                 try {
@@ -44,12 +46,12 @@ export function FileDownload({
                         document.body.appendChild(link);
                         link.click();
                         document.body.removeChild(link);
+                        setLoading(false);
                     });
                 } catch (error) {
                     setIsError(true);
-                    console.error('Error fectching data:', error);
-                } finally {
                     setLoading(false);
+                    console.error('Error fectching data:', error);
                 }
             };
             fetchDataAndUpdateState();
@@ -66,15 +68,24 @@ export function FileDownload({
         //     }}
         // >
         <div>
-            <BaseButton
-                variant="text"
-                onClick={handleDownload}
-                disabled={loading}
-                style={{ textTransform: 'none' }}
-            >
-                <MdDownload /> Download Selected&nbsp;
-                {loading && <CircularProgress size={24} color="inherit" />}
-            </BaseButton>
+            {loading ? (
+                <BaseButton
+                    variant="text"
+                    onClick={handleDownload}
+                    disabled={true}
+                    style={{ textTransform: 'none' }}
+                >
+                    Downloading...&nbsp;
+                </BaseButton>
+            ) : (
+                <BaseButton
+                    variant="text"
+                    onClick={handleDownload}
+                    style={{ textTransform: 'none' }}
+                >
+                    <MdDownload /> Download Selected&nbsp;
+                </BaseButton>
+            )}
             <Snackbar
                 open={isError}
                 anchorOrigin={{ vertical: 'top', horizontal: 'right' }}

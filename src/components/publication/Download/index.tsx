@@ -1,7 +1,40 @@
 import { FileDownload } from '@/components/common/FileDownload';
+import { ExportFormat } from '@/constants/ExportFormat';
 import { publicationService } from '@/services/publicationService';
+import { Grid, MenuItem } from '@mui/material';
+import Select from '@mui/material/Select';
+import { useState } from 'react';
 
 export default function PublicationDownload({ ids }: { ids: number[] }) {
-    const queryFunction = (fileIds: number[]) => publicationService().download(fileIds, 'json');
-    return <FileDownload fileIds={ids} queryKeyName="pubDownloads" queryFunction={queryFunction} />;
+    const queryFunction = (fileIds: number[]) =>
+        publicationService().download(fileIds, selectedOption);
+    const [selectedOption, setSelectedOption] = useState(ExportFormat.Excel);
+    return (
+        <>
+            <Grid container>
+                <Grid xs={8}></Grid>
+                <Grid xs={2}>
+                    <Select size="small" value={selectedOption} label="Version" fullWidth>
+                        {Object.entries(ExportFormat).map(([key, value], index) => (
+                            <MenuItem
+                                value={key}
+                                key={index}
+                                aria-label={key + ''}
+                                onClick={() => setSelectedOption(ExportFormat[key])}
+                            >
+                                {value}
+                            </MenuItem>
+                        ))}
+                    </Select>
+                </Grid>
+                <Grid xs={2}>
+                    <FileDownload
+                        fileIds={ids}
+                        queryKeyName="pubDownloads"
+                        queryFunction={queryFunction}
+                    />
+                </Grid>
+            </Grid>
+        </>
+    );
 }
