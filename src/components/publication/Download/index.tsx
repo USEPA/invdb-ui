@@ -4,6 +4,7 @@ import { publicationService } from '@/services/publicationService';
 import { Grid, MenuItem } from '@mui/material';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
+import './styles.scss';
 
 export default function PublicationDownload({ ids }: { ids: number[] }) {
     const queryFunction = (fileIds: number[]) =>
@@ -12,8 +13,8 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
     return (
         <>
             <Grid container>
-                <Grid xs={8}></Grid>
-                <Grid xs={2}>
+                <Grid xs={9} lg={10}></Grid>
+                <Grid xs={1}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
                         {Object.entries(ExportFormat).map(([key, value], index) => (
                             <MenuItem
@@ -27,7 +28,7 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
                         ))}
                     </Select>
                 </Grid>
-                <Grid xs={2}>
+                <Grid xs={2} lg={1}>
                     <FileDownload
                         fileIds={ids}
                         queryKeyName="pubDownloads"

@@ -28,8 +28,22 @@ const theme = createTheme({
                 root: {
                     maxWidth: '100vw !important',
                     '@media (min-width: 1920px)': {
-                        maxWidth: '80vw !important'
+                        maxWidth: '90vw !important'
                     }
+                }
+            }
+        },
+        MuiInputBase: {
+            styleOverrides: {
+                root: {
+                    padding: '4px'
+                }
+            }
+        },
+        MuiSelect: {
+            styleOverrides: {
+                select: {
+                    padding: '2px' // Adjust padding as needed
                 }
             }
         }
