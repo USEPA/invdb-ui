@@ -1,6 +1,5 @@
 import BaseButton from '@/components/base/Button';
 import Alert from '@mui/material/Alert';
-import CircularProgress from '@mui/material/CircularProgress';
 import Snackbar from '@mui/material/Snackbar';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -27,11 +26,9 @@ export function FileDownload({
         if (fileIds && fileIds.length <= 0)
             return alert('Please select atleast one file to download');
         setLoading(true);
-        alert('handleDownload: ' + loading);
     };
 
     useEffect(() => {
-        alert('inside useEffect: ' + loading);
         if (loading) {
             const fetchDataAndUpdateState = () => {
                 try {
