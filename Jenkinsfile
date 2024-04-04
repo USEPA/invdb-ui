@@ -85,12 +85,12 @@ node {
 					credentialsId: 'bd578b37-6743-445e-9f25-7865f910e847',
 					branch: 'develop'
 		}
-		stage('minify') {
+		/* stage('minify') {
 			//sh 'sed -i \'s|http://localhost:8080|https://ghg-test.saic.com|g\' .env'
 			sh 'npm clean-install'
 			sh 'rm -rf dist'
 			sh 'npm run build'
-		}
+		} */
 		stage('docker-build-deploy') {
 			try {
 				sh 'aws ecr get-login-password | docker login --username AWS --password-stdin 015137877991.dkr.ecr.us-east-1.amazonaws.com'
