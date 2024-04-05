@@ -1,6 +1,6 @@
 FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/node:18-alpine as build
 
-ARG env_mode
+ARG env_mode=test
 # Set the environment variable based on the ARG
 ENV env_mode ${env_mode}
 
