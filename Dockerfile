@@ -20,7 +20,7 @@ COPY . ./
 
 RUN ls -l
 
-RUN npm install
+RUN npm clean-install
 RUN npm run build
 
 FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine as prod
