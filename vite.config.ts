@@ -7,9 +7,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
     base: '/invdb-ui',
     plugins: [react()],
-    define: {
-        VITE_INVDB_MS_API_URL: process.env.VITE_INVDB_MS_API_URL,
-    },
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url))

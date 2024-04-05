@@ -24,13 +24,16 @@ export default function DataTable({
             ) : (
                 <DataGrid
                     initialState={{
-                        pagination: { paginationModel: { pageSize: rows.length } } // Set pageSize to display all rows without pagination
+                        pagination: {
+                            paginationModel: { pageSize: rows.length >= 100 ? 100 : rows.length }
+                        } // Set pageSize to display all rows without pagination. there is a limitation of 100
                     }}
                     columns={columns}
                     rows={rows}
                     getRowId={getRowId}
+                    pageSizeOptions={[100]}
                     density="compact"
-                    hideFooterPagination
+                    hideFooterPagination={rows.length >= 100 ? false : true}
                     autoHeight // Enable auto height mode if needed
                 />
             )}
