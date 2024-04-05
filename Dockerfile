@@ -1,31 +1,21 @@
-FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/node:19-alpine as builder
+FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/node:18-alpine as build
 
-WORKDIR /usr/src/app
+ARG env_mode
+# Set the environment variable based on the ARG
+ENV env_mode ${env_mode}
 
-ENV PATH /usr/src/node_modules/.bin:$PATH
+WORKDIR /app
+COPY . /app
 
-# inject all environment vars we'll need
-ARG VITE_INVDB_MS_API_URL
-# expose the variable to the finished cotainer
-ENV VITE_INVDB_MS_API_URL=$VITE_INVDB_MS_API_URL
+RUN npm install && \
+    npm run build
 
-#RUN --mount=type=bind,source=package.json,target=package.json \
-#    --mount=type=bind,source=package-lock.json,target=package-lock.json \
-#    --mount=type=cache,target=/root/.npm \
-#    npm clean-install --omit=dev
+FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine
 
-RUN rm -Rf dist node_modules
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build /app/dist/assets /usr/share/nginx/html/eggrt/assets 
+COPY --from=build /app/dist/imgs /usr/share/nginx/html/eggrt/imgs
 
-COPY . ./
-
-RUN ls -l
-
-RUN npm clean-install
-RUN npm run build
-
-FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine as prod
-
-COPY --from=builder /usr/src/app/dist /usr/share/nginx/html/invdb-ui
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80

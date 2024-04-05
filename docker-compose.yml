@@ -2,10 +2,10 @@ version: "3.8"
 services:
   invdb-ui:
     image: 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}
-    env_file:
-      - .env.test
-    environment:
-      - VITE_INVDB_MS_API_URL=https://ghg-test.saic.com/invdb-ms/api
+    build:
+      context: .
+      args:
+        env_mode: "test"
     deploy:
       resources:
         limits:

@@ -5,9 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build --mode test",
-    "build:uat": "tsc && vite build --mode uat",
-    "build:production": "tsc && vite build --mode prod",
+    "build": "tsc && vite build --mode $env_mode",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
