@@ -5,11 +5,16 @@ ARG env_mode=test
 ENV env_mode ${env_mode}
 
 WORKDIR /user/src/app
-RUN rm -Rf dist node_modules
-COPY . .
 
-RUN npm install && \
-    npm run build
+# Copy package.json and package-lock.json (if available) into the container
+COPY package*.json ./
+
+# Install any dependencies
+RUN npm install
+
+COPY . .
+RUN rm -rf dist
+RUN npm run build
 
 FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine
 
