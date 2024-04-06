@@ -5,6 +5,7 @@ ARG env_mode=test
 ENV env_mode ${env_mode}
 
 WORKDIR /user/src/app
+RUN rm -Rf dist node_modules
 COPY . .
 
 RUN npm install && \
