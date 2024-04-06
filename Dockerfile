@@ -18,9 +18,9 @@ RUN npm run build
 
 FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine
 
-COPY --from=build /app/dist /usr/share/nginx/html/invdb-ui
-COPY --from=build /app/dist/assets /usr/share/nginx/html/invdb-ui/assets 
-COPY --from=build /app/dist/imgs /usr/share/nginx/html/invdb-ui/imgs
+COPY --from=build /user/src/app/dist /usr/share/nginx/html/invdb-ui
+COPY --from=build /user/src/app/dist/assets /usr/share/nginx/html/invdb-ui/assets 
+COPY --from=build /user/src/app/dist/imgs /usr/share/nginx/html/invdb-ui/imgs
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
