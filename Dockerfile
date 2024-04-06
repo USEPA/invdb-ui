@@ -4,8 +4,8 @@ ARG env_mode=test
 # Set the environment variable based on the ARG
 ENV env_mode ${env_mode}
 
-WORKDIR /user/src
-COPY . /app
+WORKDIR /user/src/app
+COPY . .
 
 RUN npm install && \
     npm run build
