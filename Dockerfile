@@ -4,7 +4,6 @@ USER root
 RUN apk add --no-cache nodejs npm
 RUN npm --version
 
-USER nginx
 ARG env_mode=test
 # Set the environment variable based on the ARG
 ENV env_mode ${env_mode}
@@ -26,6 +25,7 @@ COPY /user/src/app/dist/assets /usr/share/nginx/html/invdb-ui/assets
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
+USER nginx
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
