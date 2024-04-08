@@ -90,7 +90,7 @@ node {
 			sh 'npm clean-install'
 			sh 'rm -rf dist'
 			sh 'npm run build'
-		} */
+		} 
 		stage('docker-build-deploy') {
 			try {
 				sh 'aws ecr get-login-password | docker login --username AWS --password-stdin 015137877991.dkr.ecr.us-east-1.amazonaws.com'
