@@ -85,7 +85,7 @@ node {
 					credentialsId: 'bd578b37-6743-445e-9f25-7865f910e847',
 					branch: 'develop'
 		}
-		/* stage('minify') {
+		stage('minify') {
 			//sh 'sed -i \'s|http://localhost:8080|https://ghg-test.saic.com|g\' .env'
 			sh 'npm clean-install'
 			sh 'rm -rf dist'
