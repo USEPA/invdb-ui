@@ -1,7 +1,7 @@
 FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine
 
 USER root
-RUN apk add --no-cache nodejs typescript
+RUN apk add --no-cache nodejs
 
 USER nginx
 ARG env_mode=test
