@@ -2,6 +2,7 @@ FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine
 
 USER root
 RUN apk add --no-cache nodejs
+RUN npm --version
 
 USER nginx
 ARG env_mode=test
