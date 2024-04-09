@@ -31,13 +31,13 @@ export async function validateReport(file: File, usecase: string): Promise<strin
                 // Cell A1: AGGREGATESTO  if state
                 if (usecase === 'state') {
                     const cellA1Txt = readExcelCell(worksheet, 'a1');
-                    if ('aggregatesto' !== cellA1Txt.toLowerCase()) {
+                    if (!cellA1Txt || 'aggregatesto' !== cellA1Txt.toLowerCase()) {
                         errors.push(ERROR_MESSAGE.MISSING_AGGREGATESTO);
                     }
                 }
                 //4. Cell C1: Formula
                 const cellC1Txt = readExcelCell(worksheet, 'c1');
-                if ('formula' !== cellC1Txt.toLowerCase()) {
+                if (!cellC1Txt || 'formula' !== cellC1Txt.toLowerCase()) {
                     errors.push(ERROR_MESSAGE.MISSING_FORMULA);
                 }
             }
