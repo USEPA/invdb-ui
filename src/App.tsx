@@ -1,8 +1,8 @@
 import router from '@/routes';
+import theme from '@/themes';
 import { ThemeProvider } from '@mui/material/styles';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router-dom';
-import theme from '@/themes';
 
 // Create a client
 const queryClient = new QueryClient({

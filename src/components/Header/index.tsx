@@ -1,7 +1,7 @@
 import epaLogo from '@/assets/images/epa_logo.gif';
 import { useAuth } from '@/context/AuthContext';
 export default function Header() {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
     return (
         <>
             <div className="logoBox">
@@ -13,9 +13,16 @@ export default function Header() {
                     <ul id="subtabs">
                         <li id="not">&nbsp;</li>
                     </ul>
-                    <div id="welcome">
-                        Hello, {user?.firstName} {user?.lastName};{' '}
-                        <a href="/invDB/myprofile/profile.do">My Profile</a>
+                    <div id="welcome" style={{ textAlign: 'right' }}>
+                        Hello,{' '}
+                        <i>
+                            {user?.firstName} {user?.lastName}
+                        </i>{' '}
+                        {/* <a href="/invDB/myprofile/profile.do">My Profile</a> */}
+                        <b>|</b>{' '}
+                        <a href="" onClick={logout}>
+                            Logout
+                        </a>
                     </div>
                 </div>
             </div>

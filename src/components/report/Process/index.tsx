@@ -28,13 +28,19 @@ export default function ReportProcess() {
         queryKey: QUERY_KEY.REPORTS(usecase.id, year),
         queryFn: () => reportService().getReports(usecase.id, year)
     });
+    const [jobEventsInitalLoad, setJobEventsInitalLoad] = useState(true);
     useEffect(() => {
-        setStatus(getJobStatus(data));
-
+        if (data && jobEventsInitalLoad) {
+            setStatus(getJobStatus(data));
+            setJobEventsInitalLoad(false);
+        }
+    }, [data, jobEventsInitalLoad]);
+    useEffect(() => {
         // Set up an interval to fetch data every 2 sec (2000 milliseconds)
         if (processRunning) {
             intervalId.current = setInterval(() => {
                 refetch();
+                setStatus(getJobStatus(data));
             }, 2000);
         }
 
@@ -83,7 +89,7 @@ export default function ReportProcess() {
                     <span dangerouslySetInnerHTML={{ __html: status }} />
                 )}
                 <br />
-                {data ? (
+                {!processRunning && data ? (
                     <p>( {noOfFiles} Reports uploaded since last Reports file processing ) </p>
                 ) : (
                     <br />
