@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon';
 
 export function formatDate(date: string, formatString = 'yyyy-MM-dd hh:mm:ss a'): string {
-    const luxonDate = DateTime.fromISO(date, { zone: 'UTC' });
+    const luxonDate = DateTime.fromISO(date, { zone: 'America/New_York' });
     return luxonDate.toFormat(formatString);
 }
 
