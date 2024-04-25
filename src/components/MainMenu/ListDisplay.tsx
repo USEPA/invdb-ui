@@ -64,10 +64,10 @@ export function ListDisplay() {
                     <Collapse in={openItem === 3} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
                             <ListItemButton sx={{ pl: 4 }}>
-                                <Link to="/notImplemented">Create an Archive</Link>
+                                <Link to="/archive/create">Create an Archive</Link>
                             </ListItemButton>
                             <ListItemButton sx={{ pl: 4 }}>
-                                <Link to="/notImplemented">Retreive an Archive</Link>
+                                <Link to="/archive/">Retreive an Archive</Link>
                             </ListItemButton>
                         </List>
                     </Collapse>

@@ -1,15 +1,17 @@
+import Create from '@/components/archive/Create';
+import Refined from '@/components/publication/Refined';
 import Unredacted from '@/components/publication/Unredacted';
+import Archive from '@/pages/Archive';
 import { AuthLayout } from '@/pages/AuthLayout';
 import Home from '@/pages/Home';
 import Login from '@/pages/Login';
 import MainPage from '@/pages/MainPage';
 import NotImplemented from '@/pages/NotImplemented';
 import { PageLayout } from '@/pages/PageLayout';
+import Publication from '@/pages/Publication';
 import Report from '@/pages/Report';
 import SourceFile from '@/pages/SourceFile';
-import Publication from '@/pages/Publication';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
-import Refined from '@/components/publication/Refined';
 
 const routes: RouteObject[] = [
     {
@@ -49,6 +51,20 @@ const routes: RouteObject[] = [
                                     {
                                         path: 'refined',
                                         element: <Refined />
+                                    }
+                                ]
+                            },
+                            {
+                                path: 'archive',
+                                element: <Archive />,
+                                children: [
+                                    {
+                                        path: 'create',
+                                        element: <Create />
+                                    },
+                                    {
+                                        path: 'retrieve',
+                                        element: <Create />
                                     }
                                 ]
                             },

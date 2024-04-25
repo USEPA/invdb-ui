@@ -16,10 +16,11 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState<IToken>();
     const [user, setUser] = useState<IUser>();
     const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         // Check if the user object is empty
-        if (!user) {
+        if (!user || !token) {
             // Retrieve user object from local storage
             const storedUser = LocalStorage.loadUser();
             const storedToken = LocalStorage.loadToken();
@@ -35,7 +36,8 @@ export const AuthProvider = ({ children }) => {
                 navigate('/login');
             }
         }
-    }, [user, navigate]);
+        setLoading(false);
+    }, [user, token, navigate]);
     const login = (token, user) => {
         //set expiration time
         token.expires_at = Date.now() + (token.expires_in ? token.expires_in : 0) * 1000;
@@ -61,27 +63,31 @@ export const AuthProvider = ({ children }) => {
 
     return (
         <>
-            <AuthContext.Provider value={{ token, login, logout, user, setUser, isTokenExpired }}>
+            <AuthContext.Provider
+                value={{ token, login, logout, user, setUser, isTokenExpired, loading }}
+            >
                 {children}
             </AuthContext.Provider>
-            <Dialog
-                open={openLogoutDialog}
-                onClose={handleLogoutDialogClose}
-                aria-labelledby="alert-dialog-title"
-                aria-describedby="alert-dialog-description"
-            >
-                <DialogTitle id="alert-dialog-title">{'Session Expired'}</DialogTitle>
-                <DialogContent>
-                    <DialogContentText id="alert-dialog-description">
-                        You have been logged out due to inactivity.
-                    </DialogContentText>
-                </DialogContent>
-                <DialogActions>
-                    <BaseButton onClick={handleLogoutDialogClose} color="primary" autoFocus>
-                        Ok
-                    </BaseButton>
-                </DialogActions>
-            </Dialog>
+            {openLogoutDialog && (
+                <Dialog
+                    open={openLogoutDialog}
+                    onClose={handleLogoutDialogClose}
+                    aria-labelledby="alert-dialog-title"
+                    aria-describedby="alert-dialog-description"
+                >
+                    <DialogTitle id="alert-dialog-title">{'Session Expired'}</DialogTitle>
+                    <DialogContent>
+                        <DialogContentText id="alert-dialog-description">
+                            You have been logged out due to inactivity.
+                        </DialogContentText>
+                    </DialogContent>
+                    <DialogActions>
+                        <BaseButton onClick={handleLogoutDialogClose} color="primary" autoFocus>
+                            Ok
+                        </BaseButton>
+                    </DialogActions>
+                </Dialog>
+            )}
         </>
     );
 };

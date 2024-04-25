@@ -1,18 +1,19 @@
+import DisappearingAlert from '@/components/DisappearingAlert';
+import Loading from '@/components/Loading';
+import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
+import BaseButton from '@/components/base/Button';
 import { FileDropzone } from '@/components/common/FileDropzone';
-import { SyntheticEvent, useState } from 'react';
 import { FileError } from '@/models/FileError';
 import { checkFileSize } from '@/utils/checkFileSize';
-import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
-import Button from '@mui/material/Button';
-import Alert from '@mui/material/Alert';
-import Dialog from '@mui/material/Dialog';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base/Accordion';
-import Loading from '@/components/Loading';
-import DisappearingAlert from '@/components/DisappearingAlert';
 import { Snackbar } from '@mui/material';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { SyntheticEvent, useState } from 'react';
 
 export default function FileUpload({
     queryFunction,
@@ -111,9 +112,9 @@ export default function FileUpload({
                 <Alert
                     severity="error"
                     action={
-                        <Button color="inherit" size="small" onClick={handleClickFileErrors}>
-                            DETAILS
-                        </Button>
+                        <BaseButton color="error" size="small" onClick={handleClickFileErrors}>
+                            <b>DETAILS</b>
+                        </BaseButton>
                     }
                 >
                     Error uploading one or more Data files.
@@ -155,6 +156,7 @@ export default function FileUpload({
                 <DialogContent>
                     {fileErrors.map((fe, index) => (
                         <Accordion
+                            key={index}
                             expanded={expanded === fe.fileName}
                             onChange={handleChange(fe.fileName)}
                         >

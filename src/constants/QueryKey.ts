@@ -10,5 +10,15 @@ export const QUERY_KEY = {
     PUB_VERSIONS: (usecaseId: number, year: number) => ['pubVersions', usecaseId, year],
     PUB_OBJECTS: (versionId: number) => ['pubObjects', versionId],
     PUB_OBJECT_RAWDATA: (pubObjId: number) => ['pubObjRawData', pubObjId],
-    PUB_OBJECT_REFINEDDATA: (pubObjId: number) => ['pubObjRefinedData', pubObjId]
+    PUB_OBJECT_REFINEDDATA: (pubObjId: number) => ['pubObjRefinedData', pubObjId],
+    SOURCE_FILE_SUMMARY: (usecaseId: number, year: number) => [
+        'sourceFileSummary',
+        usecaseId,
+        year
+    ],
+    SOURCE_FILE_SUMMARY_DETAILS: (usecaseId: number, year: number) => [
+        'sourceFileSummaryDetails',
+        usecaseId,
+        year
+    ]
 };

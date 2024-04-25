@@ -46,7 +46,7 @@ export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
                     </Link>
                 </MenuItem>
                 <MenuItem>
-                    <Link to="/notImplemented" onClick={handleClose}>
+                    <Link to="/archive/create" onClick={handleClose}>
                         Archive
                     </Link>
                 </MenuItem>

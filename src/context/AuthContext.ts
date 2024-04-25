@@ -10,6 +10,7 @@ export const AuthContext = createContext(
         user: IUser | undefined;
         setUser: (user: IUser) => void;
         isTokenExpired: (number) => boolean;
+        loading: boolean;
     }
 );
 
