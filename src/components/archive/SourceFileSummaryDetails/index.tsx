@@ -4,7 +4,7 @@ import DataTable from '@/components/base/DataTable';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFileSummaryDetails } from '@/models/ISourceFileSummaryDetails';
-import { archiveService } from '@/services/archiveService';
+import { sourceFileService } from '@/services/sourceFileService';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -24,7 +24,7 @@ export default function SourceFileSummaryDetails({
     const [sourceFileDetails, setSourceFileDetails] = useState<ISourceFileSummaryDetails[]>([]);
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.SOURCE_FILE_SUMMARY_DETAILS(usecase.id, year),
-        queryFn: () => archiveService().getSourceFileSummaryDetails(usecase.id, year)
+        queryFn: () => sourceFileService().getSourceFileSummaryDetails(usecase.id, year)
     });
     const [expanded, setExpanded] = useState<string | boolean>(true);
     const handleChange = (panel: string) => (event: SyntheticEvent, isExpanded: boolean) => {

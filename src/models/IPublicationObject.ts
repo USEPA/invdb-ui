@@ -1,6 +1,7 @@
 export interface IPublicationObject {
     pubObjectId: number;
     pubVersionId: number;
+    pubVersionName: string;
     pubId: number;
     rowName: string;
     rowPrefix: string;

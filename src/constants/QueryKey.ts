@@ -20,5 +20,10 @@ export const QUERY_KEY = {
         'sourceFileSummaryDetails',
         usecaseId,
         year
+    ],
+    PUB_OBJECT_REFINEDTABLES: (usecaseId: number, year: number) => [
+        'pubObjRefinedTables',
+        usecaseId,
+        year
     ]
 };

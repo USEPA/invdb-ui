@@ -2,20 +2,20 @@ import DataTable from '@/components/base/DataTable';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFileSummary } from '@/models/ISourceFileSummary';
-import { archiveService } from '@/services/archiveService';
+import { sourceFileService } from '@/services/sourceFileService';
 import { formatDate } from '@/utils/dateUtil';
 import { IconButton } from '@mui/material';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { MdOutlineVisibility } from 'react-icons/md';
 import SourceFileSummaryDetails from '../SourceFileSummaryDetails';
-import { useState } from 'react';
 
 export default function SourceFileSummary() {
     const { usecase, year } = useYearUsecase();
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.SOURCE_FILE_SUMMARY(usecase.id, year),
-        queryFn: () => archiveService().getSourceFileSummary(usecase.id, year)
+        queryFn: () => sourceFileService().getSourceFileSummary(usecase.id, year)
     });
     const [isDetailsDialogOpen, setDetailsDialogOpen] = useState(false);
     const headers: GridColDef[] = [

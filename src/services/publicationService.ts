@@ -53,6 +53,13 @@ export function publicationService() {
             format: format
         });
     };
+
+    const getRefinedTables = async (layerId: number, year: number) => {
+        return httpService.getJSON('/publication/refinedTables', {
+            layer: layerId,
+            year: year
+        });
+    };
     return {
         getVersions,
         createVersion,
@@ -62,6 +69,7 @@ export function publicationService() {
         getPubObjRawData,
         executeRefine,
         getPubObjRefinedData,
-        download
+        download,
+        getRefinedTables
     };
 }

@@ -33,7 +33,7 @@ export default function DataTable({
                     getRowId={getRowId}
                     pageSizeOptions={[100]}
                     density="compact"
-                    hideFooterPagination={rows.length >= 100 ? false : true}
+                    hideFooter={rows.length >= 100 ? false : true}
                     autoHeight // Enable auto height mode if needed
                 />
             )}
