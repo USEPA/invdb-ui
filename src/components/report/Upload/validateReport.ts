@@ -28,13 +28,14 @@ export async function validateReport(file: File, usecase: string): Promise<strin
                 errors.push(ERROR_MESSAGE.MISSING_SHEET(sheetName2));
             } else {
                 const worksheet = workbook.Sheets[sheetName2];
-                // Cell A1: AGGREGATESTO  if state
-                if (usecase === 'state') {
-                    const cellA1Txt = readExcelCell(worksheet, 'a1');
-                    if (!cellA1Txt || 'aggregatesto' !== cellA1Txt.toLowerCase()) {
-                        errors.push(ERROR_MESSAGE.MISSING_AGGREGATESTO);
-                    }
-                }
+                // Cell A1: AGGREGATESTO  if state.
+                // comment out no longer needed - INVDB-435
+                // if (usecase === 'state') {
+                //     const cellA1Txt = readExcelCell(worksheet, 'a1');
+                //     if (!cellA1Txt || 'aggregatesto' !== cellA1Txt.toLowerCase()) {
+                //         errors.push(ERROR_MESSAGE.MISSING_AGGREGATESTO);
+                //     }
+                // }
                 //4. Cell C1: Formula
                 const cellC1Txt = readExcelCell(worksheet, 'c1');
                 if (!cellC1Txt || 'formula' !== cellC1Txt.toLowerCase()) {

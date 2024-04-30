@@ -2,23 +2,27 @@ import DataTable from '@/components/base/DataTable';
 import { PubVersion } from '@/constants/PubVersion';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IArchiveCreateObject } from '@/models/IArchiveCreateObject';
 import { IPublicationObject } from '@/models/IPublicationObject';
 import { publicationService } from '@/services/publicationService';
 import { formatDate } from '@/utils/dateUtil';
 import Checkbox from '@mui/material/Checkbox';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useRef } from 'react';
 
 const label = { inputProps: { 'aria-label': 'Select Report' } };
 
-export default function PublicationSummary() {
+export default function PublicationSummary({
+    selectedObjects
+}: {
+    selectedObjects: React.RefObject<IArchiveCreateObject[]>;
+}) {
     const { usecase, year } = useYearUsecase();
     const { data, isLoading } = useQuery({
         queryKey: QUERY_KEY.PUB_OBJECT_REFINEDTABLES(usecase.id, year),
         queryFn: () => publicationService().getRefinedTables(usecase.id, year)
     });
-    const selectedPubObjIds = useRef<number[]>([]);
+    //const selectedPubObjIds = useRef<number[]>([]);
     const headers: GridColDef[] = [
         {
             field: 'key',
@@ -56,12 +60,16 @@ export default function PublicationSummary() {
             }
         }
     ];
-    const handleChange = (reportId: number, event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (pubObjId: number, event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.checked) {
-            selectedPubObjIds.current.push(reportId);
+            // selectedPubObjIds.current.push(pubObjId);
+            selectedObjects.current?.push({
+                objectId: pubObjId,
+                objectType: 'pubObject'
+            });
         } else {
-            const index = selectedPubObjIds.current.findIndex((a) => a === reportId);
-            if (index >= 0) selectedPubObjIds.current.splice(index, 1);
+            const index = selectedObjects.current?.findIndex((a) => a.objectId === pubObjId);
+            if (index && index >= 0) selectedObjects.current?.splice(index, 1);
         }
     };
     if (isLoading) return <>Loading...</>;

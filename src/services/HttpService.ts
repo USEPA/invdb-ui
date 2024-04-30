@@ -18,6 +18,9 @@ export class HttpService {
                 : {}
         });
     }
+    public getAxiosInstance() {
+        return this.axiosInstance;
+    }
     public async getJSON(url: string, params = {}): Promise<any> {
         const response = await this.axiosInstance.get(url, {
             params: params
