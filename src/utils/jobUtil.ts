@@ -1,6 +1,6 @@
 import { JobStatus } from '@/constants/JobStatus';
 import { IJobEvent } from '@/models/IJobEvent';
-import { formatDate } from './dateUtil';
+import { dateUtil } from './dateUtil';
 
 export function getJobStatus(jobEvent: IJobEvent | undefined) {
     let status = '';
@@ -11,13 +11,13 @@ export function getJobStatus(jobEvent: IJobEvent | undefined) {
         } else {
             switch (jobEvent.jobStatus) {
                 case JobStatus.Complete:
-                    status = `Files last processed ${formatDate(
+                    status = `Files last processed ${dateUtil().formatDate(
                         jobEvent.jobEndTime + '',
                         'yyyy-MM-dd'
                     )}`;
                     break;
                 case JobStatus.Inprogress:
-                    status = `${jobEvent.eventName} <br> <b>${formatDate(
+                    status = `${jobEvent.eventName} <br> <b>${dateUtil().formatDate(
                         jobEvent.eventDate + ''
                     )} </b> : ${jobEvent.eventDetails}`;
                     break;

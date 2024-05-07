@@ -1,5 +1,6 @@
 import { SourceFileType } from '@/constants/SourceFileType';
-import { formatDate } from '@/utils/dateUtil';
+import { dateUtil } from '@/utils/dateUtil';
+
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 
 export function getTitleHeaders(filetype: string): { title: string; headers: GridColDef[] } {
@@ -46,7 +47,7 @@ export function getTitleHeaders(filetype: string): { title: string; headers: Gri
                         if (params.value == null) {
                             return '';
                         }
-                        return `${formatDate(params.value)}  ${
+                        return `${dateUtil().formatDate(params.value)}  ${
                             params.row.lastUploadBy ? '(' + params.row.lastUploadBy + ')' : ''
                         }`;
                     }

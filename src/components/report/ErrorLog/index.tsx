@@ -6,7 +6,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IReport } from '@/models/IReport';
 import { IReportErrorLog } from '@/models/IReportErrorLog';
 import { reportService } from '@/services/reportService';
-import { formatDate } from '@/utils/dateUtil';
+
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -44,7 +44,7 @@ export default function ReportErrorLog({
         ['Use Case:', usecase.displayName],
         ['Report Name:', report.reportName],
         ['File Name:', report.attachmentName],
-        ['Loaded:', formatDate(report.loadedDate + '')]
+        ['Loaded:', dateUtil().formatDate(report.loadedDate + '')]
     ];
     const { isLoading, data } = useQuery({
         queryKey: ['reportErrors', id],

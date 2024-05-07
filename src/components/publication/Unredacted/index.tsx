@@ -6,7 +6,7 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { usePublication } from '@/context/PublicationContext';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { publicationService } from '@/services/publicationService';
-import { formatDate } from '@/utils/dateUtil';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -17,6 +17,7 @@ import JsonView from '../JsonView';
 import { validatePubFile } from './validatePubFile';
 import Loading from '@/components/Loading';
 import { CardActions } from '@mui/material';
+import { dateUtil } from '@/utils/dateUtil';
 
 export default function Unredacted() {
     const { year } = useYearUsecase();
@@ -124,7 +125,7 @@ export default function Unredacted() {
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         {
@@ -135,7 +136,7 @@ export default function Unredacted() {
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         {

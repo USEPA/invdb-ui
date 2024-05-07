@@ -6,7 +6,7 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { usePublication } from '@/context/PublicationContext';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { publicationService } from '@/services/publicationService';
-import { formatDate } from '@/utils/dateUtil';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -17,6 +17,7 @@ import { useRef, useState } from 'react';
 import JsonView from '../JsonView';
 import { CardActions } from '@mui/material';
 import PublicationDownload from '../Download';
+import { dateUtil } from '@/utils/dateUtil';
 
 const label = { inputProps: { 'aria-label': 'Select Json File' } };
 
@@ -98,7 +99,7 @@ export default function Refined() {
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         {

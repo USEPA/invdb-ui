@@ -1,4 +1,5 @@
 import Create from '@/components/archive/Create';
+import Retrieve from '@/components/archive/Retrieve';
 import Refined from '@/components/publication/Refined';
 import Unredacted from '@/components/publication/Unredacted';
 import Archive from '@/pages/Archive';
@@ -64,7 +65,7 @@ const routes: RouteObject[] = [
                                     },
                                     {
                                         path: 'retrieve',
-                                        element: <Create />
+                                        element: <Retrieve />
                                     }
                                 ]
                             },

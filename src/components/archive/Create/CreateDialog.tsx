@@ -1,33 +1,194 @@
+import DisappearingAlert from '@/components/DisappearingAlert';
+import Loading from '@/components/Loading';
 import BaseButton from '@/components/base/Button';
+import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IArchiveObject } from '@/models/IArchiveObject';
+import { IArchiveEventType } from '@/models/IArchiveEventType';
+import { archiveService } from '@/services/archiveService';
+import { dimService } from '@/services/dimService';
+import { dateUtil } from '@/utils/dateUtil';
+
+import CircularProgress from '@mui/material/CircularProgress';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import FormControl from '@mui/material/FormControl';
+import Grid from '@mui/material/Grid';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import TextField from '@mui/material/TextField';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
+import { IArchivePackageCreate } from '@/models/IArchivePackageCreate';
 
 export default function CreateDialog({
     open,
     onClose,
-    onCreate
+    selectedObjects
 }: {
     open: boolean;
-    onCreate: () => void;
     onClose: () => void;
+    selectedObjects: React.RefObject<IArchiveObject[]>;
 }) {
+    const { isLoading, data } = useQuery({
+        queryKey: QUERY_KEY.DIM_ARCHIVE_EVENT_TYPE(),
+        queryFn: () => dimService().getArchiveEventType()
+    });
+    const { year, usecase } = useYearUsecase();
+    const [eventId, setEventId] = useState(0);
+    const [archiveName, setArchiveName] = useState('');
+    const [showOtherText, setShowOtherText] = useState(false);
+    const [archiveDesc, setArchiveDesc] = useState('');
+    const [isDisabled, setDisabled] = useState(false);
+    const [message, setMessage] = useState('');
+    const [alertType, setAlertType] = useState('success');
+    const archivePkg = useRef<IArchivePackageCreate>();
+    const createArchive = useMutation({
+        mutationFn: async () =>
+            archiveService().createArchive(usecase.id, year, archivePkg.current),
+        onSuccess: (data) => {
+            setDisabled(false);
+            setMessage('Create Archive successfully');
+            setAlertType('success');
+            onClose();
+        },
+        onError: (error) => {
+            console.log(error);
+            setDisabled(false);
+            setMessage('Create Archive errorred');
+            setAlertType('error');
+            onClose();
+        }
+    });
+    const handleChange = (et: IArchiveEventType) => {
+        setEventId(et.id);
+        if (et.name === 'Other') {
+            setShowOtherText(true);
+            setArchiveName('');
+        } else {
+            setShowOtherText(false);
+            handleArchiveName(et.abbr);
+        }
+    };
+    const handleArchiveName = (abbr: string) => {
+        setArchiveName(
+            `${year}-${usecase.displayName}_${abbr}_${dateUtil().todayDateFormatted('yyyyMMdd')}`
+        );
+    };
+    const handleCreate = () => {
+        if (selectedObjects.current && selectedObjects.current.length > 0) {
+            setDisabled(true);
+            archivePkg.current = {
+                archiveName: archiveName,
+                archiveDesc: archiveDesc,
+                eventTypeId: eventId,
+                archiveObjects: selectedObjects.current
+            };
+            createArchive.mutate();
+        } else {
+            alert('Please select atleast one file to archive.');
+            onClose();
+        }
+    };
+    if (isLoading) return <CircularProgress />;
+    const eventTypes: IArchiveEventType[] = data
+        ? data.map((d) => {
+              return {
+                  id: d.eventTypeId,
+                  name: d.eventName,
+                  abbr: d.eventAbbr
+              } as IArchiveEventType;
+          })
+        : [];
+    const handleClick = () => {
+        if (archiveName) {
+            handleCreate();
+        } else {
+            alert('Please enter all the required fields');
+        }
+    };
     return (
-        <Dialog
-            open={open}
-            onClose={onClose}
-            scroll="paper"
-            aria-labelledby="alert-dialog-title"
-            maxWidth="lg"
-            fullWidth
-        >
-            <DialogTitle id="alert-dialog-title">Data File Summary</DialogTitle>
-            <DialogContent></DialogContent>
-            <DialogActions>
-                <BaseButton onClick={onCreate}>Create Archive</BaseButton>
-                <BaseButton onClick={onClose}>Cancel</BaseButton>
-            </DialogActions>
-        </Dialog>
+        <>
+            {isDisabled && <Loading />}
+            <Dialog
+                open={open}
+                onClose={onClose}
+                scroll="paper"
+                aria-labelledby="alert-dialog-title"
+                maxWidth="lg"
+                fullWidth
+            >
+                <DialogTitle id="alert-dialog-title">Data File Summary</DialogTitle>
+                <DialogContent>
+                    <Grid container spacing={3} style={{ padding: 20 }}>
+                        <Grid item xs={12}>
+                            <TextField
+                                fullWidth
+                                label="Archive Name (READ ONLY - Populated based on event type selected)"
+                                variant="outlined"
+                                value={archiveName}
+                                disabled={true}
+                                size="small"
+                            />
+                        </Grid>
+                        <Grid item xs={12}>
+                            <FormControl fullWidth>
+                                <InputLabel id="event-type-label">Event Type</InputLabel>
+                                <Select
+                                    labelId="event-type-label"
+                                    value={eventId}
+                                    label="Event Type *"
+                                >
+                                    <MenuItem value="0">-- Select --</MenuItem>
+                                    {eventTypes.map((et, index) => (
+                                        <MenuItem
+                                            value={et.id}
+                                            key={index}
+                                            aria-label={et.name + ''}
+                                            onClick={() => handleChange(et)}
+                                        >
+                                            {et.name}
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                            </FormControl>
+                        </Grid>
+                        {showOtherText && (
+                            <Grid item xs={12}>
+                                <TextField
+                                    required
+                                    fullWidth
+                                    label="Event type abbreviation"
+                                    variant="outlined"
+                                    size="small"
+                                    onBlur={(event) => handleArchiveName(event.target.value)}
+                                />
+                            </Grid>
+                        )}
+                        {/* Optional Description */}
+                        <Grid item xs={12}>
+                            <TextField
+                                fullWidth
+                                label="Optional Description"
+                                variant="outlined"
+                                multiline
+                                rows={3}
+                                onBlur={(event) => setArchiveDesc(event.target.value)}
+                            />
+                        </Grid>
+                    </Grid>
+                </DialogContent>
+                <DialogActions>
+                    <BaseButton onClick={handleClick}>Create Archive</BaseButton>
+                    <BaseButton onClick={onClose}>Cancel</BaseButton>
+                </DialogActions>
+            </Dialog>
+            {message && (
+                <DisappearingAlert message={message} severity={alertType} duration={6000} />
+            )}
+        </>
     );
 }

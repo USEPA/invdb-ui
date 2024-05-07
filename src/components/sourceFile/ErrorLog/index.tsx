@@ -6,7 +6,8 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
 import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
 import { sourceFileService } from '@/services/sourceFileService';
-import { formatDate } from '@/utils/dateUtil';
+import { dateUtil } from '@/utils/dateUtil';
+
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -49,7 +50,7 @@ export default function SourceFileErrorLog({
         ['Use Case:', usecase.displayName],
         ['Source Name:', sourceFile.sourceName],
         ['Data File Name:', sourceFile.attachmentName],
-        ['Loaded:', formatDate(sourceFile.loadedDate + '')]
+        ['Loaded:', dateUtil().formatDate(sourceFile.loadedDate + '')]
     ];
     return (
         <>

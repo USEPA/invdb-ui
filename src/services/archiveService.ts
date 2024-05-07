@@ -1,4 +1,4 @@
-import { IArchiveCreateObject } from '@/models/IArchiveCreateObject';
+import { IArchivePackageCreate } from '@/models/IArchivePackageCreate';
 import { HttpService } from './HttpService';
 
 export function archiveService() {
@@ -6,9 +6,10 @@ export function archiveService() {
     const createArchive = async (
         usecaseId: number,
         year: number,
-        objects: IArchiveCreateObject[]
+        archivePackage: IArchivePackageCreate | undefined
     ) => {
-        return httpService.getAxiosInstance().post('/archive/create', objects, {
+        if (!archivePackage) return;
+        return httpService.getAxiosInstance().post('/archive/create', archivePackage, {
             params: {
                 year: year,
                 layer: usecaseId
@@ -16,13 +17,21 @@ export function archiveService() {
             headers: { 'Content-Type': 'application/json' }
         });
     };
-    const download = async (ids: number[]) => {
+    const retrieveArchive = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/archive/retrieve', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+    const download = async (id: number, attachmentId: number) => {
         return httpService.getBLOB('/archive/download', {
-            archiveId: ids[0]
+            packageId: id,
+            archiveAttachmentId: attachmentId
         });
     };
     return {
         createArchive,
+        retrieveArchive,
         download
     };
 }

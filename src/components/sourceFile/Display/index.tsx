@@ -6,7 +6,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
 import { ISourceName } from '@/models/ISourceName';
 import { sourceFileService } from '@/services/sourceFileService';
-import { formatDate } from '@/utils/dateUtil';
+
 import Checkbox from '@mui/material/Checkbox';
 import Grid from '@mui/material/Unstable_Grid2';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
@@ -18,6 +18,7 @@ import SourceFileDownload from '../Download';
 import SourceFileErrorLog from '../ErrorLog';
 import SourceFileHistory from '../History';
 import SourceFileMissing from '../Missing';
+import { dateUtil } from '@/utils/dateUtil';
 
 const label = { inputProps: { 'aria-label': 'Select Data File' } };
 
@@ -71,7 +72,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         {
@@ -105,7 +106,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         { field: 'attachmentName', headerName: 'Data File Name', flex: 1 },

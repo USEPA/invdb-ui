@@ -3,13 +3,14 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFileSummary } from '@/models/ISourceFileSummary';
 import { sourceFileService } from '@/services/sourceFileService';
-import { formatDate } from '@/utils/dateUtil';
+
 import { IconButton } from '@mui/material';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { MdOutlineVisibility } from 'react-icons/md';
 import SourceFileSummaryDetails from '../SourceFileSummaryDetails';
+import { dateUtil } from '@/utils/dateUtil';
 
 export default function SourceFileSummary() {
     const { usecase, year } = useYearUsecase();
@@ -58,7 +59,7 @@ export default function SourceFileSummary() {
                 if (params.value == null) {
                     return '';
                 }
-                return `${formatDate(params.value)}  ${
+                return `${dateUtil().formatDate(params.value)}  ${
                     params.row.lastUploadBy ? '(' + params.row.lastUploadBy + ')' : ''
                 }`;
             }
@@ -71,7 +72,7 @@ export default function SourceFileSummary() {
                 if (params.value == null) {
                     return '';
                 }
-                return `${formatDate(params.value)} ${
+                return `${dateUtil().formatDate(params.value)} ${
                     params.row.lastProcessedBy ? '(' + params.row.lastProcessedBy + ')' : ''
                 }`;
             }

@@ -67,7 +67,7 @@ export function ListDisplay() {
                                 <Link to="/archive/create">Create an Archive</Link>
                             </ListItemButton>
                             <ListItemButton sx={{ pl: 4 }}>
-                                <Link to="/archive/">Retreive an Archive</Link>
+                                <Link to="/archive/retrieve">Retrieve an Archive</Link>
                             </ListItemButton>
                         </List>
                     </Collapse>

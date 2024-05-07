@@ -6,7 +6,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
 import { ISourceFileAttachment } from '@/models/ISourceFileAttachment';
 import { sourceFileService } from '@/services/sourceFileService';
-import { areDatesEqual, formatDate } from '@/utils/dateUtil';
+import { dateUtil } from '@/utils/dateUtil';
 import Checkbox from '@mui/material/Checkbox';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -60,7 +60,7 @@ export default function SourceFileHistory({
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         { field: 'loadedBy', headerName: 'Loaded By', flex: 0.5 },
@@ -90,7 +90,7 @@ export default function SourceFileHistory({
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         {
@@ -101,7 +101,7 @@ export default function SourceFileHistory({
             filterable: false,
             renderCell: (params: GridRenderCellParams) => (
                 <>
-                    {areDatesEqual(params.row.lastSrcfileLinkedDt, lastAttchLinkedDt) ? (
+                    {dateUtil().areDatesEqual(params.row.lastSrcfileLinkedDt, lastAttchLinkedDt) ? (
                         <span>N/A</span>
                     ) : (
                         <BaseButton

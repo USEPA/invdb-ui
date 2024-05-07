@@ -4,13 +4,14 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IReport } from '@/models/IReport';
 import { reportService } from '@/services/reportService';
-import { formatDate } from '@/utils/dateUtil';
+
 import Checkbox from '@mui/material/Checkbox';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import ReportDownload from '../Download';
 import ReportErrorLog from '../ErrorLog';
+import { dateUtil } from '@/utils/dateUtil';
 
 const label = { inputProps: { 'aria-label': 'Select Report' } };
 
@@ -46,7 +47,7 @@ export default function ReportDisplay() {
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         { field: 'loadedBy', headerName: 'Loaded By', flex: 0.75 },
@@ -76,7 +77,7 @@ export default function ReportDisplay() {
                 if (params.value == null) {
                     return '';
                 }
-                return formatDate(params.value);
+                return dateUtil().formatDate(params.value);
             }
         },
         { field: 'attachmentName', headerName: 'File Name', flex: 1 }

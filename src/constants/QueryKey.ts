@@ -25,5 +25,8 @@ export const QUERY_KEY = {
         'pubObjRefinedTables',
         usecaseId,
         year
-    ]
+    ],
+    DIM_ARCHIVE_EVENT_TYPE: () => ['dimArchiveEventType'],
+    ARCHIVE_PACKAGES: (usecaseId: number, year: number) => ['archivePackages', usecaseId, year],
+    ARCHIVE_ATTACHMENT: (packageId: number) => ['archiveAttachment', packageId]
 };
