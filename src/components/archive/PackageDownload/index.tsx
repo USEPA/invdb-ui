@@ -39,7 +39,6 @@ export default function PackageDownload({
             }
         }
     }, [isLoading, data]);
-    if (isLoading) return;
     return (
         <Snackbar
             open={isError}

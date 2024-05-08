@@ -18,12 +18,12 @@ export function FileDownload({
     queryEnabled?: boolean;
     onComplete?: () => void;
 }) {
-    const [loading, setLoading] = useState(queryEnabled ? true : false);
+    const [loading, setLoading] = useState(queryEnabled);
     const [isError, setIsError] = useState(false);
     const { refetch } = useQuery({
         queryKey: [queryKeyName, fileIds],
         queryFn: () => queryFunction(fileIds),
-        enabled: queryEnabled
+        enabled: false
     });
 
     const handleDownload = () => {
@@ -58,17 +58,9 @@ export function FileDownload({
             };
             fetchDataAndUpdateState();
         }
-    }, [loading, refetch]);
+    }, [loading]);
 
     return (
-        // <div
-        //     style={{
-        //         display: 'flex',
-        //         justifyContent: 'flex-start',
-        //         alignItems: 'center',
-        //         padding: '10px'
-        //     }}
-        // >
         <div>
             {!queryEnabled && (
                 <>
@@ -99,7 +91,7 @@ export function FileDownload({
                 onClose={() => setIsError(false)}
             >
                 <Alert onClose={() => setIsError(false)} severity="error" sx={{ width: '100%' }}>
-                    Error downloading attachments
+                    Error downloading {queryKeyName}.zip
                 </Alert>
             </Snackbar>
         </div>

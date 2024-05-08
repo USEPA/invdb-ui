@@ -99,7 +99,7 @@ export default function Retrieve() {
                     {isNonSrcfileDownloading && (
                         <PackageDownload
                             archiveAttachmentId={archivePkg.archiveAttachmentId}
-                            onComplete={() => handleFileDownloadComplete}
+                            onComplete={() => setNonSrcfileDownloading(false)}
                         />
                     )}
                     {isSrcfileDownloading && (
