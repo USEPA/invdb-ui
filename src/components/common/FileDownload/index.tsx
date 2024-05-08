@@ -8,18 +8,22 @@ import { MdDownload } from 'react-icons/md';
 export function FileDownload({
     fileIds,
     queryKeyName,
-    queryFunction
+    queryFunction,
+    queryEnabled = false,
+    onComplete = () => {}
 }: {
     fileIds: number[];
     queryKeyName: string;
     queryFunction: (ids: number[]) => Promise<any>;
+    queryEnabled?: boolean;
+    onComplete?: () => void;
 }) {
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(queryEnabled ? true : false);
     const [isError, setIsError] = useState(false);
     const { refetch } = useQuery({
         queryKey: [queryKeyName, fileIds],
         queryFn: () => queryFunction(fileIds),
-        enabled: false
+        enabled: queryEnabled
     });
 
     const handleDownload = () => {
@@ -44,6 +48,7 @@ export function FileDownload({
                         link.click();
                         document.body.removeChild(link);
                         setLoading(false);
+                        onComplete();
                     });
                 } catch (error) {
                     setIsError(true);
@@ -65,23 +70,27 @@ export function FileDownload({
         //     }}
         // >
         <div>
-            {loading ? (
-                <BaseButton
-                    variant="text"
-                    onClick={handleDownload}
-                    disabled={true}
-                    style={{ textTransform: 'none' }}
-                >
-                    Downloading...&nbsp;
-                </BaseButton>
-            ) : (
-                <BaseButton
-                    variant="text"
-                    onClick={handleDownload}
-                    style={{ textTransform: 'none' }}
-                >
-                    <MdDownload /> Download Selected&nbsp;
-                </BaseButton>
+            {!queryEnabled && (
+                <>
+                    {loading ? (
+                        <BaseButton
+                            variant="text"
+                            onClick={handleDownload}
+                            disabled={true}
+                            style={{ textTransform: 'none' }}
+                        >
+                            Downloading...&nbsp;
+                        </BaseButton>
+                    ) : (
+                        <BaseButton
+                            variant="text"
+                            onClick={handleDownload}
+                            style={{ textTransform: 'none' }}
+                        >
+                            <MdDownload /> Download Selected&nbsp;
+                        </BaseButton>
+                    )}
+                </>
             )}
             <Snackbar
                 open={isError}

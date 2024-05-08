@@ -23,9 +23,8 @@ export function archiveService() {
             year: reportingYear
         });
     };
-    const download = async (id: number, attachmentId: number) => {
+    const download = async (attachmentId: number) => {
         return httpService.getBLOB('/archive/download', {
-            packageId: id,
             archiveAttachmentId: attachmentId
         });
     };

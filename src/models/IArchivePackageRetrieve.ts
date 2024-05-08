@@ -3,8 +3,9 @@ export interface IArchivePackageRetrieve {
     archiveName: string;
     archiveDesc: string;
     eventTypeName: string;
-    pkgAttachmentId: number;
+    archiveAttachmentId: number;
     srcfileAttachmentIds: number[];
     lastCreatedDate: Date;
     lastCreatedBy: string;
+    isDownloading: boolean;
 }

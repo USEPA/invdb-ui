@@ -1,21 +1,17 @@
 import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
+import SourceFileDownload from '@/components/sourceFile/Download';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IArchivePackageRetrieve } from '@/models/IArchivePackageRetrieve';
 import { archiveService } from '@/services/archiveService';
 import { dateUtil } from '@/utils/dateUtil';
-import { DialogActions, DialogContent, DialogTitle } from '@mui/material';
-import Dialog from '@mui/material/Dialog';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import FormLabel from '@mui/material/FormLabel';
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { MdDownload } from 'react-icons/md';
+import PackageDownload from '../PackageDownload';
+import DownloadOptionDialog from './DownloadOptionDialog';
 
 export default function Retrieve() {
     const { usecase, year } = useYearUsecase();
@@ -23,25 +19,23 @@ export default function Retrieve() {
         queryKey: QUERY_KEY.ARCHIVE_PACKAGES(usecase.id, year),
         queryFn: () => archiveService().retrieveArchive(usecase.id, year)
     });
-    const [packageDownload, setPackageDownload] = useState(false);
-    const [packageId, setPackageId] = useState(0);
-    const [packageAttachmentId, setPackageAttachmentId] = useState(0);
+    const [archivePkg, setArchivePkg] = useState<IArchivePackageRetrieve>();
     const [openDialog, setOpenDialog] = useState(false);
-    const [downloadOption, setDownloadOption] = useState('both');
-    // const [downloadSrcfiles, setDownloadSrcfiles] = useState(true);
-    // const [downloadNonSrcfiles, setDownloadNonSrcfiles] = useState(true);
+    const [isSrcfileDownloading, setSrcfileDownloading] = useState(false);
+    const [isNonSrcfileDownloading, setNonSrcfileDownloading] = useState(false);
     const headers: GridColDef[] = [
         {
-            field: 'id',
+            field: 'isDownloading',
             headerName: '',
-            width: 7,
+            width: 3,
             renderCell: (params: GridRenderCellParams) => (
                 <BaseButton
                     variant="text"
-                    onClick={() => handleDialogOpen(params.value, params.row.pkgAttachmentId)}
+                    onClick={() => handleDialogOpen(params.row)}
                     style={{ textTransform: 'none' }}
+                    disabled={params.value}
                 >
-                    <MdDownload />
+                    {params.value} <MdDownload />
                 </BaseButton>
             )
         },
@@ -66,78 +60,57 @@ export default function Retrieve() {
         },
         { field: 'archiveDesc', headerName: 'Optional Description', flex: 0.25 }
     ];
-    const handleDownload = () => {
-        setPackageDownload(true);
+    const handleDownload = (srcfileDownload: boolean, nonSrcfileDownload: boolean) => {
+        setSrcfileDownloading(srcfileDownload);
+        setNonSrcfileDownloading(nonSrcfileDownload);
+        setOpenDialog(false);
     };
-    const handleDialogOpen = (id: number, attachmentId: number) => {
+    const handleDialogOpen = (archivePkg: IArchivePackageRetrieve) => {
+        setArchivePkg(archivePkg);
         setOpenDialog(true);
-        setPackageId(id);
-        setPackageAttachmentId(attachmentId);
     };
     const handleDialogClose = () => {
         setOpenDialog(false);
     };
-    const handleChange = (event) => {
-        setDownloadOption(event.target.value);
-        // switch(event.target.value){
-        //     case 'srcfiles':
-        //     setDownloadSrcfiles(true);
-        //     setDownloadNonSrcfiles(false);
-        //     break;
-        //     case 'non_srcfiles':
-        //         setDownloadNonSrcfiles(false);
-        //         setDownloadSrcfiles(true);
-        //         break;
-        //     case 'both':
-        //         setDownloadNonSrcfiles(true);
-        //         setDownloadSrcfiles(true);
-        // }
+    const handleFileDownloadComplete = () => {
+        // File download is complete, perform actions here
+        setNonSrcfileDownloading(false);
+        setSrcfileDownloading(false);
     };
     if (isLoading) return <>Loading...</>;
-    const packages: IArchivePackageRetrieve[] = data ? (data as IArchivePackageRetrieve[]) : [];
+    const packages: IArchivePackageRetrieve[] = data
+        ? data.map((d: IArchivePackageRetrieve) => {
+              return {
+                  ...d,
+                  isDownloading: false
+              } as IArchivePackageRetrieve;
+          })
+        : [];
     return (
         <>
             <DataTable columns={headers} rows={packages} rowIdColumn="id" />
-            <Dialog
-                open={openDialog}
-                onClose={handleDialogClose}
-                scroll="paper"
-                aria-labelledby="alert-dialog-title"
-                maxWidth="lg"
-                fullWidth
-            >
-                <DialogTitle id="alert-dialog-title">Data File Summary</DialogTitle>
-                <DialogContent>
-                    <FormControl>
-                        <FormLabel id="demo-radio-buttons-group-label">Download</FormLabel>
-                        <RadioGroup
-                            aria-labelledby="demo-radio-buttons-group-label"
-                            name="radio-buttons-group"
-                            defaultValue="both"
-                            onChange={handleChange}
-                        >
-                            <FormControlLabel
-                                value="srcfiles"
-                                control={<Radio />}
-                                label="Data Files"
-                            />
-                            <FormControlLabel
-                                value="non_srcfiles"
-                                control={<Radio />}
-                                label="Reports and Publication Objects"
-                            />
-                            <FormControlLabel value="both" control={<Radio />} label="Both" />
-                        </RadioGroup>
-                    </FormControl>
-                </DialogContent>
-                <DialogActions>
-                    <BaseButton onClick={handleDownload}>Download</BaseButton>
-                    <BaseButton onClick={handleDialogClose}>Cancel</BaseButton>
-                </DialogActions>
-            </Dialog>
-            {/* {packageDownload && (
-                <PackageDownload id={packageId} archiveAttachmentId={packageAttachmentId} />
-            )} */}
+            <DownloadOptionDialog
+                openDialog={openDialog}
+                handleDialogClose={handleDialogClose}
+                handleDownload={handleDownload}
+            />
+            {archivePkg && (
+                <>
+                    {isNonSrcfileDownloading && (
+                        <PackageDownload
+                            archiveAttachmentId={archivePkg.archiveAttachmentId}
+                            onComplete={() => handleFileDownloadComplete}
+                        />
+                    )}
+                    {isSrcfileDownloading && (
+                        <SourceFileDownload
+                            ids={archivePkg.srcfileAttachmentIds}
+                            queryEnabled={true}
+                            onComplete={() => setSrcfileDownloading(false)}
+                        />
+                    )}
+                </>
+            )}
         </>
     );
 }
