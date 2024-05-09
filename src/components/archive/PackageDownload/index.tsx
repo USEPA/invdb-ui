@@ -6,17 +6,19 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 export default function PackageDownload({
-    archiveAttachmentId,
+    attachmentId,
+    attachmentName,
     onComplete = () => {}
 }: {
-    archiveAttachmentId: number;
+    attachmentId: number;
+    attachmentName: string;
     onComplete?: () => void;
 }) {
     // const queryFunction = () => archiveService().download(id);
     const [isError, setIsError] = useState(false);
     const { data, isLoading } = useQuery({
-        queryKey: QUERY_KEY.ARCHIVE_ATTACHMENT(archiveAttachmentId),
-        queryFn: () => archiveService().download(archiveAttachmentId)
+        queryKey: QUERY_KEY.ARCHIVE_ATTACHMENT(attachmentId),
+        queryFn: () => archiveService().download(attachmentId)
     });
     useEffect(() => {
         if (!isLoading) {
@@ -27,7 +29,7 @@ export default function PackageDownload({
                 );
                 const link = document.createElement('a');
                 link.href = url;
-                link.setAttribute('download', `archivePackage.zip`);
+                link.setAttribute('download', `${attachmentName}.zip`);
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);

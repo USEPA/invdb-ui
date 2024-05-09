@@ -8,4 +8,5 @@ export interface IArchivePackageRetrieve {
     lastCreatedDate: Date;
     lastCreatedBy: string;
     isDownloading: boolean;
+    filesToDownload: number;
 }

@@ -1,6 +1,4 @@
-import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
-import SourceFileDownload from '@/components/sourceFile/Download';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IArchivePackageRetrieve } from '@/models/IArchivePackageRetrieve';
@@ -8,10 +6,8 @@ import { archiveService } from '@/services/archiveService';
 import { dateUtil } from '@/utils/dateUtil';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
-import { MdDownload } from 'react-icons/md';
-import PackageDownload from '../PackageDownload';
-import DownloadOptionDialog from './DownloadOptionDialog';
+import { useEffect, useState } from 'react';
+import DownloadOption from './DownloadOption';
 
 export default function Retrieve() {
     const { usecase, year } = useYearUsecase();
@@ -19,24 +15,18 @@ export default function Retrieve() {
         queryKey: QUERY_KEY.ARCHIVE_PACKAGES(usecase.id, year),
         queryFn: () => archiveService().retrieveArchive(usecase.id, year)
     });
-    const [archivePkg, setArchivePkg] = useState<IArchivePackageRetrieve>();
-    const [openDialog, setOpenDialog] = useState(false);
-    const [isSrcfileDownloading, setSrcfileDownloading] = useState(false);
-    const [isNonSrcfileDownloading, setNonSrcfileDownloading] = useState(false);
+    const [packages, setPackages] = useState<IArchivePackageRetrieve[]>([]);
     const headers: GridColDef[] = [
         {
-            field: 'isDownloading',
+            field: 'filesToDownload',
             headerName: '',
             width: 3,
             renderCell: (params: GridRenderCellParams) => (
-                <BaseButton
-                    variant="text"
-                    onClick={() => handleDialogOpen(params.row)}
-                    style={{ textTransform: 'none' }}
-                    disabled={params.value}
-                >
-                    {params.value} <MdDownload />
-                </BaseButton>
+                <DownloadOption
+                    archivePkg={params.row}
+                    updatePackage={updatePackage}
+                    key={params.row.id}
+                />
             )
         },
         {
@@ -53,64 +43,30 @@ export default function Retrieve() {
                 if (params.value == null) {
                     return '';
                 }
-                return `${dateUtil().todayDateFormatted(params.value)} (${
+                return `${dateUtil().formatDate(params.value, 'yyyy-MM-dd')} (${
                     params.row.lastCreatedBy
                 })`;
             }
         },
         { field: 'archiveDesc', headerName: 'Optional Description', flex: 0.25 }
     ];
-    const handleDownload = (srcfileDownload: boolean, nonSrcfileDownload: boolean) => {
-        setSrcfileDownloading(srcfileDownload);
-        setNonSrcfileDownloading(nonSrcfileDownload);
-        setOpenDialog(false);
+    const updatePackage = (newPkg: IArchivePackageRetrieve) => {
+        setPackages((prevPackages) =>
+            prevPackages.map((pkg) => (pkg.id === newPkg.id ? { ...newPkg } : pkg))
+        );
     };
-    const handleDialogOpen = (archivePkg: IArchivePackageRetrieve) => {
-        setArchivePkg(archivePkg);
-        setOpenDialog(true);
-    };
-    const handleDialogClose = () => {
-        setOpenDialog(false);
-    };
-    const handleFileDownloadComplete = () => {
-        // File download is complete, perform actions here
-        setNonSrcfileDownloading(false);
-        setSrcfileDownloading(false);
-    };
+    useEffect(() => {
+        if (!isLoading && data) {
+            setPackages(
+                data.map((d: IArchivePackageRetrieve) => {
+                    return {
+                        ...d,
+                        noOfFilesToDownload: 0
+                    } as IArchivePackageRetrieve;
+                })
+            );
+        }
+    }, [isLoading, data]);
     if (isLoading) return <>Loading...</>;
-    const packages: IArchivePackageRetrieve[] = data
-        ? data.map((d: IArchivePackageRetrieve) => {
-              return {
-                  ...d,
-                  isDownloading: false
-              } as IArchivePackageRetrieve;
-          })
-        : [];
-    return (
-        <>
-            <DataTable columns={headers} rows={packages} rowIdColumn="id" />
-            <DownloadOptionDialog
-                openDialog={openDialog}
-                handleDialogClose={handleDialogClose}
-                handleDownload={handleDownload}
-            />
-            {archivePkg && (
-                <>
-                    {isNonSrcfileDownloading && (
-                        <PackageDownload
-                            archiveAttachmentId={archivePkg.archiveAttachmentId}
-                            onComplete={() => setNonSrcfileDownloading(false)}
-                        />
-                    )}
-                    {isSrcfileDownloading && (
-                        <SourceFileDownload
-                            ids={archivePkg.srcfileAttachmentIds}
-                            queryEnabled={true}
-                            onComplete={() => setSrcfileDownloading(false)}
-                        />
-                    )}
-                </>
-            )}
-        </>
-    );
+    return <DataTable columns={headers} rows={packages} rowIdColumn="id" />;
 }
