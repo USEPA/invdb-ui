@@ -51,7 +51,7 @@ export default function CreateDialog({
     const createArchive = useMutation({
         mutationFn: async () =>
             archiveService().createArchive(usecase.id, year, archivePkg.current),
-        onSuccess: (data) => {
+        onSuccess: () => {
             setDisabled(false);
             setMessage('Create Archive successfully');
             setAlertType('success');
@@ -214,7 +214,14 @@ export default function CreateDialog({
                     year. This action will override the existing Package.
                 </DialogContent>
                 <DialogActions>
-                    <BaseButton onClick={handleCreate}>Confirm</BaseButton>
+                    <BaseButton
+                        onClick={() => {
+                            setPackageExists(false);
+                            handleCreate();
+                        }}
+                    >
+                        Confirm
+                    </BaseButton>
                     <BaseButton onClick={() => setPackageExists(false)}>Cancel</BaseButton>
                 </DialogActions>
             </Dialog>

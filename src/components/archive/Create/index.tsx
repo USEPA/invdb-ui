@@ -29,13 +29,11 @@ export default function Create() {
             <b>Publication - Refined Data Tables</b>
             <PublicationSummary selectedObjects={selectedObjects} />
             <BaseButton onClick={handleClick}>Create Archive from Selected</BaseButton>
-            {isCreateDialogOpen && (
-                <CreateDialog
-                    open={isCreateDialogOpen}
-                    onClose={() => setCreateDialogOpen(false)}
-                    selectedObjects={selectedObjects}
-                />
-            )}
+            <CreateDialog
+                open={isCreateDialogOpen}
+                onClose={() => setCreateDialogOpen(false)}
+                selectedObjects={selectedObjects}
+            />
         </>
     );
 }
