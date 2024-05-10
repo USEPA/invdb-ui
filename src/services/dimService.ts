@@ -11,8 +11,11 @@ export function dimService() {
     const getSourceNamesByLayer = async (layerId: number) => {
         return httpService.getJSON('/dim/sourceNames?layer=' + layerId);
     };
-    const getArchiveEventType = async () => {
-        return httpService.getJSON('/dim/archiveEventTypes');
+    const getArchiveEventType = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/dim/archiveEventTypes', {
+            layer: layerId,
+            year: reportingYear
+        });
     };
     return {
         getAllUsecases,

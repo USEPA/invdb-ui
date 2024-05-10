@@ -66,7 +66,7 @@ export default function PublicationSummary({
                 objectType: 'publication',
                 objectName: pubObject.refinedTablename,
                 objectAttachmentId: pubObject.pubObjectId
-            });
+            } as IArchiveObject);
         } else {
             const index = selectedObjects.current?.findIndex(
                 (a) => a.objectAttachmentId === pubObject.pubObjectId

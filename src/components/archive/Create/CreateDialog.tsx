@@ -33,11 +33,11 @@ export default function CreateDialog({
     onClose: () => void;
     selectedObjects: React.RefObject<IArchiveObject[]>;
 }) {
+    const { year, usecase } = useYearUsecase();
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_ARCHIVE_EVENT_TYPE(),
-        queryFn: () => dimService().getArchiveEventType()
+        queryFn: () => dimService().getArchiveEventType(usecase.id, year)
     });
-    const { year, usecase } = useYearUsecase();
     const [eventId, setEventId] = useState(0);
     const [archiveName, setArchiveName] = useState('');
     const [showOtherText, setShowOtherText] = useState(false);
@@ -46,6 +46,8 @@ export default function CreateDialog({
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
     const archivePkg = useRef<IArchivePackageCreate>();
+    const [packageExists, setPackageExists] = useState(false);
+    const [archivePkgId, setArchivePkgId] = useState<number | null>();
     const createArchive = useMutation({
         mutationFn: async () =>
             archiveService().createArchive(usecase.id, year, archivePkg.current),
@@ -65,6 +67,7 @@ export default function CreateDialog({
     });
     const handleChange = (et: IArchiveEventType) => {
         setEventId(et.id);
+        setArchivePkgId(et.archivePackgeId);
         if (et.name === 'Other') {
             setShowOtherText(true);
             setArchiveName('');
@@ -82,6 +85,7 @@ export default function CreateDialog({
         if (selectedObjects.current && selectedObjects.current.length > 0) {
             setDisabled(true);
             archivePkg.current = {
+                archivePackageId: archivePkgId,
                 archiveName: archiveName,
                 archiveDesc: archiveDesc,
                 eventTypeId: eventId,
@@ -99,13 +103,18 @@ export default function CreateDialog({
               return {
                   id: d.eventTypeId,
                   name: d.eventName,
-                  abbr: d.eventAbbr
+                  abbr: d.eventAbbr,
+                  archivePackgeId: d.archivePackageId
               } as IArchiveEventType;
           })
         : [];
     const handleClick = () => {
         if (archiveName) {
-            handleCreate();
+            if (archivePkgId) {
+                setPackageExists(true);
+            } else {
+                handleCreate();
+            }
         } else {
             alert('Please enter all the required fields');
         }
@@ -189,6 +198,26 @@ export default function CreateDialog({
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />
             )}
+            <Dialog
+                open={packageExists}
+                onClose={() => setPackageExists(false)}
+                scroll="paper"
+                aria-labelledby="alert-dialog-title"
+                maxWidth="lg"
+                fullWidth
+            >
+                <DialogTitle id="alert-dialog-title" sx={{ color: 'red' }}>
+                    Alert!!
+                </DialogTitle>
+                <DialogContent>
+                    Package already created for this Event Type for today''s date for this layer and
+                    year. This action will override the existing Package.
+                </DialogContent>
+                <DialogActions>
+                    <BaseButton onClick={handleCreate}>Confirm</BaseButton>
+                    <BaseButton onClick={() => setPackageExists(false)}>Cancel</BaseButton>
+                </DialogActions>
+            </Dialog>
         </>
     );
 }
