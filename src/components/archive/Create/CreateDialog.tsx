@@ -20,7 +20,7 @@ import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { IArchivePackageCreate } from '@/models/IArchivePackageCreate';
 
@@ -38,6 +38,7 @@ export default function CreateDialog({
         queryKey: QUERY_KEY.DIM_ARCHIVE_EVENT_TYPE(),
         queryFn: () => dimService().getArchiveEventType(usecase.id, year)
     });
+    const queryClient = useQueryClient();
     const [eventId, setEventId] = useState(0);
     const [archiveName, setArchiveName] = useState('');
     const [showOtherText, setShowOtherText] = useState(false);
@@ -63,6 +64,11 @@ export default function CreateDialog({
             setMessage('Create Archive errorred');
             setAlertType('error');
             onClose();
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.ARCHIVE_PACKAGES(usecase.id, year)
+            });
         }
     });
     const handleChange = (et: IArchiveEventType) => {
