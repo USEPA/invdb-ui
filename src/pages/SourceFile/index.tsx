@@ -23,7 +23,7 @@ export default function SourceFile() {
     return (
         <>
             <Grid container spacing={2}>
-                <Grid xs={6}>
+                <Grid item xs={6}>
                     <Box>
                         <Card>
                             <CardContent>
@@ -36,7 +36,7 @@ export default function SourceFile() {
                         </Card>
                     </Box>
                 </Grid>
-                <Grid xs={6}>
+                <Grid item xs={6}>
                     <Box>
                         <Card>
                             <CardContent>
@@ -46,7 +46,7 @@ export default function SourceFile() {
                         </Card>
                     </Box>
                 </Grid>
-                <Grid xs={12}>
+                <Grid item xs={12}>
                     <Box>
                         <Card>
                             <CardContent>

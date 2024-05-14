@@ -102,14 +102,16 @@ export default function Publication() {
         <>
             {isDisabled && <Loading />}
             <Grid container spacing={2}>
-                <Grid xs={6}>
+                <Grid item xs={6}>
                     <PublicationVersion
                         versions={versions}
                         selectedOption={versionName}
                         handleChange={handleVersionChange}
                     />
                 </Grid>
-                <Grid xs={12}>{versionName && <PublicationData versionId={versionId} />}</Grid>
+                <Grid item xs={12}>
+                    {versionName && <PublicationData versionId={versionId} />}
+                </Grid>
             </Grid>
             <ConfirmationDialog
                 open={openConfirmDlg}
