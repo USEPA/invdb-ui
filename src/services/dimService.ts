@@ -17,10 +17,14 @@ export function dimService() {
             year: reportingYear
         });
     };
+    const getExcelReport = async () => {
+        return httpService.getJSON('/dim/excelReports');
+    };
     return {
         getAllUsecases,
         getAllPubYears,
         getSourceNamesByLayer,
-        getArchiveEventType
+        getArchiveEventType,
+        getExcelReport
     };
 }

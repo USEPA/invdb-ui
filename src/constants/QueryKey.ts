@@ -28,5 +28,6 @@ export const QUERY_KEY = {
     ],
     DIM_ARCHIVE_EVENT_TYPE: () => ['dimArchiveEventType'],
     ARCHIVE_PACKAGES: (usecaseId: number, year: number) => ['archivePackages', usecaseId, year],
-    ARCHIVE_ATTACHMENT: (packageId: number) => ['archiveAttachment', packageId]
+    ARCHIVE_ATTACHMENT: (packageId: number) => ['archiveAttachment', packageId],
+    DIM_EXCEL_REPORT: () => ['dimExcelReport']
 };

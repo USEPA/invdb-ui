@@ -1,39 +1,36 @@
-import { Box, Card, CardContent, Grid } from '@mui/material';
+import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
 import ReportDisplay from '@/components/report/Display';
 import ReportUpload from '@/components/report/Upload';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
 import ReportProcess from '@/components/report/Process';
 import { useEffect } from 'react';
+import ReportSelect from '@/components/report/Select';
 
 export default function Report() {
-    const { usecase, year } = useYearUsecase();
     useEffect(() => {
         document.title = 'InvDB Reports';
     });
     return (
         <>
             <Grid container spacing={2}>
-                <Grid xs={6}>
-                    <Box>
-                        <Card>
-                            <CardContent>
-                                <h4>Upload Reports</h4>
-                                <ReportUpload key={usecase.name + '::' + year} />
-                            </CardContent>
-                        </Card>
-                    </Box>
+                <Grid item xs={4} style={{ display: 'flex' }}>
+                    <Paper style={{ flex: 1 }}>
+                        <h4>Select Reports</h4>
+                        <ReportSelect />
+                    </Paper>
                 </Grid>
-                <Grid xs={6}>
-                    <Box>
-                        <Card>
-                            <CardContent>
-                                <h4>Process Reports (ETL)</h4>
-                                <ReportProcess />
-                            </CardContent>
-                        </Card>
-                    </Box>
+                <Grid item xs={4} style={{ display: 'flex' }}>
+                    <Paper style={{ flex: 1 }}>
+                        <h4>Upload Reports</h4>
+                        <ReportUpload />
+                    </Paper>
                 </Grid>
-                <Grid xs={12}>
+                <Grid item xs={4} style={{ display: 'flex' }}>
+                    <Paper style={{ flex: 1 }}>
+                        <h4>Process Reports (ETL)</h4>
+                        <ReportProcess />
+                    </Paper>
+                </Grid>
+                <Grid item xs={12}>
                     <Box>
                         <Card>
                             <CardContent>

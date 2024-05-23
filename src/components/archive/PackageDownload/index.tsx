@@ -14,7 +14,6 @@ export default function PackageDownload({
     attachmentName: string;
     onComplete?: () => void;
 }) {
-    // const queryFunction = () => archiveService().download(id);
     const [isError, setIsError] = useState(false);
     const { data, isLoading } = useQuery({
         queryKey: QUERY_KEY.ARCHIVE_ATTACHMENT(attachmentId),

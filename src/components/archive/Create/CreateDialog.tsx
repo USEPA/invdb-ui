@@ -54,7 +54,7 @@ export default function CreateDialog({
             archiveService().createArchive(usecase.id, year, archivePkg.current),
         onSuccess: () => {
             setDisabled(false);
-            setMessage('Create Archive successfully');
+            setMessage('Create Archive successful');
             setAlertType('success');
             onClose();
         },

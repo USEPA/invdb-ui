@@ -1,3 +1,4 @@
+import { IExcelReport } from '@/models/IExcelReport';
 import { HttpService } from './HttpService';
 
 export function reportService() {
@@ -31,11 +32,22 @@ export function reportService() {
             year: reportingYear
         });
     };
+
+    const createFromExcel = async (layerId: number, year: number, excelReport: IExcelReport) => {
+        return httpService.getAxiosInstance().post('/reports/createFromExcel', excelReport, {
+            params: {
+                layer: layerId,
+                year: year
+            },
+            headers: { 'Content-Type': 'application/json' }
+        });
+    };
     return {
         getReports,
         createReports,
         downloadReports,
         getErrorLogs,
-        processReports
+        processReports,
+        createFromExcel
     };
 }
