@@ -1,9 +1,9 @@
 import { Box, Collapse, List, ListItemButton, ListItemText } from '@mui/material';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { MdOutlineExpandLess, MdOutlineExpandMore } from 'react-icons/md';
+import { Link } from 'react-router-dom';
 
-export function ListDisplay() {
+export function ListDisplay({ isAdmin = false }: { isAdmin?: boolean }) {
     const [openItem, setOpenItem] = useState(0);
     const handleItemClick = (index: number) => {
         if (index === openItem) {
@@ -71,11 +71,13 @@ export function ListDisplay() {
                             </ListItemButton>
                         </List>
                     </Collapse>
-                    <ListItemButton>
-                        <ListItemText>
-                            <Link to="/notImplemented">Application Administration</Link>
-                        </ListItemText>
-                    </ListItemButton>
+                    {isAdmin && (
+                        <ListItemButton>
+                            <ListItemText>
+                                <Link to="/admin">Application Administration</Link>
+                            </ListItemText>
+                        </ListItemButton>
+                    )}
                 </List>
             </nav>
         </Box>

@@ -2,6 +2,7 @@ import Create from '@/components/archive/Create';
 import Retrieve from '@/components/archive/Retrieve';
 import Refined from '@/components/publication/Refined';
 import Unredacted from '@/components/publication/Unredacted';
+import Admin from '@/pages/Admin';
 import Archive from '@/pages/Archive';
 import { AuthLayout } from '@/pages/AuthLayout';
 import Home from '@/pages/Home';
@@ -70,8 +71,8 @@ const routes: RouteObject[] = [
                                 ]
                             },
                             {
-                                path: '/notImplemented',
-                                element: <NotImplemented />
+                                path: '/admin',
+                                element: <Admin />
                             }
                         ]
                     }

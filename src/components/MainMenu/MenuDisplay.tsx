@@ -3,7 +3,13 @@ import { useState } from 'react';
 import { MdReorder } from 'react-icons/md';
 import { Link } from 'react-router-dom';
 
-export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
+export function MenuDisplay({
+    pageTitle,
+    isAdmin = false
+}: {
+    pageTitle: string;
+    isAdmin?: boolean;
+}) {
     const [anchorEl, setAnchorEl] = useState(null);
     const handleClick = (event: any) => {
         setAnchorEl(event.currentTarget);
@@ -50,12 +56,14 @@ export function MenuDisplay({ pageTitle }: { pageTitle: string }) {
                         Archive
                     </Link>
                 </MenuItem>
-                <Divider />
-                <MenuItem>
-                    <Link to="/notImplemented" onClick={handleClose}>
-                        Administration
-                    </Link>
-                </MenuItem>
+                {isAdmin && [
+                    <Divider key="divider" />,
+                    <MenuItem key="admin">
+                        <Link to="/admin" onClick={handleClose}>
+                            Administration
+                        </Link>
+                    </MenuItem>
+                ]}
             </Menu>
         </>
     );

@@ -20,6 +20,7 @@ export function dimService() {
     const getExcelReport = async () => {
         return httpService.getJSON('/dim/excelReports');
     };
+
     return {
         getAllUsecases,
         getAllPubYears,
