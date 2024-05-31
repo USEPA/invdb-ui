@@ -28,25 +28,34 @@ export default function ReportProcess() {
         queryKey: QUERY_KEY.REPORTS(usecase.id, year),
         queryFn: () => reportService().getReports(usecase.id, year)
     });
-    const [jobEventsInitalLoad, setJobEventsInitalLoad] = useState(true);
-    useEffect(() => {
-        if (data && jobEventsInitalLoad) {
-            setStatus(getJobStatus(data));
-            setJobEventsInitalLoad(false);
-        }
-    }, [data, jobEventsInitalLoad]);
     useEffect(() => {
         // Set up an interval to fetch data every 2 sec (2000 milliseconds)
         if (processRunning) {
             intervalId.current = setInterval(() => {
-                refetch();
-                setStatus(getJobStatus(data));
+                refetch()
+                    .then((newData) => {
+                        setStatus(getJobStatus(newData.data));
+                        if (newData.data.jobStatus !== JobStatus.Inprogress) {
+                            setProcessRunning(false);
+                        }
+                    })
+                    .catch((error) => {
+                        // Handle any errors from refetching data
+                        console.error(error);
+                    });
             }, 2000);
+        } else {
+            if (!isLoading && data) {
+                if (data.jobStatus === JobStatus.Inprogress) {
+                    setProcessRunning(true);
+                } else {
+                    setStatus(getJobStatus(data));
+                }
+            }
         }
-
         // Clean up the interval when the component is unmounted or when the condition changes
         return () => clearInterval(intervalId.current);
-    }, [data, refetch, processRunning]);
+    }, [data, refetch, processRunning, isLoading]);
     useEffect(() => {
         const reports = queryReports.data ? (queryReports.data as IReport[]) : [];
         let count = 0;
@@ -58,14 +67,11 @@ export default function ReportProcess() {
     const processFiles = useMutation({
         mutationFn: async () => {
             const resp = await reportService().processReports(usecase.id, year);
-            data.jobStatus = JobStatus.Complete;
-            setProcessRunning(false);
             return resp;
         },
         onError: (error) => {
             console.log(error);
             data.jobStatus = JobStatus.Error;
-            setProcessRunning(false);
         },
         onSuccess: () => {
             queryClient.invalidateQueries({

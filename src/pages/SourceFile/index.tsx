@@ -41,7 +41,7 @@ export default function SourceFile() {
                         <Card>
                             <CardContent>
                                 <h4>Process Data Files (ETL)</h4>
-                                <SourceFileLoad />
+                                <SourceFileLoad key={usecase.name + '::' + year} />
                             </CardContent>
                         </Card>
                     </Box>

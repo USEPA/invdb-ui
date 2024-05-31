@@ -28,24 +28,36 @@ export default function SourceFileLoad() {
         queryKey: QUERY_KEY.SOURCE_FILES(usecase.id, year),
         queryFn: () => sourceFileService().getSourceFiles(usecase.id, year)
     });
-    const [jobEventsInitalLoad, setJobEventsInitalLoad] = useState(true);
-    useEffect(() => {
-        if (jobEvents.data && jobEventsInitalLoad) {
-            setStatus(getJobStatus(jobEvents.data));
-            setJobEventsInitalLoad(false);
-        }
-    }, [jobEvents, jobEventsInitalLoad]);
     useEffect(() => {
         // Set up an interval to fetch data every 2sec
         if (processRunning) {
             intervalId.current = setInterval(() => {
-                jobEvents.refetch();
-                setStatus(getJobStatus(jobEvents.data));
+                jobEvents
+                    .refetch()
+                    .then((newData) => {
+                        setStatus(getJobStatus(newData.data));
+                        if (newData.data.jobStatus !== JobStatus.Inprogress) {
+                            setProcessRunning(false);
+                        }
+                    })
+                    .catch((error) => {
+                        // Handle any errors from refetching data
+                        console.error(error);
+                    });
+                // setStatus(getJobStatus(jobEvents.data));
             }, 2000);
+        } else {
+            if (!jobEvents.isLoading && jobEvents.data) {
+                if (jobEvents.data.jobStatus === JobStatus.Inprogress) {
+                    setProcessRunning(true);
+                } else {
+                    setStatus(getJobStatus(jobEvents.data));
+                }
+            }
         }
         // Clean up the interval when the component is unmounted or when the condition changes
         return () => clearInterval(intervalId.current);
-    }, [jobEvents, processRunning]);
+    }, [jobEvents.data, jobEvents.isLoading, jobEvents.refetch(), processRunning]);
     useEffect(() => {
         const sourceFiles = querySourceFiles.data ? (querySourceFiles.data as ISourceFile[]) : [];
         let count = 0;
@@ -57,14 +69,11 @@ export default function SourceFileLoad() {
     const processFiles = useMutation({
         mutationFn: async () => {
             const resp = await sourceFileService().processSourceFiles(usecase.id, year);
-            setStatus('Finished Processing.');
-            setProcessRunning(false);
             return resp;
         },
         onError: (error) => {
             console.log(error);
-            setStatus('Error occured processing files. Please check server logs for more details.');
-            setProcessRunning(false);
+            jobEvents.data.jobStatus = JobStatus.Error;
         },
         onSuccess: () => {
             queryClient.invalidateQueries({

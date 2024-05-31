@@ -4,8 +4,10 @@ import ReportUpload from '@/components/report/Upload';
 import ReportProcess from '@/components/report/Process';
 import { useEffect } from 'react';
 import ReportSelect from '@/components/report/Select';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function Report() {
+    const { usecase, year } = useYearUsecase();
     useEffect(() => {
         document.title = 'InvDB Reports';
     });
@@ -27,7 +29,7 @@ export default function Report() {
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>Process Reports (ETL)</h4>
-                        <ReportProcess />
+                        <ReportProcess key={usecase.name + '::' + year} />
                     </Paper>
                 </Grid>
                 <Grid item xs={12}>
