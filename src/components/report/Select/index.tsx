@@ -65,7 +65,7 @@ export default function ReportSelect() {
                             value={et.id}
                             key={index}
                             aria-label={et.reportName}
-                            onClick={() => setExcelReport(excelReports[et.id])}
+                            onClick={() => setExcelReport(et)}
                         >
                             {et.reportName}
                         </MenuItem>

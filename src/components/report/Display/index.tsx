@@ -102,7 +102,12 @@ export default function ReportDisplay() {
     const reports: IReport[] = data ? (data as IReport[]) : [];
     return (
         <>
-            <DataTable columns={headers} rows={reports} rowIdColumn="reportId" />
+            <DataTable
+                key={reports.length}
+                columns={headers}
+                rows={reports}
+                rowIdColumn="reportId"
+            />
             {reports.length > 0 && <ReportDownload ids={selectedReportIds.current} />}
             {isErrorDialogOpen && errorLogReport.current && (
                 <ReportErrorLog

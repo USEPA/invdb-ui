@@ -173,7 +173,12 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                     <SourceFileMissing sourceNames={sourceNames} sourceFiles={sourceFiles} />
                 </Grid>
             </Grid>
-            <DataTable columns={headers} rows={sourceFiles} rowIdColumn="sourceFileId" />
+            <DataTable
+                key={sourceFiles.length}
+                columns={headers}
+                rows={sourceFiles}
+                rowIdColumn="sourceFileId"
+            />
             {isHistoryDialogOpen && historySourceFile.current && (
                 <SourceFileHistory
                     sourceFile={historySourceFile.current}
