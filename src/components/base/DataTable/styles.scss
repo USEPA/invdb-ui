@@ -2,7 +2,7 @@
 	visibility: hidden !important; // Use !important to ensure the override
   }
 
-  .MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor.css-1iyq7zh-MuiDataGrid-columnHeaders{
+.MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor{
 	background-color: #9ac555;
 	background-color: #3275a7;
 	color: white;
@@ -10,6 +10,6 @@
 	font-size: 18px;
 	font-weight: bold !important; 
 }
-.MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor.css-1iyq7zh-MuiDataGrid-columnHeaders svg{
+.MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor svg{
  color: white !important;
 }
