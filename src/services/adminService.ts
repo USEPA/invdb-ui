@@ -8,7 +8,11 @@ export function adminService() {
             id: itemId
         });
     };
+    const modifyExcelReport = async (formData: FormData) => {
+        return httpService.post('/admin/modifyExcelReport', formData);
+    };
     return {
-        deleteItem
+        deleteItem,
+        modifyExcelReport
     };
 }
