@@ -35,8 +35,8 @@ export function FileDownload({
     useEffect(() => {
         if (loading) {
             const fetchDataAndUpdateState = () => {
-                try {
-                    refetch({ throwOnError: true }).then((res) => {
+                refetch({ throwOnError: true })
+                    .then((res) => {
                         // Create a link and trigger the download
                         const url = window.URL.createObjectURL(
                             new Blob([res.data], { type: 'application/zip' })
@@ -49,12 +49,12 @@ export function FileDownload({
                         document.body.removeChild(link);
                         setLoading(false);
                         onComplete();
+                    })
+                    .catch((error) => {
+                        setIsError(true);
+                        setLoading(false);
+                        console.error('Error fectching data:', error);
                     });
-                } catch (error) {
-                    setIsError(true);
-                    setLoading(false);
-                    console.error('Error fectching data:', error);
-                }
             };
             fetchDataAndUpdateState();
         }
