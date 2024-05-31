@@ -3,10 +3,11 @@ import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base
 import { ADMIN_ITEMS } from '@/constants/AdminItems';
 import { useAuth } from '@/context/AuthContext';
 import { SyntheticEvent, useState } from 'react';
+import UnauthorizedAccessPage from '../UnauthorizedAccessPage';
 
 export default function Admin() {
     const { user } = useAuth();
-    const isAdmin = user?.specialRoles.includes('admin');
+    const isAdmin = user?.specialRoles?.includes('admin');
     const [expanded, setExpanded] = useState<string>('');
     const handleChange = (panel: string) => (event: SyntheticEvent, isExpanded: boolean) => {
         setExpanded(isExpanded ? panel : '');
@@ -19,12 +20,7 @@ export default function Admin() {
                 return null;
         }
     };
-    if (!isAdmin)
-        return (
-            <h4>
-                <b>Unauthorized Access</b>
-            </h4>
-        );
+    if (!isAdmin) return <UnauthorizedAccessPage />;
     return (
         <>
             <h4>Welcome to Admin page</h4>

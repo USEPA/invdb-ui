@@ -140,6 +140,10 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
             alert('No file selected!');
             return;
         }
+        if (!reportname || !filename) {
+            alert('All fields are required');
+            return;
+        }
         setDisabled(true);
         const formData = new FormData();
         formData.append(

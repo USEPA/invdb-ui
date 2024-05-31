@@ -9,7 +9,6 @@ export function getJobStatus(jobEvent: IJobEvent | undefined) {
         if (!jobEvent.jobStatus) {
             status = 'No status available. Job not yet run for this layer and year.';
         } else {
-            console.log('jobEvent.jobStatus' + jobEvent.jobStatus);
             switch (jobEvent.jobStatus) {
                 case JobStatus.Complete:
                     status = `Files last processed ${dateUtil().formatDate(
