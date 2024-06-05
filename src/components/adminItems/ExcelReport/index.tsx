@@ -113,6 +113,8 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
     ];
     const handleClick = (excelReport: IExcelReport, operation: string) => {
         if (excelReport) {
+            setMessage('');
+            setAlertType('');
             setId(excelReport.id);
             switch (operation) {
                 case 'delete':
