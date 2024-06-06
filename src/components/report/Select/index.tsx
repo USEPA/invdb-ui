@@ -34,7 +34,7 @@ export default function ReportSelect() {
         onError: (error) => {
             console.log(error);
             setDisabled(false);
-            setMessage('Create report from excel errorred');
+            setMessage('Create report from excel errored');
             setAlertType('error');
         },
         onSettled: () => {

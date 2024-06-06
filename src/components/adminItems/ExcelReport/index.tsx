@@ -38,7 +38,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
         onError: (error) => {
             console.log(error);
             setDisabled(false);
-            setMessage('Delete Excel Report errorred');
+            setMessage('Delete Excel Report errored');
             setAlertType('error');
         },
         onSuccess: () => {
@@ -64,7 +64,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
         onError: (error) => {
             console.log(error);
             setDisabled(false);
-            setMessage('Add/Modiy Excel Report errorred');
+            setMessage('Add/Modiy Excel Report errored');
             setAlertType('error');
         },
         onSettled: () => {
@@ -156,9 +156,11 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
         formData.append('reportname', reportname);
         formData.append('filename', filename);
         addModifyFiles.mutate(formData);
+        clearExportReport();
         handleClose();
     };
     const clearExportReport = () => {
+        setId(0);
         setReportname('');
         setFilename('');
         setSelectedFile(null);

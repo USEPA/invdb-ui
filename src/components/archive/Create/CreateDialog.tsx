@@ -61,7 +61,7 @@ export default function CreateDialog({
         onError: (error) => {
             console.log(error);
             setDisabled(false);
-            setMessage('Create Archive errorred');
+            setMessage('Create Archive errored');
             setAlertType('error');
             onClose();
         },
