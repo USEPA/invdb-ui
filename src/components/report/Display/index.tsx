@@ -12,6 +12,7 @@ import { useRef, useState } from 'react';
 import ReportDownload from '../Download';
 import ReportErrorLog from '../ErrorLog';
 import { dateUtil } from '@/utils/dateUtil';
+import ReportDelete from '../Delete';
 
 const label = { inputProps: { 'aria-label': 'Select Report' } };
 
@@ -108,7 +109,16 @@ export default function ReportDisplay() {
                 rows={reports}
                 rowIdColumn="reportId"
             />
-            {reports.length > 0 && <ReportDownload ids={selectedReportIds.current} />}
+            {reports.length > 0 && (
+                <div
+                    style={{
+                        padding: '10px'
+                    }}
+                >
+                    <ReportDelete ids={selectedReportIds.current} />
+                    <ReportDownload ids={selectedReportIds.current} />
+                </div>
+            )}
             {isErrorDialogOpen && errorLogReport.current && (
                 <ReportErrorLog
                     report={errorLogReport.current}

@@ -42,12 +42,20 @@ export function reportService() {
             headers: { 'Content-Type': 'application/json' }
         });
     };
+
+    const deleteReports = async (reportIds: number[]) => {
+        return httpService.post('/reports/delete', {
+            reportIds: reportIds.join(',')
+        });
+    };
+
     return {
         getReports,
         createReports,
         downloadReports,
         getErrorLogs,
         processReports,
-        createFromExcel
+        createFromExcel,
+        deleteReports
     };
 }
