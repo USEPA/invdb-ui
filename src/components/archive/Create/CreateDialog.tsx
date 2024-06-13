@@ -99,7 +99,7 @@ export default function CreateDialog({
             };
             createArchive.mutate();
         } else {
-            alert('Please select atleast one file to archive.');
+            alert('Please select at least one file to archive.');
             onClose();
         }
     };
@@ -216,7 +216,7 @@ export default function CreateDialog({
                     Alert!!
                 </DialogTitle>
                 <DialogContent>
-                    Package already created for this Event Type for today''s date for this layer and
+                    Package already created for this Event Type for today's date for this layer and
                     year. This action will override the existing Package.
                 </DialogContent>
                 <DialogActions>

@@ -11,7 +11,7 @@ export default function Create() {
     const [isCreateDialogOpen, setCreateDialogOpen] = useState(false);
     const handleClick = () => {
         if (selectedObjects.current && selectedObjects.current.length <= 0)
-            return alert('Please select atleast one file to archive');
+            return alert('Please select at least one file to archive');
         setCreateDialogOpen(true);
     };
     return (

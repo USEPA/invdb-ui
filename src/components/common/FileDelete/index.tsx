@@ -40,7 +40,7 @@ export function FileDelete({
     });
     const handleDelete = () => {
         if (fileIds && fileIds.length <= 0)
-            return alert('Please select atleast one file to delete');
+            return alert('Please select at least one file to delete');
         setIsLoading(true);
         deleteFiles.reset();
         deleteFiles.mutate();

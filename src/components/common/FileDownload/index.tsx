@@ -28,7 +28,7 @@ export function FileDownload({
 
     const handleDownload = () => {
         if (fileIds && fileIds.length <= 0)
-            return alert('Please select atleast one file to download');
+            return alert('Please select at least one file to download');
         setLoading(true);
     };
 

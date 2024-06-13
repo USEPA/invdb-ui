@@ -179,7 +179,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
                 rows={excelReports}
                 rowIdColumn="id"
             />
-            ;
+
             <BaseButton onClick={() => setOpen(true)} style={{ textTransform: 'none' }}>
                 Add
             </BaseButton>
