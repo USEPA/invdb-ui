@@ -8,7 +8,6 @@ import { AuthLayout } from '@/pages/AuthLayout';
 import Home from '@/pages/Home';
 import Login from '@/pages/Login';
 import MainPage from '@/pages/MainPage';
-import NotImplemented from '@/pages/NotImplemented';
 import { PageLayout } from '@/pages/PageLayout';
 import Publication from '@/pages/Publication';
 import Report from '@/pages/Report';

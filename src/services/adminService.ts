@@ -11,8 +11,15 @@ export function adminService() {
     const modifyExcelReport = async (formData: FormData) => {
         return httpService.post('/admin/modifyExcelReport', formData);
     };
+    const getEmissionsQcLoadTarget = async (layerId: number, year: number) => {
+        return httpService.getJSON('/admin/emissionsQcLoadTarget', {
+            layer: layerId,
+            year: year
+        });
+    };
     return {
         deleteItem,
-        modifyExcelReport
+        modifyExcelReport,
+        getEmissionsQcLoadTarget
     };
 }
