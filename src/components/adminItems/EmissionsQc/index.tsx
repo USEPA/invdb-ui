@@ -95,6 +95,9 @@ export default function AdminEmissionsQc() {
         setSelectedReportRowId(reportRowId ? reportRowId : 0);
         setOpenReportRow(true);
     };
+    const handleReportIdChange = (id: number) => {
+        setSelectedReportId(id);
+    };
     if (isLoading) return <>Loading...</>;
     const emissionsQcLoadTargets: IDimEmissionsQcLoadTarget[] = data
         ? (data as IDimEmissionsQcLoadTarget[])
@@ -121,7 +124,10 @@ export default function AdminEmissionsQc() {
                 <DialogContent>
                     <Grid container spacing={3} style={{ padding: 20 }}>
                         <Grid item xs={12}>
-                            <AdminDimReport reportId={selectedReportId} />
+                            <AdminDimReport
+                                reportId={selectedReportId}
+                                onChange={handleReportIdChange}
+                            />
                         </Grid>
                         <Grid item xs={12}>
                             <AdminDimReportRow
