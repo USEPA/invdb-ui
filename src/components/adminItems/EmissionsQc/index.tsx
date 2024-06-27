@@ -8,9 +8,12 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import Grid from '@mui/material/Grid';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
+import AdminDimReport from '../DimReport';
+import AdminDimReportRow from '../DimReportRow';
 
 export default function AdminEmissionsQc() {
     const { usecase, year } = useYearUsecase();
@@ -19,6 +22,8 @@ export default function AdminEmissionsQc() {
         queryFn: () => adminService().getEmissionsQcLoadTarget(usecase.id, year)
     });
     const [openReportRow, setOpenReportRow] = useState(false);
+    const [selectedReportId, setSelectedReportId] = useState<number>(0);
+    const [selectedReportRowId, setSelectedReportRowId] = useState<number>(0);
     const headers: GridColDef[] = [
         {
             field: 'sourceName',
@@ -76,7 +81,7 @@ export default function AdminEmissionsQc() {
             renderCell: (params: GridRenderCellParams<any, number>) => (
                 <>
                     <BaseButton
-                        onClick={() => handleQuery(params.value)}
+                        onClick={() => handleQuery(params.value, params.row.reportId)}
                         style={{ textTransform: 'none' }}
                     >
                         ...
@@ -85,8 +90,10 @@ export default function AdminEmissionsQc() {
             )
         }
     ];
-    const handleQuery = (reportRowId: number | undefined) => {
-        alert('report row id: ' + reportRowId);
+    const handleQuery = (reportRowId: number | undefined, reportId: number | undefined) => {
+        setSelectedReportId(reportId ? reportId : 0);
+        setSelectedReportRowId(reportRowId ? reportRowId : 0);
+        setOpenReportRow(true);
     };
     if (isLoading) return <>Loading...</>;
     const emissionsQcLoadTargets: IDimEmissionsQcLoadTarget[] = data
@@ -112,10 +119,20 @@ export default function AdminEmissionsQc() {
             >
                 <DialogTitle id="alert-dialog-title">Report Row</DialogTitle>
                 <DialogContent>
-                    
+                    <Grid container spacing={3} style={{ padding: 20 }}>
+                        <Grid item xs={12}>
+                            <AdminDimReport reportId={selectedReportId} />
+                        </Grid>
+                        <Grid item xs={12}>
+                            <AdminDimReportRow
+                                reportId={selectedReportId}
+                                reportRowId={selectedReportRowId}
+                            />
+                        </Grid>
+                    </Grid>
                 </DialogContent>
                 <DialogActions>
-                    <BaseButton onClick={handleQuery}>Download</BaseButton>
+                    <BaseButton onClick={closeReportRowDialog}>Save</BaseButton>
                     <BaseButton onClick={closeReportRowDialog}>Cancel</BaseButton>
                 </DialogActions>
             </Dialog>
