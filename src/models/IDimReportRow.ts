@@ -1,6 +1,11 @@
 export interface IDimReportRow {
     reportRowId: number;
-    rowSuperGroup: string;
     rowGroup: string;
+    rowSubgroup: string;
     rowTitle: string;
+    queryFromulaId: number;
+    queryFormula: string;
+    queryFormulaParameters: {
+        [key: string]: string;
+    };
 }
