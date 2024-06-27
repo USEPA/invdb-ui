@@ -4,6 +4,7 @@ import { ADMIN_ITEMS } from '@/constants/AdminItems';
 import { useAuth } from '@/context/AuthContext';
 import { SyntheticEvent, useState } from 'react';
 import UnauthorizedAccessPage from '../UnauthorizedAccessPage';
+import AdminEmissionsQc from '@/components/adminItems/EmissionsQc';
 
 export default function Admin() {
     const { user } = useAuth();
@@ -14,8 +15,10 @@ export default function Admin() {
     };
     const handleComponentSelection = (componentName: string, props?: any) => {
         switch (componentName) {
-            case 'AdminExcelReport':
+            case 'ExcelReport':
                 return <AdminExcelReport queryEnabled={expanded === componentName} {...props} />;
+            case 'EmissionsQc':
+                return <AdminEmissionsQc />;
             default:
                 return null;
         }
@@ -34,7 +37,8 @@ export default function Admin() {
                         aria-controls={`${item.component}-content`}
                         id={`${item.component}-header`}
                     >
-                        {index + 1}.{item.title}
+                        <i>{index + 1}.&nbsp;</i>
+                        {item.title}
                     </AccordionSummary>
                     <AccordionDetails>{handleComponentSelection(item.component)}</AccordionDetails>
                 </Accordion>
