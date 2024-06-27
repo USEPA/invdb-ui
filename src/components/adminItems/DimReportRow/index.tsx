@@ -22,8 +22,8 @@ export default function AdminDimReportRow({
     const [reportRows, setReportRows] = useState<IDimReportRow[]>([]);
     const getOptionLabel = (option: IDimReportRow) => {
         if (option.rowTitle) return option.rowTitle;
-        if (option.rowGroup) return option.rowGroup;
-        return option.rowSuperGroup;
+        if (option.rowSubgroup) return option.rowSubgroup;
+        return option.rowGroup;
     };
     const renderGroup = (params) => [
         <Box key={params.key} sx={{ padding: 2, bgcolor: 'background.paper' }}>
@@ -45,6 +45,7 @@ export default function AdminDimReportRow({
         if (data && !isLoading) {
             const rptrows = data as IDimReportRow[];
             setReportRows(rptrows);
+            console.log('reportRowId: ' + reportRowId);
             const rptrow = rptrows.find((rr) => rr.reportRowId === reportRowId);
             if (rptrow) setSelectedRptRow({ ...rptrow });
         }
@@ -52,6 +53,38 @@ export default function AdminDimReportRow({
     if (isLoading) return <>Loading...</>;
     return (
         <>
+            <Autocomplete
+                id="grouped-demo"
+                options={reportRows.sort((a, b) => {
+                    const groupOrder = a.rowGroup.localeCompare(b.rowGroup);
+                    if (groupOrder !== 0) return groupOrder;
+                    return a.rowSubgroup.localeCompare(b.rowSubgroup);
+                })}
+                groupBy={(option) =>
+                    `${option.rowGroup} ${option.rowSubgroup ? ' / ' + option.rowSubgroup : ''}`
+                }
+                getOptionLabel={getOptionLabel}
+                renderOption={(props, option) => (
+                    <Box component="li" {...props}>
+                        <Typography variant="body2" color="textSecondary">
+                            {option.rowSubgroup
+                                ? `${option.rowGroup ? option.rowGroup + ' / ' : ''}${
+                                      option.rowSubgroup
+                                  }`
+                                : option.rowGroup}{' '}
+                            /
+                        </Typography>
+                        &nbsp;
+                        {option.rowTitle && (
+                            <Typography variant="body1">{option.rowTitle}</Typography>
+                        )}
+                    </Box>
+                )}
+                onChange={handleChange}
+                renderInput={(params) => <TextField {...params} label="Choose an option" />}
+                renderGroup={renderGroup}
+            />
+            <br />
             <Box display="flex" alignItems="center">
                 <Box
                     component="div"
@@ -66,10 +99,31 @@ export default function AdminDimReportRow({
                 >
                     {selectedRptRow ? (
                         <>
-                            <b>Super Group: </b>
-                            {selectedRptRow.rowSuperGroup || <i>NA</i>}, <b>Group: </b>
-                            {selectedRptRow.rowGroup || <i>NA</i>}, <b>Title: </b>
-                            {selectedRptRow.rowTitle || <i>NA</i>}
+                            <b>Row Title: </b>
+                            {selectedRptRow.rowGroup}
+                            {selectedRptRow.rowSubgroup
+                                ? (selectedRptRow.rowGroup ? ' / ' : '') +
+                                  selectedRptRow.rowSubgroup
+                                : selectedRptRow.rowSubgroup}
+                            {selectedRptRow.rowTitle
+                                ? (selectedRptRow.rowGroup || selectedRptRow.rowSubgroup
+                                      ? ' / '
+                                      : '') + selectedRptRow.rowTitle
+                                : selectedRptRow.rowTitle}
+                            <br />
+                            <b>Query Formula: </b>
+                            {selectedRptRow.queryFormula}
+                            <br />
+                            <b>Query Parameters: </b>
+                            <ul style={{ marginTop: '0em' }}>
+                                {Object.entries(selectedRptRow.queryFormulaParameters).map(
+                                    ([key, value]) => (
+                                        <li key={key}>
+                                            <i>{key}:</i> {value}
+                                        </li>
+                                    )
+                                )}
+                            </ul>
                         </>
                     ) : (
                         <Typography variant="body2" color="textSecondary">
@@ -78,37 +132,6 @@ export default function AdminDimReportRow({
                     )}
                 </Box>
             </Box>
-            <br />
-            <Autocomplete
-                id="grouped-demo"
-                options={reportRows.sort((a, b) => {
-                    const groupOrder = a.rowSuperGroup.localeCompare(b.rowSuperGroup);
-                    if (groupOrder !== 0) return groupOrder;
-                    return a.rowGroup.localeCompare(b.rowGroup);
-                })}
-                groupBy={(option) =>
-                    `${option.rowSuperGroup} ${option.rowGroup ? '- ' + option.rowGroup : ''}`
-                }
-                getOptionLabel={getOptionLabel}
-                renderOption={(props, option) => (
-                    <Box component="li" {...props}>
-                        <Typography variant="body2" color="textSecondary">
-                            {option.rowGroup
-                                ? `${option.rowSuperGroup ? option.rowSuperGroup + ' - ' : ''}${
-                                      option.rowGroup
-                                  }`
-                                : option.rowSuperGroup}
-                        </Typography>
-                        &nbsp;
-                        {option.rowTitle && (
-                            <Typography variant="body1">{option.rowTitle}</Typography>
-                        )}
-                    </Box>
-                )}
-                onChange={handleChange}
-                renderInput={(params) => <TextField {...params} label="Choose an option" />}
-                renderGroup={renderGroup}
-            />
         </>
     );
 }
