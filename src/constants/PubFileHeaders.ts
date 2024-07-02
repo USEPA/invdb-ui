@@ -33,7 +33,7 @@ const HEADERS: IPubFileHeader[] = [
             { name: 'Aggregates To', column: 'a' },
             { name: 'Gas', column: 'b' },
             { name: 'Row_Title', column: 'c' },
-            { name: 'Aggregation Sign and Factor', column: 'd' },
+            { name: 'Row_Subtitle', column: 'd' },
             { name: 'Formula', column: 'e' },
             { name: 'State', column: 'f' },
             { name: 'Y1990', column: 'g' }
@@ -46,7 +46,7 @@ const HEADERS: IPubFileHeader[] = [
             { name: 'Aggregates To', column: 'a' },
             { name: 'Gas', column: 'b' },
             { name: 'Row_Title', column: 'c' },
-            { name: 'Aggregation Sign and Factor', column: 'd' },
+            { name: 'Row_Subtitle', column: 'd' },
             { name: 'Formula', column: 'e' },
             { name: 'State', column: 'f' },
             { name: 'Y1990', column: 'g' }
