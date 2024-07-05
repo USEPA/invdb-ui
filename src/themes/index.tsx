@@ -46,6 +46,13 @@ const theme = createTheme({
                     padding: '2px' // Adjust padding as needed
                 }
             }
+        },
+        MuiMenu: {
+            styleOverrides: {
+                paper: {
+                    boxShadow: 'none' // Override the default box shadow
+                }
+            }
         }
     }
 });

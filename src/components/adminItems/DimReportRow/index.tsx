@@ -9,10 +9,12 @@ import { SyntheticEvent, useEffect, useState } from 'react';
 
 export default function AdminDimReportRow({
     reportId,
-    reportRowId
+    reportRowId,
+    onChange
 }: {
     reportId: number;
     reportRowId: number;
+    onChange: (reportRowId: number) => void;
 }) {
     const { data, isLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_REPORT_ROWS(reportId),
@@ -39,6 +41,7 @@ export default function AdminDimReportRow({
     ) => {
         if (reportRow) {
             setSelectedRptRow({ ...reportRow });
+            onChange(reportRow.reportRowId);
         }
     };
     useEffect(() => {

@@ -17,9 +17,19 @@ export function adminService() {
             year: year
         });
     };
+    const updateQueryEmissionsQcLoadTarget = async (
+        emissionsQcLoadTargetId: number,
+        reportRowId: number
+    ) => {
+        return httpService.post('/admin/updateQueryEmissionsQcLoadTarget', {
+            emissionsQcLoadTargetId: emissionsQcLoadTargetId,
+            reportRowId: reportRowId
+        });
+    };
     return {
         deleteItem,
         modifyExcelReport,
-        getEmissionsQcLoadTarget
+        getEmissionsQcLoadTarget,
+        updateQueryEmissionsQcLoadTarget
     };
 }
