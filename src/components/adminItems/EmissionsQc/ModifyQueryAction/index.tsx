@@ -41,6 +41,11 @@ export default function ModifyQueryAction({
             console.log(error);
             setDisabled(false);
             onClose('Modify query errored', 'error');
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.DIM_EMISSIONSQC_LOAD_TARGET(usecase.id, year)
+            });
         }
     });
     const handleReportIdChange = (id: number) => {

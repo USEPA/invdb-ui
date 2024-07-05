@@ -133,12 +133,12 @@ export default function AdminEmissionsQc() {
         setAnchorEl(null);
     };
     const handleCloseMenuItem = (message = '', alertType = '') => {
+        handleClose();
         setMessage(message);
         setAlertType(alertType);
         if (alertType === 'error') {
             return;
         }
-        handleClose();
     };
     const handleQueryUpdate = (message: string, alertType: string) => {
         handleCloseMenuItem(message, alertType);
