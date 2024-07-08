@@ -1,4 +1,5 @@
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
 import { dimService } from '@/services/dimService';
 import FormControl from '@mui/material/FormControl';
@@ -15,9 +16,10 @@ export default function AdminDimReport({
     reportId: number;
     onChange: (id: number) => void;
 }) {
+    const { usecase, year } = useYearUsecase();
     const { data, isLoading } = useQuery({
-        queryKey: QUERY_KEY.DIM_REPORTS(),
-        queryFn: () => dimService().getReports()
+        queryKey: QUERY_KEY.DIM_REPORTS(usecase.id, year),
+        queryFn: () => dimService().getReports(usecase.id, year)
     });
     const handleChange = (id: number) => {
         onChange(id);

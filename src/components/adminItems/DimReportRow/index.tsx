@@ -14,7 +14,7 @@ export default function AdminDimReportRow({
 }: {
     reportId: number;
     reportRowId: number;
-    onChange: (reportRowId: number) => void;
+    onChange: (reportRow: IDimReportRow) => void;
 }) {
     const { data, isLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_REPORT_ROWS(reportId),
@@ -41,16 +41,21 @@ export default function AdminDimReportRow({
     ) => {
         if (reportRow) {
             setSelectedRptRow({ ...reportRow });
-            onChange(reportRow.reportRowId);
+            onChange(reportRow);
         }
     };
     useEffect(() => {
-        if (data && !isLoading) {
-            const rptrows = data as IDimReportRow[];
+        if (!isLoading) {
+            const rptrows = data ? (data as IDimReportRow[]) : [];
             setReportRows(rptrows);
             console.log('reportRowId: ' + reportRowId);
             const rptrow = rptrows.find((rr) => rr.reportRowId === reportRowId);
-            if (rptrow) setSelectedRptRow({ ...rptrow });
+            if (rptrow) {
+                setSelectedRptRow({ ...rptrow });
+            }
+            // else {
+            //     setSelectedRptRow(undefined);
+            // }
         }
     }, [data, isLoading]);
     if (isLoading) return <>Loading...</>;

@@ -1,4 +1,5 @@
 export interface IDimReportRow {
+    reportId: number;
     reportRowId: number;
     rowGroup: string;
     rowSubgroup: string;

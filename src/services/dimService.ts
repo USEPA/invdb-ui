@@ -17,11 +17,17 @@ export function dimService() {
             year: reportingYear
         });
     };
-    const getExcelReport = async () => {
-        return httpService.getJSON('/dim/excelReports');
+    const getExcelReport = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/dim/excelReports', {
+            layer: layerId,
+            year: reportingYear
+        });
     };
-    const getReports = async () => {
-        return httpService.getJSON('/dim/reports');
+    const getReports = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/dim/reports', {
+            layer: layerId,
+            year: reportingYear
+        });
     };
     const getReportRows = async (reportId: number) => {
         return httpService.getJSON('/dim/reportRows', {

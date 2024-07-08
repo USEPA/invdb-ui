@@ -16,11 +16,13 @@ import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import TextField from '@mui/material/TextField';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boolean }) {
+    const { usecase, year } = useYearUsecase();
     const { isLoading, refetch } = useQuery({
-        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(),
-        queryFn: () => dimService().getExcelReport(),
+        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year),
+        queryFn: () => dimService().getExcelReport(usecase.id, year),
         enabled: false
     });
     const [isDisabled, setDisabled] = useState(false);

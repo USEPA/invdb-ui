@@ -12,6 +12,7 @@ import AdminDimReportRow from '../../DimReportRow';
 import Loading from '@/components/Loading';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IDimReportRow } from '@/models/IDimReportRow';
 
 export default function ModifyQueryAction({
     isOpen,
@@ -50,13 +51,23 @@ export default function ModifyQueryAction({
     });
     const handleReportIdChange = (id: number) => {
         setSelectedReportId(id);
+        // if (selectedReportRow && selectedReportRow.reportId === selectedReportId) {
+        //     setSelectedReportRowId(selectedReportRow.reportRowId);
+        // } else {
+        //     setSelectedReportRowId(0);
+        // }
     };
-    const handleReportRowIdChange = (id: number) => {
-        setSelectedReportRowId(id);
+    const handleReportRowIdChange = (rptRow: IDimReportRow) => {
+        setSelectedReportRowId(rptRow.reportRowId);
+        // setSelectedReportRow(rptRow);
     };
     const handleSave = () => {
-        setDisabled(true);
-        updateQuery.mutate();
+        if (selectedReportRowId) {
+            setDisabled(true);
+            updateQuery.mutate();
+        } else {
+            alert('Please choose option.');
+        }
     };
     return (
         <>
