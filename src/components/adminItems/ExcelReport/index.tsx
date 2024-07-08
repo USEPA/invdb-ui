@@ -44,7 +44,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
             setAlertType('error');
         },
         onSuccess: () => {
-            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT());
+            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year));
             refetch().then((res) => {
                 setExcelReports(res.data ? (res.data as IExcelReport[]) : []);
             });
@@ -56,7 +56,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
     const addModifyFiles = useMutation({
         mutationFn: async (formData: FormData) => adminService().modifyExcelReport(formData),
         onSuccess: () => {
-            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT());
+            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year));
             refetch().then((res) => {
                 setExcelReports(res.data ? (res.data as IExcelReport[]) : []);
             });
