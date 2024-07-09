@@ -8,7 +8,7 @@ const textCell = (
   text: string,
   className = "",
   style?: CellStyle
-): TextCell => ({type: "text", text, className, style});
+): TextCell => ({type: "text", nonEditable: true, text, className, style});
 
 const numberCell = (
   value: number,
@@ -19,7 +19,8 @@ const numberCell = (
   value,
   className,
   style,
-  nonEditable: true, format: numFormat
+  nonEditable: true, 
+  format: numFormat
 });
 
 const chevronParentCell = (
@@ -28,7 +29,8 @@ const chevronParentCell = (
 ):ChevronCell => ({
   type: "chevron",
   text,
-  isExpanded: true,
+  nonEditable: true, 
+  isExpanded:  true,
   className
 });
 
@@ -190,7 +192,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", isExpanded: true, parentId: 1 },
+      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", nonEditable: true, isExpanded:  true, parentId: 1 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -268,7 +270,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", isExpanded: true, parentId: 3 },
+      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", nonEditable: true, isExpanded:  true, parentId: 3 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -307,9 +309,9 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "Stationary Combustion", isExpanded: true, parentId: 3 },
+      { type: "chevron", text: "Stationary Combustion", nonEditable: true, isExpanded:  true, parentId: 3 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
-      { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
+      { type: "number", value: 1000.0, nonEditable: true, format: numFormat },
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
       { type: "number", value: 1991.0, nonEditable: true, format: numFormat },
       { type: "number", value: 1357.9, nonEditable: true, format: numFormat },
@@ -346,7 +348,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "Incinertion of Waste", isExpanded: true, parentId: 3 },
+      { type: "chevron", text: "Incinertion of Waste", nonEditable: true, isExpanded:  true, parentId: 3 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -424,7 +426,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", isExpanded: true, parentId: 7 },
+      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", nonEditable: true, isExpanded:  true, parentId: 7 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -463,7 +465,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "Manure Management", isExpanded: true, parentId: 7 },
+      { type: "chevron", text: "Manure Management", nonEditable: true, isExpanded:  true, parentId: 7 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -502,7 +504,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "Liming", isExpanded: true, parentId: 7 },
+      { type: "chevron", text: "Liming", nonEditable: true, isExpanded:  true, parentId: 7 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -580,7 +582,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", isExpanded: true, parentId: 11 },
+      { type: "chevron", text: "CO2 from Fossil Fuel Combustion", nonEditable: true, isExpanded:  true, parentId: 11 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
@@ -619,7 +621,7 @@ export const rows = (reorderable: boolean): Row[] => [
     height,
     reorderable,
     cells: [
-      { type: "chevron", text: "Stationary Combustion", isExpanded: true, parentId: 11 },
+      { type: "chevron", text: "Stationary Combustion", nonEditable: true, isExpanded:  true, parentId: 11 },
       { type: "number", value: 1521.4, nonEditable: true, format: numFormat },
       { type: "number", value: 1000.0, nonEditable: true, format: numFormat},
       { type: "number", value: 1990.0, nonEditable: true, format: numFormat },
