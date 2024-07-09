@@ -120,6 +120,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
             setId(excelReport.id);
             switch (operation) {
                 case 'delete':
+                    setDisabled(true);
                     deleteItem.mutate();
                     break;
                 case 'modify':
@@ -157,6 +158,8 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
         formData.append('id', id + '');
         formData.append('reportname', reportname);
         formData.append('filename', filename);
+        formData.append('layer', usecase.id + '');
+        formData.append('year', year + '');
         addModifyFiles.mutate(formData);
         clearExportReport();
         handleClose();

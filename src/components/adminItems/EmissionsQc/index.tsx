@@ -8,17 +8,18 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ModifyQueryAction from './ModifyQueryAction';
 import DisappearingAlert from '@/components/DisappearingAlert';
 import { MdReorder } from 'react-icons/md';
 import IconButton from '@mui/material/IconButton';
 
-export default function AdminEmissionsQc() {
+export default function AdminEmissionsQc({ queryEnabled }: { queryEnabled: boolean }) {
     const { usecase, year } = useYearUsecase();
-    const { data, isLoading } = useQuery({
+    const { refetch, isLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_EMISSIONSQC_LOAD_TARGET(usecase.id, year),
-        queryFn: () => adminService().getEmissionsQcLoadTarget(usecase.id, year)
+        queryFn: () => adminService().getEmissionsQcLoadTarget(usecase.id, year),
+        enabled: false
     });
     const [selectedReportId, setSelectedReportId] = useState<number>(0);
     const [selectedReportRowId, setSelectedReportRowId] = useState<number>(0);
@@ -27,6 +28,18 @@ export default function AdminEmissionsQc() {
     const [alertType, setAlertType] = useState('success');
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [updateQueryOpen, setUpdateQueryOpen] = useState(false);
+    const [emissionsQcLoadTargets, setEmissionsQcLoadTargets] = useState<
+        IDimEmissionsQcLoadTarget[]
+    >([]);
+    useEffect(() => {
+        if (queryEnabled) {
+            refetch().then((res) => {
+                setEmissionsQcLoadTargets(
+                    res.data ? (res.data as IDimEmissionsQcLoadTarget[]) : []
+                );
+            });
+        }
+    }, [queryEnabled]);
     const headers: GridColDef[] = [
         {
             field: 'sourceName',
@@ -145,9 +158,6 @@ export default function AdminEmissionsQc() {
         setUpdateQueryOpen(false);
     };
     if (isLoading) return <>Loading...</>;
-    const emissionsQcLoadTargets: IDimEmissionsQcLoadTarget[] = data
-        ? (data as IDimEmissionsQcLoadTarget[])
-        : [];
     return (
         <>
             <DataTable
