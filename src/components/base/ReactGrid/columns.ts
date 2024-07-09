@@ -32,7 +32,5 @@ export const columns = (reorderable: boolean, resizable: boolean): Column[] => [
   { columnId: "2017", reorderable, resizable: true, width: 100 },
   { columnId: "2018", reorderable, resizable: true, width: 100 },
   { columnId: "2019", reorderable, resizable: true, width: 100 },
-  { columnId: "2020", reorderable, resizable: true, width: 100 },
-  { columnId: "2021", reorderable, resizable: true, width: 100 },
-  { columnId: "2022", reorderable, resizable: true, width: 100 }
+  { columnId: "2020", reorderable, resizable: true, width: 100 }
 ];

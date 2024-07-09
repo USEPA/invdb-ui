@@ -38,9 +38,7 @@ export const headerRow: Row = {
     { type: "header", text: "2017" },
     { type: "header", text: "2018" },
     { type: "header", text: "2019" },
-    { type: "header", text: "2020" },
-    { type: "header", text: "2021" },
-    { type: "header", text: "2022" }
+    { type: "header", text: "2020" }
   ]
 };
 
