@@ -20,7 +20,7 @@ export function dimService() {
     const getExcelReport = async () => {
         return httpService.getJSON('/dim/excelReports');
     };
-    const getReports = async () => {
+    const getOnlineReports = async () => {
         return httpService.getJSON('/dim/reports');
     };
     const getReportRows = async (reportId: number) => {
@@ -34,7 +34,7 @@ export function dimService() {
         getSourceNamesByLayer,
         getArchiveEventType,
         getExcelReport,
-        getReports,
+        getOnlineReports,
         getReportRows
     };
 }

@@ -44,6 +44,16 @@ export const PAGE_DETAILS: IPageDetails[] = [
         }
     },
     {
+        path: '/onlineReport',
+        details: {
+            title: 'Online Reports',
+            description: ` <p>
+            Please select the report you wish to view.
+            <br />
+        </p>`
+        }
+    },
+    {
         path: '/publication/unredacted',
         details: {
             title: 'Publication',

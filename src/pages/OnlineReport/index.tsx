@@ -1,9 +1,15 @@
+import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
+import OnlineReportDisplay from '@/components/onlineReport/Display';
+import OnlineReportUpload from '@/components/onlineReport/Upload';
+import OnlineReportProcess from '@/components/onlineReport/Process';
+import { useEffect } from 'react';
+import OnlineReportSelect from '@/components/onlineReport/Select';
 import React, {useState} from 'react';
 import {render} from "react-dom";
-import {rows as dataRows, headerRow} from '@/components/base/ReactGrid/rows';
-import {columns as dataColumns} from '@/components/base/ReactGrid/columns';
+import {rows as dataRows, headerRow} from '@/components/base/OnlineReport/rows';
+import {columns as dataColumns} from '@/components/base/OnlineReport/columns';
 import { CellChange, ChevronCell, Id, ReactGrid, Row } from '@silevis/reactgrid';
-import BaseReactGrid from '@/components/base/ReactGrid';
+import BaseReactGrid from '@/components/base/OnlineReport';
 import "@silevis/reactgrid/styles.css";
 
 /* 
@@ -129,57 +135,31 @@ const findChevronCell = (row: Row) =>
     );
   };
 
-  export default function ReactGridExample() {
-    return <ChevronCellExample />;
-  }
-
-//*****************************************************************************************
-//Basic Example
-
-//   interface Person {
-//     name: string;
-//     surname: string;
-// }
-
-// const getPeople = (): Person[] => [
-//     { name: 'Thomas', surname: 'Goldman' },
-//     { name: 'Susie', surname: 'Quattro' },
-//     { name: '', surname: '' }
-// ];
-
-// const getColumns = (): Column[] => [
-//     { columnId: 'name', width: 150 },
-//     { columnId: 'surname', width: 150 }
-// ];
-
-// const headerRow: Row = {
-//     rowId: 'header',
-//     cells: [
-//         { type: 'header', text: 'Name' },
-//         { type: 'header', text: 'Surname' }
-//     ]
-// };
-
-// const getRows = (people: Person[]): Row[] => [
-//     headerRow,
-//     ...people.map<Row>((person, idx) => ({
-//         rowId: idx,
-//         cells: [
-//             { type: 'text', text: person.name },
-//             { type: 'text', text: person.surname }
-//         ]
-//     }))
-// ];
-
-
-
-
-
-// export default function ReactGridExample() {
-//     const [people] = React.useState<Person[]>(getPeople());
-
-//     const rows = getRows(people);
-//     const columns = getColumns();
-
-//     return <BaseReactGrid rows={rows} columns={columns} />;
-// }
+export default function OnlineReport() {
+    useEffect(() => {
+        document.title = 'InvDB Online Reports';
+    });
+    return (
+        <>
+            <Grid container spacing={2}>
+                <Grid item xs={4} style={{ display: 'flex' }}>
+                    <Paper style={{ flex: 1 }}>
+                        <h4>Select Reports</h4>
+                        <OnlineReportSelect />
+                    </Paper>
+                </Grid>
+                
+                <Grid item xs={12}>
+                    <Box>
+                        <Card>
+                            <CardContent>
+                                <h4>Report</h4>
+                                <ChevronCellExample />
+                            </CardContent>
+                        </Card>
+                    </Box>
+                </Grid>
+            </Grid>
+        </>
+    );
+}

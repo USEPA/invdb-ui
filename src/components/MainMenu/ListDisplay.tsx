@@ -29,6 +29,11 @@ export function ListDisplay({ isAdmin = false }: { isAdmin?: boolean }) {
                             <Link to="/report">Reports</Link>
                         </ListItemText>
                     </ListItemButton>
+                    <ListItemButton>
+                        <ListItemText>
+                            <Link to="/onlineReport">Online Reports</Link>
+                        </ListItemText>
+                    </ListItemButton>
                     <ListItemButton onClick={() => handleItemClick(1)}>
                         <ListItemText primary="Quality Control" />
                         {openItem === 1 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
