@@ -1,4 +1,6 @@
-import { Column } from "@silevis/reactgrid";
+import { Column, Cell } from "@silevis/reactgrid";
+
+
 
 export const columns = (reorderable: boolean, resizable: boolean): Column[] => [
   { columnId: "id", reorderable, resizable: true, width: 200},
