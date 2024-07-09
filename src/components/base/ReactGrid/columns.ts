@@ -1,7 +1,7 @@
 import { Column } from "@silevis/reactgrid";
 
 export const columns = (reorderable: boolean, resizable: boolean): Column[] => [
-  { columnId: "id", reorderable, resizable: true, width: 200 },
+  { columnId: "id", reorderable, resizable: true, width: 200},
   { columnId: "1990", reorderable, resizable: true, width: 100 },
   { columnId: "1991", reorderable, resizable: true, width: 100 },
   { columnId: "1992", reorderable, resizable: true, width: 100 },
