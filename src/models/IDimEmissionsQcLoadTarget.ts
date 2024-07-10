@@ -11,4 +11,8 @@ export interface IDimEmissionsQcLoadTarget {
         [key: string]: string;
     };
     reportRowId: number;
+    reportId: number;
+    rowGroup: string;
+    rowSubgroup: string;
+    rowTitle: string;
 }

@@ -16,11 +16,13 @@ import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import TextField from '@mui/material/TextField';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boolean }) {
+    const { usecase, year } = useYearUsecase();
     const { isLoading, refetch } = useQuery({
-        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(),
-        queryFn: () => dimService().getExcelReport(),
+        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year),
+        queryFn: () => dimService().getExcelReport(usecase.id, year),
         enabled: false
     });
     const [isDisabled, setDisabled] = useState(false);
@@ -42,7 +44,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
             setAlertType('error');
         },
         onSuccess: () => {
-            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT());
+            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year));
             refetch().then((res) => {
                 setExcelReports(res.data ? (res.data as IExcelReport[]) : []);
             });
@@ -54,7 +56,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
     const addModifyFiles = useMutation({
         mutationFn: async (formData: FormData) => adminService().modifyExcelReport(formData),
         onSuccess: () => {
-            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT());
+            queryClient.invalidateQueries(QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year));
             refetch().then((res) => {
                 setExcelReports(res.data ? (res.data as IExcelReport[]) : []);
             });
@@ -118,6 +120,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
             setId(excelReport.id);
             switch (operation) {
                 case 'delete':
+                    setDisabled(true);
                     deleteItem.mutate();
                     break;
                 case 'modify':
@@ -155,6 +158,8 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
         formData.append('id', id + '');
         formData.append('reportname', reportname);
         formData.append('filename', filename);
+        formData.append('layer', usecase.id + '');
+        formData.append('year', year + '');
         addModifyFiles.mutate(formData);
         clearExportReport();
         handleClose();

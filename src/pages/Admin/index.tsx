@@ -5,10 +5,12 @@ import { useAuth } from '@/context/AuthContext';
 import { SyntheticEvent, useState } from 'react';
 import UnauthorizedAccessPage from '../UnauthorizedAccessPage';
 import AdminEmissionsQc from '@/components/adminItems/EmissionsQc';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function Admin() {
     const { user } = useAuth();
     const isAdmin = user?.specialRoles?.includes('admin');
+    const { usecase, year } = useYearUsecase();
     const [expanded, setExpanded] = useState<string>('');
     const handleChange = (panel: string) => (event: SyntheticEvent, isExpanded: boolean) => {
         setExpanded(isExpanded ? panel : '');
@@ -16,9 +18,20 @@ export default function Admin() {
     const handleComponentSelection = (componentName: string, props?: any) => {
         switch (componentName) {
             case 'ExcelReport':
-                return <AdminExcelReport queryEnabled={expanded === componentName} {...props} />;
+                return (
+                    <AdminExcelReport
+                        key={usecase.name + '::' + year}
+                        queryEnabled={expanded === componentName}
+                        {...props}
+                    />
+                );
             case 'EmissionsQc':
-                return <AdminEmissionsQc />;
+                return (
+                    <AdminEmissionsQc
+                        key={usecase.name + '::' + year}
+                        queryEnabled={expanded === componentName}
+                    />
+                );
             default:
                 return null;
         }

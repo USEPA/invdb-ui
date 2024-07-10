@@ -21,8 +21,8 @@ export default function ReportSelect() {
         reportName: ''
     });
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(),
-        queryFn: () => dimService().getExcelReport()
+        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(usecase.id, year),
+        queryFn: () => dimService().getExcelReport(usecase.id, year)
     });
     const createReport = useMutation({
         mutationFn: async () => reportService().createFromExcel(usecase.id, year, excelReport),
