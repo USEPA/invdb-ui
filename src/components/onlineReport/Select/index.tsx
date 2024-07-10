@@ -2,9 +2,8 @@ import DisappearingAlert from '@/components/DisappearingAlert';
 import BaseButton from '@/components/base/Button';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
-import { IExcelReport } from '@/models/IExcelReport';
+import { IDimReport } from '@/models/IDimReport';
 import { dimService } from '@/services/dimService';
-import { reportService } from '@/services/reportService';
 import { CircularProgress, FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -15,41 +14,22 @@ export default function ReportSelect() {
     const [isDisabled, setDisabled] = useState(false);
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
-    const [excelReport, setExcelReport] = useState<IExcelReport>({
-        filename: '',
-        id: 0,
-        reportName: ''
+    const [onlineReport, setOnlineReport] = useState<IDimReport>({
+        reportId: 0,
+        reportName: '',
+        reportTitle: '',
+        reportRowsHeader: '',
+        reportingYear: 0
     });
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_EXCEL_REPORT(),
-        queryFn: () => dimService().getExcelReport()
-    });
-    const createReport = useMutation({
-        mutationFn: async () => reportService().createFromExcel(usecase.id, year, excelReport),
-        onSuccess: () => {
-            setDisabled(false);
-            setMessage('Create report from excel successful');
-            setAlertType('success');
-        },
-        onError: (error) => {
-            console.log(error);
-            setDisabled(false);
-            setMessage('Create report from excel errored');
-            setAlertType('error');
-        },
-        onSettled: () => {
-            queryClient.invalidateQueries({
-                queryKey: QUERY_KEY.REPORTS(usecase.id, year)
-            });
-        }
+        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS(usecase.id, year),
+        queryFn: () => dimService().getOnlineReports(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
-    const excelReports: IExcelReport[] = data ? (data as IExcelReport[]) : [];
+    const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
     const handleClick = () => {
-        if (excelReport) {
+        if (onlineReport) {
             setDisabled(true);
-            createReport.reset();
-            createReport.mutate();
         } else {
             alert('Select Event Type');
         }
@@ -58,14 +38,14 @@ export default function ReportSelect() {
         <>
             <FormControl fullWidth>
                 <InputLabel id="event-type-label">Event Type</InputLabel>
-                <Select labelId="event-type-label" value={excelReport.id} label="Event Type *">
+                <Select labelId="event-type-label" value={onlineReport.reportId} label="Event Type *">
                     <MenuItem value="0">-- Select --</MenuItem>
-                    {excelReports.map((et, index) => (
+                    {onlineReports.map((et, index) => (
                         <MenuItem
-                            value={et.id}
+                            value={et.reportId}
                             key={index}
                             aria-label={et.reportName}
-                            onClick={() => setExcelReport(et)}
+                            onClick={() => setOnlineReport(et)}
                         >
                             {et.reportName}
                         </MenuItem>
@@ -73,9 +53,9 @@ export default function ReportSelect() {
                 </Select>
             </FormControl>
             <br />
-            <br />
+            {/* <br /> */}
             <BaseButton size="small" disabled={isDisabled} onClick={handleClick}>
-                Generate
+                Display
                 {isDisabled && <CircularProgress size={24} color="inherit" />}
             </BaseButton>
             {message && (

@@ -96,20 +96,20 @@ export default function OnlineReportDisplay() {
         setErrorDialogOpen(true);
     };
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_REPORTS(),
-        queryFn: () => dimService().getDimReports(usecase.id, year)
+        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS(usecase.id, year),
+        queryFn: () => dimService().getOnlineReports(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
-    const DimReports: IDimReport[] = data ? (data as IDimReport[]) : [];
+    const DimOnlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
     return (
         <>
             <DataTable
-                key={DimReports.length}
+                key={DimOnlineReports.length}
                 columns={headers}
-                rows={DimReports}
+                rows={DimOnlineReports}
                 rowIdColumn="DimReportId"
             />
-            {DimReports.length > 0 && (
+            {DimOnlineReports.length > 0 && (
                 <div
                     style={{
                         padding: '10px'
@@ -119,13 +119,13 @@ export default function OnlineReportDisplay() {
                     <OnlineReportDownload ids={selectedDimReportIds.current} />
                 </div>
             )}
-            {isErrorDialogOpen && errorLogDimReport.current && (
+            {/* {isErrorDialogOpen && errorLogDimReport.current && (
                 <OnlineReportErrorLog
-                    OnlineReport={errorLogDimReport.current}
+                    DimOnlineReport={errorLogDimReport.current}
                     open={isErrorDialogOpen}
                     onClose={() => setErrorDialogOpen(false)}
                 />
-            )}
+            )} */}
         </>
     );
 }

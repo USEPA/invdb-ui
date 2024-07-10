@@ -87,7 +87,7 @@ export default function ReportProcess() {
     if (isLoading) return <>Loading...</>;
     return (
         <div>
-            <div>
+            {/* <div>
                 <b>Status: </b>
                 {processFiles.isError || data.jobStatus === JobStatus.Error ? (
                     <span style={{ color: 'red' }}>{status}</span>
@@ -100,10 +100,10 @@ export default function ReportProcess() {
                 ) : (
                     <br />
                 )}
-            </div>
+            </div> */}
             <br />
             <BaseButton size="small" onClick={handleFileProcess} disabled={processRunning}>
-                Process Files
+                Re-Generate Report
                 {processRunning && <CircularProgress size={24} color="inherit" />}
             </BaseButton>
         </div>
