@@ -12,6 +12,7 @@ import BaseReactGrid from '@/components/base/OnlineReport';
 import "@silevis/reactgrid/styles.css";
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ChevronCellExample } from './chevronCellExample';
+import PublicationDownload from '@/components/onlineReport/Download';
 
 export default function OnlineReport() {
     const { usecase, year } = useYearUsecase();
@@ -46,6 +47,7 @@ export default function OnlineReport() {
                         <Card>
                             <CardContent>
                                 <h4>Report Title:        Table 2-10</h4> 
+                                <PublicationDownload ids={[1]} /> 
                                 <ChevronCellExample />
                             </CardContent>
                         </Card>
