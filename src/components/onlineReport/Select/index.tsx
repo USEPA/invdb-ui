@@ -7,45 +7,51 @@ import { dimService } from '@/services/dimService';
 import { CircularProgress, FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { useStore } from '@/store';
 
-export default function ReportSelect() {
+
+export default function ReportSelect( props ) {
     const { usecase, year } = useYearUsecase();
     const queryClient = useQueryClient();
     const [isDisabled, setDisabled] = useState(false);
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
-    const [onlineReport, setOnlineReport] = useState<IDimReport>({
-        reportId: 0,
-        reportName: '',
-        reportTitle: '',
-        reportRowsHeader: '',
-        reportingYear: 0
-    });
+
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS(usecase.id, year),
+        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_LIST(usecase.id, year),
         queryFn: () => dimService().getOnlineReports(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
     const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
     const handleClick = () => {
-        if (onlineReport) {
+        if (props.selectedReport) {
             setDisabled(true);
+            const genreateQuery = useQuery({
+                queryKey: QUERY_KEY.DIM_ONLINE_REPORT_GENERATE(props.selectedReport.reportId),
+                queryFn: () => dimService().getGenerateOnlineReport(props.selectedReport.reportId)
+            });
+            const success = genreateQuery.data; //should be 'success' or 'fail'
+            console.log("poertGen call: "+success);
+            //update page data - age and table
+            setDisabled(false);
         } else {
-            alert('Select Event Type');
+            alert('Select Report Type');
         }
     };
     return (
         <>
             <FormControl fullWidth>
-                <InputLabel id="event-type-label">Event Type</InputLabel>
-                <Select labelId="event-type-label" value={onlineReport.reportId} label="Event Type *">
+                <InputLabel id="event-type-label">Report Type</InputLabel>
+                <Select labelId="event-type-label" value={props.selectedReport.reportId} label="Report Type *">
                     <MenuItem value="0">-- Select --</MenuItem>
                     {onlineReports.map((et, index) => (
                         <MenuItem
                             value={et.reportId}
                             key={index}
                             aria-label={et.reportName}
-                            onClick={() => setOnlineReport(et)}
+                            onClick={() => {
+                                props.setSelectedReport(et);
+                            }}
                         >
                             {et.reportName}
                         </MenuItem>
@@ -53,11 +59,11 @@ export default function ReportSelect() {
                 </Select>
             </FormControl>
             <br />
-            {/* <br /> */}
-            <BaseButton size="small" disabled={isDisabled} onClick={handleClick}>
-                Display
+            {props.selectedReport.reportId != 0 && <BaseButton size="small" disabled={isDisabled} onClick={handleClick}>
+                Generate Report
                 {isDisabled && <CircularProgress size={24} color="inherit" />}
             </BaseButton>
+            }
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />
             )}

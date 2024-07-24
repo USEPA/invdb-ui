@@ -24,16 +24,38 @@ export function dimService() {
         });
     };
     const getOnlineReports = async (layerId: number, reportingYear: number) => {
-        return httpService.getJSON('/dim/reports', {
+        return httpService.getJSON('/dim/onlineReports', {
             layer: layerId,
             year: reportingYear
         });
     };
-    const getReportRows = async (reportId: number) => {
-        return httpService.getJSON('/dim/reportRows', {
+    const getOnlineReportDataAge = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/dim/onlineReportsDataAge', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+    const getOnlineReportYears = async () => {
+        return httpService.getJSON('/dim/onlineReportsYears');
+    };
+    const getGenerateOnlineReport = async (reportId: number) => {
+        return httpService.getJSON('/dim/generateReport', {
             reportId: reportId
         });
     };
+    const getOnlineReportData = async (reportId: number) => {
+        return httpService.getJSON('/dim/onlineReportData', {
+            reportId: reportId
+        });
+    };
+
+    const download = async (dimReportId: number, format: string) => {
+        return httpService.getBLOB('/dim/download', {
+            dimReportId: dimReportId,
+            format: format
+        });
+    };
+
     return {
         getAllUsecases,
         getAllPubYears,
@@ -41,6 +63,10 @@ export function dimService() {
         getArchiveEventType,
         getExcelReport,
         getOnlineReports,
-        getReportRows
+        getGenerateOnlineReport,
+        getOnlineReportYears,
+        getOnlineReportDataAge,
+        getOnlineReportData,
+        download
     };
 }

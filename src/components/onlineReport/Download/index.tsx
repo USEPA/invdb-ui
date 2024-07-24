@@ -1,20 +1,19 @@
 import { FileDownload } from '@/components/common/FileDownload';
 import { ExportFormat } from '@/constants/ExportFormat';
-import { publicationService } from '@/services/publicationService';
 import { Grid, MenuItem } from '@mui/material';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
 import './styles.scss';
+import { dimService } from '@/services/dimService';
 
-export default function PublicationDownload({ ids }: { ids: number[] }) {
-    const queryFunction = (fileIds: number[]) =>
-        publicationService().download(fileIds, selectedOption);
+export default function OnlineReportDownload({ dimReportId }: { dimReportId: number }) {
+    const queryFunction = (fileIds: number [] ) =>
+        dimService().download(fileIds?.[0], selectedOption);
     const [selectedOption, setSelectedOption] = useState(ExportFormat.Excel);
     return (
         <>
             <Grid container>
-                <Grid item xs={9} lg={10}></Grid>
-                <Grid item xs={1}>
+                <Grid item xs={3}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
                         {Object.entries(ExportFormat).map(([key, value], index) => (
                             <MenuItem
@@ -30,8 +29,8 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
                 </Grid>
                 <Grid item xs={2} lg={1}>
                     <FileDownload
-                        fileIds={ids}
-                        queryKeyName="pubDownloads"
+                        fileIds={[dimReportId]}
+                        queryKeyName="onlineReportDownload"
                         queryFunction={queryFunction}
                     />
                 </Grid>

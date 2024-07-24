@@ -79,7 +79,7 @@ export function FileDownload({
                             onClick={handleDownload}
                             style={{ textTransform: 'none' }}
                         >
-                            <MdDownload /> Download Selected&nbsp;
+                            <MdDownload /> Download Selected &nbsp;
                         </BaseButton>
                     )}
                 </>

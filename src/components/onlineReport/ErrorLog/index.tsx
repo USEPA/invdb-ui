@@ -3,6 +3,7 @@ import DataTable from '@/components/base/DataTable';
 import Export from '@/components/common/Export';
 import SummaryInfo from '@/components/common/SummaryInfo';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IDimReport } from '@/models/IDimReport';
 import { IReport } from '@/models/IReport';
 import { IReportErrorLog } from '@/models/IReportErrorLog';
 import { reportService } from '@/services/reportService';
@@ -15,12 +16,12 @@ import DialogTitle from '@mui/material/DialogTitle';
 import { GridColDef } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 
-export default function ReportErrorLog({
+export default function OnlineReportErrorLog({
     report,
     open,
     onClose
 }: {
-    report: IReport;
+    report: IDimReport;
     open: boolean;
     onClose: () => void;
 }) {
@@ -43,9 +44,7 @@ export default function ReportErrorLog({
     const summaryInfo = [
         ['Year:', year.toString()],
         ['Use Case:', usecase.displayName],
-        ['Report Name:', report.reportName],
-        ['File Name:', report.attachmentName],
-        ['Loaded:', dateUtil().formatDate(report.loadedDate + '')]
+        ['Report Name:', report.reportName]
     ];
     const { isLoading, data } = useQuery({
         queryKey: ['reportErrors', id],

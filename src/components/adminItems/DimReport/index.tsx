@@ -17,7 +17,7 @@ export default function AdminDimReport({
 }) {
     const { usecase, year } = useYearUsecase();
     const { data, isLoading } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS(usecase.id, year),
+        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_LIST(usecase.id, year),
         queryFn: () => dimService().getOnlineReports(usecase.id, year)
     });
     const handleChange = (id: number) => {

@@ -3,5 +3,7 @@ export interface IDimReport {
     reportName: string;
     reportTitle: string;
     reportRowsHeader: string;
+    reportExecDate: string;
     reportingYear: number;
+    reportLastGenerated: string;
 }
