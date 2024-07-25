@@ -13,6 +13,7 @@ import Publication from '@/pages/Publication';
 import Report from '@/pages/Report';
 import OnlineReport from '@/pages/OnlineReport';
 import SourceFile from '@/pages/SourceFile';
+import QcDiffReport from '@/pages/QualityControl';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
 
 const routes: RouteObject[] = [
@@ -45,6 +46,10 @@ const routes: RouteObject[] = [
                             {
                                 path: 'onlineReport',
                                 element: <OnlineReport />
+                            },
+                            {
+                                path: 'qcDiffReport',
+                                element: <QcDiffReport />
                             },
                             {
                                 path: 'publication',
