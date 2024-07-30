@@ -49,13 +49,6 @@ export default function QcDiffReport() {
                 </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
-                        <h4>&nbsp;Age of Data</h4>
-                        <p><b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
-                        <p><b>Report Generated:</b> {selectedReport.reportExecDate.substring(0, selectedReport.reportExecDate.lastIndexOf('.'))}</p>
-                    </Paper>
-                </Grid>
-                <Grid item xs={4} style={{ display: 'flex' }}>
-                    <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
                         <QcDiffReportDownload dimReportId={selectedReport.reportId} />
                     </Paper>
