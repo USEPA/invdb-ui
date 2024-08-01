@@ -47,14 +47,13 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             width: 65, 
             sortable: false,
             disableColumnMenu: true,
-            hideable: reportYear.year!='1999' && reportYear.year!='2005' && reportYear.year!=(year-2).toFixed(),
+            hideable: (((Number.parseInt(reportYear.year)-1990)%15)!=0) && reportYear.year!=(year-2).toFixed(),
             renderCell: RenderCellData
         });
     });
 
     function RenderRowTitle(props: GridRenderCellParams<any,String>) {
         const {value, row} = props;
-        // let format = '';
         if(row.rowTitle === row.rowGroup){
             return <span style={{fontSize:"16px"}}><strong>{value}</strong></span>;
         } else {

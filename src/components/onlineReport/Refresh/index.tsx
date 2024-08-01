@@ -32,10 +32,12 @@ export default function RefreshReport( { selectedReport }: { selectedReport: IDi
             setDisabled(true);
             const success = generateQuery.data; //should be 'success' or 'fail'
             console.log({success});
-            if (success != 'true'){
+            if (success == true){
+                alert('Report data for ' + selectedReport.reportTitle + ' updated.');
+                //YODO: update page data - age and table
+            } else {
                 alert('Error while refreshing data for report: ' + selectedReport.reportTitle);
             }
-            //update page data - age and table
             setDisabled(false);
         } else {
             alert('Select Report Type');
