@@ -35,12 +35,15 @@ export function dimService() {
             year: reportingYear
         });
     };
-    const getOnlineReportYears = async () => {
-        return httpService.getJSON('/dim/onlineReportsYears');
+    const getOnlineReportYears = async (reportingYear: number) => {
+        return httpService.getJSON('/dim/onlineReportsYears', {
+            year: reportingYear
+        });
     };
-    const getGenerateOnlineReport = async (reportId: number) => {
-        return httpService.getJSON('/dim/generateReport', {
-            reportId: reportId
+    const getRefreshOnlineReport = async (reportId: number, userId: number) => {
+        return httpService.getJSON('/dim/refreshReport', {
+            reportId: reportId,
+            userId: userId
         });
     };
     const getOnlineReportData = async (reportId: number) => {
@@ -63,7 +66,7 @@ export function dimService() {
         getArchiveEventType,
         getExcelReport,
         getOnlineReports,
-        getGenerateOnlineReport,
+        getRefreshOnlineReport,
         getOnlineReportYears,
         getOnlineReportDataAge,
         getOnlineReportData,

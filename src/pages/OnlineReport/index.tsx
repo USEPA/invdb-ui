@@ -4,10 +4,7 @@ import { useEffect, useRef } from 'react';
 import OnlineReportSelect from '@/components/onlineReport/Select';
 import React, {useState} from 'react';
 import {render} from "react-dom";
-import {rows as dataRows, headerRow} from '@/components/base/OnlineReport/rows';
-import {columns as dataColumns} from '@/components/base/OnlineReport/columns';
 import { CellChange, ChevronCell, Id, ReactGrid, Row } from '@silevis/reactgrid';
-import BaseReactGrid from '@/components/base/OnlineReport';
 import "@silevis/reactgrid/styles.css";
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import OnlineReportDownload from '@/components/onlineReport/Download';
@@ -48,31 +45,31 @@ export default function OnlineReport() {
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Select Reports</h4>
-                        <OnlineReportSelect setSelectedReport={setSelectedReport} selectedReport={selectedReport}/> 
+                        <OnlineReportSelect selectedReport={selectedReport} setSelectedReport={setSelectedReport} /> 
                     </Paper>
                 </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Age of Data</h4>
                         <p><b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
-                        <p><b>Report Generated:</b> {selectedReport.reportExecDate.substring(0, selectedReport.reportExecDate.lastIndexOf('.'))}</p>
+                        <p><b>Report Generated:&nbsp;</b> {selectedReport.reportExecDate.substring(0, selectedReport.reportExecDate.lastIndexOf('.'))}</p>
                     </Paper>
                 </Grid>
-                <Grid item xs={4} style={{ display: 'flex' }}>
+                <Grid item xs={2} lg={4} style={{ display: 'flex' }}> 
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
-                        <OnlineReportDownload dimReportId={selectedReport.reportId} />
+                        <OnlineReportDownload selectedReport={selectedReport} />
                     </Paper>
                 </Grid>
-                <Grid item xs={12}>
+                {selectedReport.reportId > 0 && <Grid item xs={12} >
                     <Box>
                         <Card>
-                            <CardContent>
+                            <CardContent >
                                 <OnlineReportDisplay selectedReport={selectedReport}/>
                             </CardContent>
                         </Card>
                     </Box>
-                </Grid>
+                </Grid>}
             </Grid>
         </>
     );

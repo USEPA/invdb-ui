@@ -1,6 +1,7 @@
 import BaseButton from '@/components/base/Button';
 import Alert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
+import zIndex from '@mui/material/styles/zIndex';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { MdDownload } from 'react-icons/md';
@@ -10,13 +11,21 @@ export function FileDownload({
     queryKeyName,
     queryFunction,
     queryEnabled = false,
-    onComplete = () => {}
+    onComplete = () => {},
+    errorMessage = 'Please select at least one file to download',
+    disabled = false,
+    filename = '',
+    title = 'Download File'
 }: {
     fileIds: number[];
     queryKeyName: string;
     queryFunction: (ids: number[]) => Promise<any>;
     queryEnabled?: boolean;
     onComplete?: () => void;
+    errorMessage?: string;
+    disabled?: boolean;
+    filename?: string;
+    title?: string;
 }) {
     const [loading, setLoading] = useState(queryEnabled);
     const [isError, setIsError] = useState(false);
@@ -28,9 +37,13 @@ export function FileDownload({
 
     const handleDownload = () => {
         if (fileIds && fileIds.length <= 0)
-            return alert('Please select at least one file to download');
+            return alert(errorMessage);
         setLoading(true);
     };
+
+    if (filename.length==0){
+        filename=queryKeyName;
+    }
 
     useEffect(() => {
         if (loading) {
@@ -43,7 +56,7 @@ export function FileDownload({
                         );
                         const link = document.createElement('a');
                         link.href = url;
-                        link.setAttribute('download', `${queryKeyName}.zip`);
+                        link.setAttribute('download', `${filename}.zip`);
                         document.body.appendChild(link);
                         link.click();
                         document.body.removeChild(link);
@@ -61,7 +74,7 @@ export function FileDownload({
     }, [loading]);
 
     return (
-        <div>
+        <div title={title}>
             {!queryEnabled && (
                 <>
                     {loading ? (
@@ -77,9 +90,10 @@ export function FileDownload({
                         <BaseButton
                             variant="text"
                             onClick={handleDownload}
-                            style={{ textTransform: 'none' }}
+                            disabled={disabled}
+                            style={{ textTransform: 'none', padding: '7px'}} 
                         >
-                            <MdDownload /> Download Selected &nbsp;
+                            <MdDownload />Download Selected
                         </BaseButton>
                     )}
                 </>

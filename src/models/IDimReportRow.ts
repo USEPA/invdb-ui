@@ -11,5 +11,5 @@ export interface IDimReportRow {
     queryFormulaParameters: {
         [key: string]: string;
     };
-    emissions: IOnlineReportOutput[];
+    emissionsMap: Map<string, any>;
 }
