@@ -1,4 +1,4 @@
-import { DataGrid, GridColDef, GridFilterModel } from '@mui/x-data-grid';
+import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import CircularProgress from '@mui/material/CircularProgress';
 import './styles.scss';
 import { isOverflown } from '@mui/x-data-grid/utils/domUtils';
@@ -8,17 +8,13 @@ export default function DataTable({
     rows,
     rowIdColumn = 'id',
     loading = false,
-    customStyle = {},
-    filter,
-    pageSize
+    customStyle = {}
 }: {
     columns: GridColDef[];
     rows: any[];
     rowIdColumn?: string;
     loading?: boolean;
     customStyle?: React.CSSProperties
-    filter: GridFilterModel
-    pageSize: number
 }) {
     const getRowId = (row: any) => row[rowIdColumn];
     if (!loading && rows.length === 0) {
@@ -31,11 +27,8 @@ export default function DataTable({
             ) : (
                 <DataGrid
                     initialState={{
-                        filter: {
-                            filterModel: filter
-                        },
                         pagination: {
-                            paginationModel: { pageSize: rows.length >= pageSize ? pageSize : rows.length }
+                            paginationModel: { pageSize: rows.length >= 100 ? 100 : rows.length }
                         } // Set pageSize to display all rows without pagination. there is a limitation of 100
                     }}
                     columns={columns}
@@ -47,7 +40,6 @@ export default function DataTable({
                     columnBuffer={33}
                     hideFooter={rows.length >= 100 ? false : true}
                     style={customStyle} 
-
                 />
             )}
         </div>

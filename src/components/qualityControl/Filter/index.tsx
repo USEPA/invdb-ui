@@ -13,8 +13,14 @@ import TextField from '@mui/material/TextField';
 
 
 export default function QcFilter( props ) {
+    console.log('filterProps', props);
 
-    console.log(props);
+    const [value,setValue] = useState(props.filterValue);
+
+    function resetValue() {
+        setValue(0.00005);
+        props.applyFilter(value);
+    }
 
     return (
         <>
@@ -22,15 +28,21 @@ export default function QcFilter( props ) {
                 <TextField
                     id="filterValue"
                     label="Filter Value"
-                    variant="outlined"
-                    fullWidth
-                    value={props.filterValue}
-                    onChange={(e) => props.setFilterValue(e.target.value)}
+                    variant="standard"
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    size='small'
                 />
             </FormControl>
             <br />
-            <BaseButton size="small" >
+            <BaseButton size="small" onClick={()=> props.applyFilter(value)}>
                 Apply filter
+            </BaseButton>
+            <BaseButton size="small" onClick={()=> props.applyFilter(0)}>
+                Show All
+            </BaseButton>
+            <BaseButton size="small" onClick={()=> resetValue()}>
+                Reset Default
             </BaseButton>
         </>
     );

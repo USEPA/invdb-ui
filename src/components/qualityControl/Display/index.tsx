@@ -15,6 +15,8 @@ import { dateUtil } from '@/utils/dateUtil';
 import { IReportingYear } from '@/models/IReportingYear';
 import { IOnlineReportOutput } from '@/models/IOnlineReportOutput';
 import { IDimQCReportRow } from '@/models/IDimQCReportRow';
+import { Grid, Paper } from '@mui/material';
+import QcFilter from '@/components/qualityControl/Filter';
 
 
 const label = { inputProps: { 'aria-label': 'Select DimReport' } };
@@ -23,8 +25,9 @@ export default function QcDiffReportDisplay(props) {
     const { usecase, year } = useYearUsecase();
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const errorLogDimReport = useRef<IDimReport>();
+    const filterValue = props.filterValue;
 
-    console.log('parent props', props);
+    console.log('parentProp', props);
 
     const yearsListData=useQuery({
         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_YEARS(),
@@ -32,26 +35,14 @@ export default function QcDiffReportDisplay(props) {
     }).data;
     const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
 
-    const filterItem = {
-        field:  'y1',
-        operator: '>',
-        value: 0.05
-     }
-
-    const filter: GridFilterModel= {
-        items: []
-    };
-
     const headers: GridColDef[] = [
         {
             field: 'rowTitle',
             headerName: props.selectedReport.reportRowsHeader,
-            width: 200        
-        },
-        {
-            field: 'rowSubgroup',
-            headerName: props.selectedReport.reportRowsHeader,
-            width: 200        
+            width: 200,
+            hideSortIcons: true,
+            hideable: false,
+            disableColumnMenu: true        
         }
     ];
     yearsList.forEach((reportYear, index) => {
@@ -59,25 +50,36 @@ export default function QcDiffReportDisplay(props) {
             field: 'y'+reportYear.yearId.toString(),
             headerName: reportYear.year,
             width: 120,
+            sortable: false,
+            disableColumnMenu: true,
+            hideable: (((Number.parseInt(reportYear.year)-1990)%15)!=0) && reportYear.year!=(year-2).toFixed(),
             type: "number",
-            renderCell: RenderNumeric
+            renderCell: RenderCellData
         });
     });
 
-    console.log('headers',headers);
+    let displayRows: IDimQCReportRow[] = [];
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_DATA(props.selectedReport.reportId),
         queryFn: () => dimService().getQcReportData(props.selectedReport.reportId)
     });
     const reportRows: IDimQCReportRow[] = data ? data : [];
-    console.log('reportRows', reportRows);
-
+   
     reportRows.forEach((reportRow, index) => {
+        let addRow = true;
         if(reportRow.emissions){
-            reportRow.emissions.forEach(emission => {
-                reportRow['y'+emission.reportOutputYearId.toString()]= parseFloat(emission.reportOutputValue).toExponential(4);
-            });
+            for (let i = 0; i < reportRow.emissions.length; i++ ){
+                if (reportRow.emissions[i].reportOutputValue >= filterValue){
+                    reportRow['y'+reportRow.emissions[i].reportOutputYearId.toString()]= reportRow.emissions[i].reportOutputValue.toExponential(4);
+                } else {
+                    addRow = false;
+                    break;
+                }
+            }
+            if(addRow){
+                displayRows.push(reportRow);
+            }
         }
     });
 
@@ -103,29 +105,35 @@ export default function QcDiffReportDisplay(props) {
                 return <span style={{fontSize:"14px"}}>&nbsp;&nbsp;&nbsp;{value}</span>;
             }
         }
-    }
+    };
 
-    function RenderNumeric(props: GridRenderCellParams<any, any>){
-        console.log('props', props);
+    function RenderCellData(props: GridRenderCellParams<any, any>){
         const {value} = props;
         if(value < 0) {
             return <span style={{color:"red"}}>{value}</span>
         } else {
             return <span>{value}</span>
         }
+    };
+
+    
+
+    const filterDataTable = (rowValues) => {
+        return (
+            <DataTable
+                columns={headers}
+                rows={rowValues}
+                rowIdColumn="reportRowId"
+                loading={isLoading}
+                customStyle={{ maxHeight: '700px', overflowY: 'auto'}}
+            />
+        )
     }
 
     return (
         <>
             <h4>Report Title: {props.selectedReport.reportTitle}</h4>
-            <DataTable
-                columns={headers}
-                rows={reportRows}
-                rowIdColumn="reportRowId"
-                loading={isLoading}
-                filter={filter}
-                pageSize={100}
-            />
+            {filterDataTable(displayRows)}
             {reportRows.length > 0 && (
                 <div
                     style={{
@@ -142,5 +150,7 @@ export default function QcDiffReportDisplay(props) {
                 />
             )}
         </>
-    );
+    ); 
+    
+    
 }

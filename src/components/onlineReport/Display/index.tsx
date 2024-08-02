@@ -6,7 +6,7 @@ import { IDimReport } from '@/models/IDimReport';
 import { dimService } from '@/services/dimService';
 
 import Checkbox from '@mui/material/Checkbox';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { GridColDef, GridFilterModel, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import OnlineReportDownload from '../Download';
@@ -27,6 +27,11 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(year),
         queryFn: () => dimService().getOnlineReportYears(year)
     }).data;
+
+    const filter: GridFilterModel= {
+        items: []
+    };
+    
     const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
 
     const headers: GridColDef[] = [
