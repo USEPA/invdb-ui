@@ -14,12 +14,13 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { dimService } from '@/services/dimService';
 import { useQuery } from '@tanstack/react-query';
 import QcDiffReportDisplay from '@/components/qualityControl/Display';
+import QcFilter from '@/components/qualityControl/Filter';
 
 
 export default function QcDiffReport() {
     const { usecase, year } = useYearUsecase();
     useEffect(() => {
-        document.title = 'InvDB Online Reports';
+        document.title = 'InvDB QC Reports';
     });
 
     const { isLoading, data } = useQuery({
@@ -27,7 +28,9 @@ export default function QcDiffReport() {
         queryFn: () => dimService().getOnlineReportDataAge(usecase.id, year)
     });
     const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
-
+    const defaultFilter = 0.0005;
+    const [filterValue, setFilterValue] = useState<number>(defaultFilter);
+    
     const [selectedReport, setSelectedReport] = useState<IDimReport>({
         reportId: 0,
         reportName: '',
@@ -47,6 +50,12 @@ export default function QcDiffReport() {
                         <QcDiffReportSelect setSelectedReport={setSelectedReport} selectedReport={selectedReport}/> 
                     </Paper>
                 </Grid>
+                <Grid item xs={4} style={{ display: 'flex' }}>
+                    <Paper style={{ flex: 1 }}>
+                        <h4>&nbsp;Table Filter</h4>
+                        <QcFilter setFilterValue={setFilterValue} filterValue={filterValue}/>
+                    </Paper>
+                </Grid>                
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>

@@ -24,6 +24,8 @@ export default function QcDiffReportDisplay(props) {
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const errorLogDimReport = useRef<IDimReport>();
 
+    console.log('parent props', props);
+
     const yearsListData=useQuery({
         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_YEARS(),
         queryFn: () => dimService().getQcReportYears()
@@ -37,15 +39,19 @@ export default function QcDiffReportDisplay(props) {
      }
 
     const filter: GridFilterModel= {
-        items: [filterItem]
+        items: []
     };
 
     const headers: GridColDef[] = [
         {
             field: 'rowTitle',
             headerName: props.selectedReport.reportRowsHeader,
-            width: 200, 
-            renderCell: RenderRowTitle
+            width: 200        
+        },
+        {
+            field: 'rowSubgroup',
+            headerName: props.selectedReport.reportRowsHeader,
+            width: 200        
         }
     ];
     yearsList.forEach((reportYear, index) => {
@@ -118,7 +124,7 @@ export default function QcDiffReportDisplay(props) {
                 rowIdColumn="reportRowId"
                 loading={isLoading}
                 filter={filter}
-                pageSize={10}
+                pageSize={100}
             />
             {reportRows.length > 0 && (
                 <div
