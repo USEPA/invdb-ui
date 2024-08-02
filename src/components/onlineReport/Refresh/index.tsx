@@ -9,11 +9,11 @@ import { CircularProgress, FormControl, InputLabel, MenuItem, Select } from '@mu
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
 
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useStore } from '@/store';
 
 
-export default function RefreshReport( { selectedReport }: { selectedReport: IDimReport } ) {
+export default function RefreshReport( { selectedReport, setSelectedReport }: { selectedReport: IDimReport, setSelectedReport: Dispatch<SetStateAction<IDimReport>> }) {
     const { user } = useAuth();
     const { usecase, year } = useYearUsecase();
     const queryClient = useQueryClient();
@@ -34,7 +34,8 @@ export default function RefreshReport( { selectedReport }: { selectedReport: IDi
             console.log({success});
             if (success == true){
                 alert('Report data for ' + selectedReport.reportTitle + ' updated.');
-                //YODO: update page data - age and table
+                setSelectedReport(selectedReport);
+                //TODO: update page data - age and table
             } else {
                 alert('Error while refreshing data for report: ' + selectedReport.reportTitle);
             }

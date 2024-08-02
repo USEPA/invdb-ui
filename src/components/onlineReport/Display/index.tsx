@@ -34,7 +34,8 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             field: 'rowTitle',
             headerName: selectedReport.reportRowsHeader,
             width: 404, 
-            // resizable: true,
+            resizable: true,
+            sortable: false,
             hideSortIcons:true,
             hideable: false,
             renderCell: RenderRowTitle
@@ -44,7 +45,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         headers.push({
             field: 'y'+reportYear.year,
             headerName: reportYear.year,
-            width: 65, 
+            width: 66, 
             sortable: false,
             disableColumnMenu: true,
             hideable: (((Number.parseInt(reportYear.year)-1990)%15)!=0) && reportYear.year!=(year-2).toFixed(),
@@ -95,18 +96,16 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                 let cellValue;
                 let value = reportRow.emissionsMap[key];
 
-                if (!value){
+                if (!value || value == 0){
                     cellValue = '-';
                 } else {
-                    if (value == 0){
-                        cellValue = '-';
-                    } else if (Math.abs(Math.round(value*100)) < 5){
+                    if (Math.abs(Math.round(value*100)) <= 5){
                         cellValue = '+';
                     } else {
                         cellValue = Math.round(value*10)/10;
                     }
                 
-                    if(cellValue<0){
+                    if(cellValue < 0){
                         cellValue = '(' + Math.abs(cellValue) + ')';
                     }
                 }

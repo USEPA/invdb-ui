@@ -50,7 +50,7 @@ export default function ReportSelect( { selectedReport, setSelectedReport }: { s
                 </Select>
             </FormControl>
             <br />
-            <RefreshReport selectedReport={selectedReport} />
+            <RefreshReport selectedReport={selectedReport} setSelectedReport={setSelectedReport}/>
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />
             )}
