@@ -18,46 +18,102 @@ import { IDimReportRow } from '@/models/IDimReportRow';
 
 const label = { inputProps: { 'aria-label': 'Select DimReport' } };
 
-export default function OnlineReportDisplay(props) {
+export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
     const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
     const errorLogDimReport = useRef<IDimReport>();
 
     const yearsListData=useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(),
-        queryFn: () => dimService().getOnlineReportYears()
+        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(year),
+        queryFn: () => dimService().getOnlineReportYears(year)
     }).data;
     const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
 
     const headers: GridColDef[] = [
         {
             field: 'rowTitle',
-            headerName: props.selectedReport.reportRowsHeader,
-            // minWidth: props.selectedReport.reportRowsHeader.length,
-            // flex: 500
+            headerName: selectedReport.reportRowsHeader,
+            width: 404, 
+            // resizable: true,
+            hideSortIcons:true,
+            hideable: false,
+            renderCell: RenderRowTitle
         }
     ];
     yearsList.forEach((reportYear, index) => {
         headers.push({
-            field: 'y'+reportYear.yearId.toString(),
+            field: 'y'+reportYear.year,
             headerName: reportYear.year,
-            // flex: 500
+            width: 65, 
+            sortable: false,
+            disableColumnMenu: true,
+            hideable: (((Number.parseInt(reportYear.year)-1990)%15)!=0) && reportYear.year!=(year-2).toFixed(),
+            renderCell: RenderCellData
         });
     });
 
+    function RenderRowTitle(props: GridRenderCellParams<any,String>) {
+        const {value, row} = props;
+        if(row.rowTitle === row.rowGroup){
+            return <span style={{fontSize:"16px"}}><strong>{value}</strong></span>;
+        } else {
+            if(row.rowSubgroup.length > 0 ) {
+                if(row.rowSubgroup === row.rowTitle) {
+                    return <span style={{fontSize:"14px"}}><b><i>&nbsp;&nbsp;&nbsp;{value}</i></b></span>;
+                } else {
+                    return <span style={{fontSize:"12px"}}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{value}</span>;
+                }
+            } else {
+                return <span style={{fontSize:"14px"}}>&nbsp;&nbsp;&nbsp;{value}</span>;
+            }
+        }
+    }
+
+    function RenderCellData(props: GridRenderCellParams<any,String>) {
+        const {value, row} = props;
+        if(row.rowTitle === row.rowGroup){
+            return <span><strong>{value}</strong></span>;
+        } 
+        
+        if(row.rowSubgroup.length > 0 ) {
+            if(row.rowSubgroup != row.rowTitle) {
+                return <span>{value}</span>;
+            } else {
+                return <span><strong><i>{value}</i></strong></span>;
+            }
+        } 
+    }
+
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_DATA(props.selectedReport.reportId),
-        queryFn: () => dimService().getOnlineReportData(props.selectedReport.reportId)
+        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_DATA(selectedReport.reportId),
+        queryFn: () => dimService().getOnlineReportData(selectedReport.reportId)
     });
     const reportRows: IDimReportRow[] = data ? data : [];
     reportRows.forEach((reportRow, index) => {
-        if(reportRow.emissions){
-            reportRow.emissions.forEach(emission => {
-                reportRow['y'+emission.reportOutputYearId.toString()]= emission.reportOutputValue
-            });
+        if(reportRow.emissionsMap){
+            for (var key in reportRow.emissionsMap){
+                let cellValue;
+                let value = reportRow.emissionsMap[key];
+
+                if (!value){
+                    cellValue = '-';
+                } else {
+                    if (value == 0){
+                        cellValue = '-';
+                    } else if (Math.abs(Math.round(value*100)) < 5){
+                        cellValue = '+';
+                    } else {
+                        cellValue = Math.round(value*10)/10;
+                    }
+                
+                    if(cellValue<0){
+                        cellValue = '(' + Math.abs(cellValue) + ')';
+                    }
+                }
+                reportRow['y'+key] = cellValue;
+            }
         }
     });
-    // console.log(reportRows);
 
     const handleViewError = (DimReport: IDimReport) => {
         errorLogDimReport.current = DimReport;
@@ -66,21 +122,14 @@ export default function OnlineReportDisplay(props) {
 
     return (
         <>
-            <h4>Report Title: {props.selectedReport.reportTitle}</h4>
-            <DataTable
+            <h4 style={{margin: '5px'}}>Report Title: {selectedReport.reportTitle}</h4>
+            <DataTable 
                 columns={headers}
                 rows={reportRows}
                 rowIdColumn="reportRowId"
                 loading={isLoading}
+                customStyle={{ maxHeight: '700px', overflowY: 'auto'}}
             />
-            {reportRows.length > 0 && (
-                <div
-                    style={{
-                        padding: '10px'
-                    }}
-                >
-                </div>
-            )}
             {isErrorDialogOpen && errorLogDimReport.current && (
                 <OnlineReportErrorLog
                     report={errorLogDimReport.current}

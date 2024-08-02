@@ -1,4 +1,6 @@
 export enum ExportFormat {
     Excel = 'Excel',
-    Json = 'Json'
+    Json = 'Json',
+    Csv = 'Csv',
+    Pdf = 'Pdf'
 }

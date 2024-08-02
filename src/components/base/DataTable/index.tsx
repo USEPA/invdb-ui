@@ -1,12 +1,14 @@
 import { DataGrid, GridColDef, GridFilterModel } from '@mui/x-data-grid';
 import CircularProgress from '@mui/material/CircularProgress';
 import './styles.scss';
+import { isOverflown } from '@mui/x-data-grid/utils/domUtils';
 
 export default function DataTable({
     columns,
     rows,
     rowIdColumn = 'id',
     loading = false,
+    customStyle = {},
     filter,
     pageSize
 }: {
@@ -14,6 +16,7 @@ export default function DataTable({
     rows: any[];
     rowIdColumn?: string;
     loading?: boolean;
+    customStyle?: React.CSSProperties
     filter: GridFilterModel
     pageSize: number
 }) {
@@ -22,7 +25,7 @@ export default function DataTable({
         return <div>No data available</div>;
     }
     return (
-        <div style={{ width: '100%', overflowX: 'scroll' }}>
+        <div style={{ width: '100%'}}>
             {loading ? (
                 <CircularProgress />
             ) : (
@@ -38,10 +41,12 @@ export default function DataTable({
                     columns={columns}
                     rows={rows}
                     getRowId={getRowId}
-                    pageSizeOptions={[100]}
+                    pageSizeOptions={[15, 45, 100]}
+                    // sx={scroll}
                     density="compact"
+                    columnBuffer={33}
                     hideFooter={rows.length >= 100 ? false : true}
-                    autoHeight // Enable auto height mode if needed
+                    style={customStyle} 
 
                 />
             )}

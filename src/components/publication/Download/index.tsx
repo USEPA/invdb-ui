@@ -10,10 +10,39 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
     const queryFunction = (fileIds: number[]) =>
         publicationService().download(fileIds, selectedOption);
     const [selectedOption, setSelectedOption] = useState(ExportFormat.Excel);
+    const [downloadDisabled, setDownloadDisabled] = useState(false);
+    const [title, setTitle] = useState('Download Report');
+
+    function selectDownloadOption(exportFormat: ExportFormat){
+        setSelectedOption(exportFormat);
+        setTitle('Download ' + exportFormat + ' Report');
+
+        switch(exportFormat){
+            case ExportFormat.Csv: 
+                setDownloadDisabled(true);
+                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                break;
+            case ExportFormat.Excel:
+                setDownloadDisabled(false);
+                setTitle('Download ' + exportFormat + ' Report');
+                break;
+            case ExportFormat.Json:
+                setDownloadDisabled(false);
+                setTitle('Download ' + exportFormat + ' Report');
+                break;
+            case ExportFormat.Pdf:
+                setDownloadDisabled(true);
+                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                break;
+            default:
+                setDownloadDisabled(true);
+                setTitle('Select download type');
+        }
+    }
     return (
         <>
             <Grid container>
-                <Grid item xs={9} lg={10}></Grid>
+                <Grid item xs={10} lg={10}></Grid>
                 <Grid item xs={1}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
                         {Object.entries(ExportFormat).map(([key, value], index) => (
@@ -21,18 +50,20 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
                                 value={key}
                                 key={index}
                                 aria-label={key + ''}
-                                onClick={() => setSelectedOption(ExportFormat[key])}
+                                onClick={() => selectDownloadOption(ExportFormat[key])}
                             >
                                 {value}
                             </MenuItem>
                         ))}
                     </Select>
                 </Grid>
-                <Grid item xs={2} lg={1}>
+                <Grid item xs={1} >
                     <FileDownload
                         fileIds={ids}
                         queryKeyName="pubDownloads"
                         queryFunction={queryFunction}
+                        disabled={downloadDisabled}
+                        title={title}
                     />
                 </Grid>
             </Grid>
