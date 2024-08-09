@@ -1,7 +1,6 @@
 import { Box, Card, CardContent, CircularProgress, Grid, Paper } from '@mui/material';
 // import OnlineReportDisplay from '@/components/onlineReport/Display';
 import { useEffect, useRef } from 'react';
-import QcDiffReportSelect from '@/components/qualityControl/Select';
 import React, {useState} from 'react';
 import {render} from "react-dom";
 import { CellChange, ChevronCell, Id, ReactGrid, Row } from '@silevis/reactgrid';
@@ -15,6 +14,7 @@ import { dimService } from '@/services/dimService';
 import { useQuery } from '@tanstack/react-query';
 import QcDiffReportDisplay from '@/components/qualityControl/Display';
 import QcFilter from '@/components/qualityControl/Filter';
+import QcRefreshReport from '@/components/qualityControl/Refresh';
 
 
 
@@ -31,12 +31,12 @@ export default function QcDiffReport() {
     const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
     
     const [selectedReport, setSelectedReport] = useState<IDimReport>({
-        reportId: 1,
-        reportName: 'Table 2-1',
-        reportTitle: 'Table 2-1',
-        reportRowsHeader: 'Gas/Source',
+        reportId: 0,
+        reportName: '',
+        reportTitle: '',
+        reportRowsHeader: '',
         reportExecDate: '',
-        reportingYear: 2024,
+        reportingYear: 0,
         reportLastGenerated: ''
     });
 
@@ -44,21 +44,22 @@ export default function QcDiffReport() {
 
     function applyFilter(value) {
         setFilterValue(value);
-    }
+    };
     
     function showAll(){
         setFilterValue(0);
-    }
-    
+    };
+
+   
     return (
         <>
             <Grid container spacing={2}>
-                {/* <Grid item xs={4} style={{ display: 'flex' }}>
+                <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
-                        <h4>&nbsp;Select Reports</h4>
-                        <QcDiffReportSelect setSelectedReport={setSelectedReport} selectedReport={selectedReport}/> 
+                        <h4>&nbsp;Refresh Report</h4>
+                        <QcRefreshReport /> 
                     </Paper>
-                </Grid> */}
+                </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Table Filter</h4>

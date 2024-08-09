@@ -27,7 +27,7 @@ export default function QcDiffReportDisplay(props) {
     const errorLogDimReport = useRef<IDimReport>();
     const filterValue = props.filterValue;
 
-    console.log('parentProp', props);
+    console.log('year', year);
 
     const yearsListData=useQuery({
         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_YEARS(),
@@ -41,22 +41,26 @@ export default function QcDiffReportDisplay(props) {
             headerName: props.selectedReport.reportRowsHeader,
             width: 200,
             hideSortIcons: true,
-            hideable: false,
-            disableColumnMenu: true        
+            sortable: false,
+            hideable: false       
         }
     ];
     yearsList.forEach((reportYear, index) => {
-        headers.push({
-            field: 'y'+reportYear.yearId.toString(),
-            headerName: reportYear.year,
-            width: 120,
-            sortable: false,
-            disableColumnMenu: true,
-            hideable: (((Number.parseInt(reportYear.year)-1990)%15)!=0) && reportYear.year!=(year-2).toFixed(),
-            type: "number",
-            renderCell: RenderCellData
-        });
+        if(reportYear.year <= (year-2).toFixed()){
+            headers.push({
+                field: 'y'+reportYear.yearId.toString(),
+                headerName: reportYear.year,
+                width: 120,
+                sortable: false,
+                disableColumnMenu: true,
+                hideable: (((Number.parseInt(reportYear.year)-1990)%15)!=0) && reportYear.year!=(year-2).toFixed(),
+                type: "number",
+                renderCell: RenderCellData
+            });
+        }
     });
+
+    console.log('headers', headers);
 
     let displayRows: IDimQCReportRow[] = [];
 

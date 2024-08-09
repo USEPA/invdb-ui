@@ -46,7 +46,7 @@ export const QUERY_KEY = {
     DIM_QC_COMP_REPORTS_LIST: (usecaseId: number, year: number) => ['dimReports', usecaseId, year],
     DIM_QC_COMP_REPORTS_DATA_AGE: (usecaseId: number, year: number) => ['onlineReportsDataAge', usecaseId, year],
 
-    DIM_QC_COMP_REPORT_GENERATE: (reportId: number) => ['reportId', reportId],
+    DIM_QC_COMP_REPORT_REFRESH: (reportId: number, reportType: number, userId: number) => ['generateQcReport', reportId, reportType, userId],
     DIM_QC_COMP_REPORT_DATA: (reportId: number) => ['reportId', reportId],
 
     DIM_QC_COMP_REPORT_YEARS: () => []

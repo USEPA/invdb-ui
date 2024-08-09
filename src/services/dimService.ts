@@ -74,9 +74,11 @@ export function dimService() {
     const getQcReportYears = async () => {
         return httpService.getJSON('/dim/qcReportsYears');
     };
-    const getGenerateQcReport = async (reportId: number) => {
+    const getRefreshQcReport = async (reportId: number, reportType: number, userId: number) => {
         return httpService.getJSON('/dim/generateQcReport', {
-            reportId: reportId
+            reportId: reportId,
+            reportType: reportType,
+            userId: userId
         });
     };
     const getQcReportData = async (reportId: number) => {
@@ -98,7 +100,7 @@ export function dimService() {
         getOnlineReportData,
         download,
         getQcReports,
-        getGenerateQcReport,
+        getRefreshQcReport,
         getQcReportYears,
         getQcReportDataAge,
         getQcReportData,

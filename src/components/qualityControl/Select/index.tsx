@@ -24,19 +24,19 @@ export default function QcDiffReportSelect( props ) {
     if (isLoading) return <>Loading...</>;
     const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
     const handleClick = () => {
-        if (props.selectedReport) {
-            setDisabled(true);
-            const genreateQuery = useQuery({
-                queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_GENERATE(props.selectedReport.reportId),
-                queryFn: () => dimService().getGenerateQcReport(props.selectedReport.reportId)
-            });
-            const success = genreateQuery.data; //should be 'success' or 'fail'
-            console.log("poertGen call: "+success);
-            //update page data - age and table
-            setDisabled(false);
-        } else {
-            alert('Select Report Type');
-        }
+        // if (props.selectedReport) {
+        //     setDisabled(true);
+        //     const genreateQuery = useQuery({
+        //         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_GENERATE(props.selectedReport.reportId),
+        //         queryFn: () => dimService().getGenerateQcReport(props.selectedReport.reportId)
+        //     });
+        //     const success = genreateQuery.data; //should be 'success' or 'fail'
+        //     console.log("poertGen call: "+success);
+        //     //update page data - age and table
+        //     setDisabled(false);
+        // } else {
+        //     alert('Select Report Type');
+        // }
     };
     return (
         <>
