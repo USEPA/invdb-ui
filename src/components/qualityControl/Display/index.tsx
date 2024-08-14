@@ -3,7 +3,7 @@ import DataTable from '@/components/base/DataTable';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
-import { dimService } from '@/services/dimService';
+import { qcReportService } from '@/services/qcReportService';
 
 import Checkbox from '@mui/material/Checkbox';
 import { GridColDef, GridRenderCellParams, GridFilterModel } from '@mui/x-data-grid';
@@ -31,7 +31,7 @@ export default function QcDiffReportDisplay(props) {
 
     const yearsListData=useQuery({
         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_YEARS(),
-        queryFn: () => dimService().getQcReportYears()
+        queryFn: () => qcReportService().getQcReportYears()
     }).data;
     const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
 
@@ -66,7 +66,7 @@ export default function QcDiffReportDisplay(props) {
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_DATA(props.selectedReport.reportId),
-        queryFn: () => dimService().getQcReportData(props.selectedReport.reportId)
+        queryFn: () => qcReportService().getQcReportData(props.selectedReport.reportId)
     });
     const reportRows: IDimQCReportRow[] = data ? data : [];
    

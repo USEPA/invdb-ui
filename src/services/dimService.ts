@@ -59,33 +59,7 @@ export function dimService() {
         });
     };
 
-    const getQcReports = async (layerId: number, reportingYear: number) => {
-        return httpService.getJSON('/dim/qcReports', {
-            layer: layerId,
-            year: reportingYear
-        });
-    };
-    const getQcReportDataAge = async (layerId: number, reportingYear: number) => {
-        return httpService.getJSON('/dim/qcReportsDataAge', {
-            layer: layerId,
-            year: reportingYear
-        });
-    };
-    const getQcReportYears = async () => {
-        return httpService.getJSON('/dim/qcReportsYears');
-    };
-    const getRefreshQcReport = async (reportId: number, reportType: number, userId: number) => {
-        return httpService.getJSON('/dim/generateQcReport', {
-            reportId: reportId,
-            reportType: reportType,
-            userId: userId
-        });
-    };
-    const getQcReportData = async (reportId: number) => {
-        return httpService.getJSON('/dim/qcReportData', {
-            reportId: reportId
-        });
-    };
+   
 
     return {
         getAllUsecases,
@@ -99,10 +73,6 @@ export function dimService() {
         getOnlineReportDataAge,
         getOnlineReportData,
         download,
-        getQcReports,
-        getRefreshQcReport,
-        getQcReportYears,
-        getQcReportDataAge,
-        getQcReportData,
+
     };
 }

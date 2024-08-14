@@ -49,6 +49,34 @@ export function qcReportService() {
         });
     };
 
+    const getQcReports = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/reports/qcReports', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+    const getQcReportDataAge = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/reports/qcReportsDataAge', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+    const getQcReportYears = async () => {
+        return httpService.getJSON('/reports/qcReportsYears');
+    };
+    const getRefreshQcReport = async (reportId: number, reportType: number, userId: number) => {
+        return httpService.getJSON('/reports/refreshQcReport', {
+            reportId: reportId,
+            reportType: reportType,
+            userId: userId
+        });
+    };
+    const getQcReportData = async (reportId: number) => {
+        return httpService.getJSON('/reports/qcReportData', {
+            reportId: reportId
+        });
+    };
+
     return {
         getReports,
         createReports,
@@ -56,6 +84,11 @@ export function qcReportService() {
         getErrorLogs,
         processReports,
         createFromExcel,
-        deleteReports
+        deleteReports,
+        getQcReports,
+        getRefreshQcReport,
+        getQcReportYears,
+        getQcReportDataAge,
+        getQcReportData,
     };
 }
