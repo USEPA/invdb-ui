@@ -9,49 +9,101 @@ import { CircularProgress, FormControl, InputLabel, MenuItem, Select } from '@mu
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
 
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useRef, useState } from 'react';
 import { useStore } from '@/store';
+import OnlineReportErrorLog from '../ErrorLog';
 
-
-export default function RefreshReport( { selectedReport, setSelectedReport }: { selectedReport: IDimReport, setSelectedReport: Dispatch<SetStateAction<IDimReport>> }) {
-    const { user } = useAuth();
-    const { usecase, year } = useYearUsecase();
-    const queryClient = useQueryClient();
-    const [isDisabled, setDisabled] = useState(false);
-    const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
-
-
-    const generateQuery = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_REFRESH(selectedReport.reportId, user?user.userId:0),
-        queryFn: () => dimService().getRefreshOnlineReport(selectedReport.reportId, user?user.userId:0 )
-    });
+export default function RefreshReport({
+    selectedReport,
+    setSelectedReport
+}: {
+    selectedReport: IDimReport;
+    setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
+}) {
+    const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
+    const errorLogDimReport = useRef<IDimReport>();
     
+    const queryClient = useQueryClient();
+    const { user } = useAuth();
+    var [isDisabled, setIsDisabled] = useState(false);
+    if (!selectedReport.refreshStatus) {
+        selectedReport.refreshStatus = 'New';
+    } else {
+        isDisabled = selectedReport.refreshStatus.toLowerCase() === 'processing';
+    }
+
+    const refreshReport = useMutation({
+        mutationFn: async () => {
+            const resp = await dimService().getRefreshOnlineReport(selectedReport.reportId, user ? user.userId : 0);
+            setIsDisabled(false);
+            return resp;
+        },
+        onError: (error) => {
+            console.log(error);
+            setIsDisabled(false);
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.DIM_ONLINE_REPORT_REFRESH(
+                    selectedReport.reportId,
+                    user ? user.userId : 0
+                )
+            });
+        }
+    });
+
     const handleClick = () => {
+        isDisabled = true;
+        refreshReport.mutate();
+        console.log(refreshReport.variables);
+
+        // setSelectedReport(refreshReport.data);
+        console.log(selectedReport);
         if (selectedReport) {
-            setDisabled(true);
-            const success = generateQuery.data; //should be 'success' or 'fail'
-            console.log({success});
-            if (success == true){
+            if (selectedReport.refreshStatus.toLowerCase() != 'error') {
                 alert('Report data for ' + selectedReport.reportTitle + ' updated.');
-                setSelectedReport(selectedReport);
-                //TODO: update page data - age and table
+                //TODO: update/refresh page data - age and table
             } else {
-                alert('Error while refreshing data for report: ' + selectedReport.reportTitle);
+                handleViewError(selectedReport);
+                alert('Error refreshing data for report: ' + selectedReport.reportTitle);
             }
-            setDisabled(false);
+            setIsDisabled(isDisabled && selectedReport.refreshStatus.toLowerCase() === 'processing');
         } else {
-            alert('Select Report Type');
+            alert('Select Report');
         }
     };
+
+    const handleViewError = (DimReport: IDimReport) => {
+        errorLogDimReport.current = DimReport;
+        setErrorDialogOpen(true);
+    };
+
     return (
         <>
-            {selectedReport.reportId != 0 && <BaseButton style={{float:'right'}} size="small" disabled={isDisabled} onClick={handleClick}>
-                Refresh Report 
-                {isDisabled && <CircularProgress size={24} color="inherit" />}
-                &nbsp;
-            </BaseButton>
-            }
+            {selectedReport.reportId != 0 && (
+                <BaseButton
+                    style={{ float: 'right' }}
+                    size="small"
+                    disabled={isDisabled}
+                    onClick={handleClick}
+                >
+                    {!isDisabled && <span>Refresh Report</span>}
+                    {isDisabled && (
+                        <span>
+                            Processing...
+                            <CircularProgress size={24} color="inherit" />
+                        </span>
+                    )}
+                    &nbsp;
+                </BaseButton>
+            )}
+            {isErrorDialogOpen && errorLogDimReport.current && (
+                <OnlineReportErrorLog
+                    report={errorLogDimReport.current}
+                    open={isErrorDialogOpen}
+                    onClose={() => setErrorDialogOpen(false)}
+                />
+            )}
         </>
     );
 }

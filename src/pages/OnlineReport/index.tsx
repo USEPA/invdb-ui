@@ -52,8 +52,17 @@ export default function OnlineReport() {
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Age of Data</h4>
-                        <p><b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
-                        <p><b>Report Generated:&nbsp;</b> {selectedReport.reportRefreshDate.substring(0, selectedReport.reportRefreshDate.lastIndexOf('.'))}   &nbsp;&nbsp;&nbsp; Refresh Status: {selectedReport.refreshStatus}</p>
+                        {selectedReport.reportId != 0 &&
+                            <span>
+                            <p><b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
+                            <p><b>Report Generated:&nbsp;</b> {selectedReport.reportRefreshDate.substring(0, selectedReport.reportRefreshDate.lastIndexOf('.')).replace("T", " ")}   &nbsp;&nbsp;&nbsp;<b> Refresh Status: </b>{selectedReport.refreshStatus}</p>
+                            </span>
+                        }
+                        {selectedReport.reportId == 0 &&
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Select a Report
+                            </p>
+                        }
                     </Paper>
                 </Grid>
                 <Grid item xs={2} lg={4} style={{ display: 'flex' }}> 

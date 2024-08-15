@@ -20,8 +20,6 @@ const label = { inputProps: { 'aria-label': 'Select DimReport' } };
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
-    const [isErrorDialogOpen, setErrorDialogOpen] = useState(false);
-    const errorLogDimReport = useRef<IDimReport>();
 
     const yearsListData=useQuery({
         queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(year),
@@ -34,7 +32,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             field: 'rowTitle',
             headerName: selectedReport.reportRowsHeader,
             width: 404, 
-            resizable: true,
+            // resizable: true, //requires pro version
             sortable: false,
             hideSortIcons:true,
             hideable: false,
@@ -55,34 +53,51 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
 
     function RenderRowTitle(props: GridRenderCellParams<any,String>) {
         const {value, row} = props;
-        if(row.rowTitle === row.rowGroup){
-            return <span style={{fontSize:"16px"}}><strong>{value}</strong></span>;
+        if(!row.rowGroup || row.rowTitle === row.rowGroup){
+            return <span title={row.rowTitle} style={{fontSize:"16px"}}><strong>{value}</strong></span>;
         } else {
             if(row.rowSubgroup.length > 0 ) {
                 if(row.rowSubgroup === row.rowTitle) {
-                    return <span style={{fontSize:"14px"}}><b><i>&nbsp;&nbsp;&nbsp;{value}</i></b></span>;
+                    return <span title={row.rowTitle} style={{fontSize:"14px"}}><b><i>&nbsp;&nbsp;&nbsp;{value}</i></b></span>;
                 } else {
-                    return <span style={{fontSize:"12px"}}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{value}</span>;
+                    return <span title={row.rowTitle} style={{fontSize:"12px"}}>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{value}</span>;
                 }
             } else {
-                return <span style={{fontSize:"14px"}}>&nbsp;&nbsp;&nbsp;{value}</span>;
+                return <span title={row.rowTitle} style={{fontSize:"14px"}}>&nbsp;&nbsp;&nbsp;{value}</span>;
             }
         }
     }
 
     function RenderCellData(props: GridRenderCellParams<any,String>) {
         const {value, row} = props;
-        if(row.rowTitle === row.rowGroup){
-            return <span><strong>{value}</strong></span>;
-        } 
-        
-        if(row.rowSubgroup.length > 0 ) {
-            if(row.rowSubgroup != row.rowTitle) {
-                return <span>{value}</span>;
+        let stringValue = value?.toString();
+        if(!row.rowGroup || row.rowTitle === row.rowGroup){
+            if (stringValue && stringValue?.includes('+')){
+                return <span title={stringValue.substring(1,stringValue.length)}><strong>+</strong></span>;
             } else {
-                return <span><strong><i>{value}</i></strong></span>;
+                return <span title={stringValue}><strong>{stringValue}</strong></span>;
             }
-        } 
+        } else if(row.rowSubgroup.length > 0 ) {
+            if(row.rowSubgroup === row.rowTitle) {
+                if (stringValue && stringValue?.includes('+')){
+                    return <span title={stringValue.substring(1,stringValue.length)}><strong><i>+</i></strong></span>;
+                } else {
+                    return <span title={stringValue}><strong><i>{stringValue}</i></strong></span>;
+                }
+            } else {
+                if (stringValue && stringValue?.includes('+')){
+                    return <span title={stringValue.substring(1,stringValue.length)}>+</span>;
+                } else {
+                    return <span title={stringValue}>{stringValue}</span>;
+                }            
+            }
+        } else {
+            if (stringValue && stringValue?.includes('+')){
+                return <span title={stringValue.substring(1,stringValue.length)}>+</span>;
+            } else {
+                return <span title={stringValue}>{stringValue}</span>;
+            }
+        }
     }
 
     const { isLoading, data } = useQuery({
@@ -100,7 +115,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                     cellValue = '-';
                 } else {
                     if (Math.abs(Math.round(value*100)) <= 5){
-                        cellValue = '+';
+                        cellValue = '+'+value;
                     } else {
                         cellValue = Math.round(value*10)/10;
                     }
@@ -114,11 +129,6 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         }
     });
 
-    const handleViewError = (DimReport: IDimReport) => {
-        errorLogDimReport.current = DimReport;
-        setErrorDialogOpen(true);
-    };
-
     return (
         <>
             <h4 style={{margin: '5px'}}>Report Title: {selectedReport.reportTitle}</h4>
@@ -129,13 +139,6 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                 loading={isLoading}
                 customStyle={{ maxHeight: '700px', overflowY: 'auto'}}
             />
-            {isErrorDialogOpen && errorLogDimReport.current && (
-                <OnlineReportErrorLog
-                    report={errorLogDimReport.current}
-                    open={isErrorDialogOpen}
-                    onClose={() => setErrorDialogOpen(false)}
-                />
-            )}
         </>
     );
 }

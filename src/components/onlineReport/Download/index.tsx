@@ -38,7 +38,7 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
         }
     }
     return (
-        <p>
+        <>
             <Grid container>
                 <Grid item xs={3}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
@@ -66,6 +66,6 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
                     />
                 </Grid>
             </Grid>
-        </p>
+        </>
     );
 }
