@@ -28,12 +28,12 @@ export default function QcRefreshReport( { selectedReport }: { selectedReport: I
             setDisabled(true);
             const success = generateQuery.data; //should be 'success' or 'fail'
             console.log({success});
-            // if (success == true){
-            //     alert('Report data for ' + selectedReport.reportTitle + ' updated.');
-            //     //YODO: update page data - age and table
-            // } else {
-            //     alert('Error while refreshing data for report: ' + selectedReport.reportTitle);
-            // }
+            if (success == 'success'){
+                alert('Report data for ' + selectedReport.reportTitle + ' updated.');
+                //YODO: update page data - age and table
+            } else {
+                alert('Error while refreshing data for report: ' + selectedReport.reportTitle);
+            }
             setDisabled(false);
         } else {
             alert('Select Report Type');
