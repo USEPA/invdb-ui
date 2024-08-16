@@ -77,6 +77,13 @@ export function qcReportService() {
         });
     };
 
+    const qcDownload = async (dimReportId: number, format: string) => {
+        return httpService.getBLOB('/reports/qcdownload', {
+            dimReportId: dimReportId,
+            format: format
+        });
+    };
+
     return {
         getReports,
         createReports,
@@ -90,5 +97,6 @@ export function qcReportService() {
         getQcReportYears,
         getQcReportDataAge,
         getQcReportData,
+        qcDownload
     };
 }

@@ -4,14 +4,42 @@ import { Grid, MenuItem } from '@mui/material';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
 import './styles.scss';
-import { dimService } from '@/services/dimService';
+import { qcReportService } from '@/services/qcReportService';
+import { IDimReport } from '@/models/IDimReport';
 
-export default function QcDiffReportDownload({ dimReportId }: { dimReportId: number }) {
+export default function QcDiffReportDownload({ selectedReport }: { selectedReport: IDimReport }) {
     const queryFunction = (fileIds: number [] ) =>
-        dimService().download(fileIds?.[0], selectedOption);
-    const [selectedOption, setSelectedOption] = useState(ExportFormat.Excel);
+        qcReportService().qcDownload(fileIds?.[0], selectedOption);
+    const [selectedOption, setSelectedOption] = useState(ExportFormat.Json);
+    const [downloadDisabled, setDownloadDisabled] = useState(false);
+    const [title, setTitle] = useState('Download Report File');
+
+    function selectDownloadOption(exportFormat: ExportFormat){
+        setSelectedOption(exportFormat);
+        setTitle('Download ' + exportFormat + ' report file.');
+
+        switch(exportFormat){
+            case ExportFormat.Csv: 
+                setDownloadDisabled(false);
+                break;
+            case ExportFormat.Excel:
+                setDownloadDisabled(true);
+                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                break;
+            case ExportFormat.Json:
+                setDownloadDisabled(false);
+                break;
+            case ExportFormat.Pdf:
+                setDownloadDisabled(true);
+                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                break;
+            default:
+                setDownloadDisabled(true);
+                setTitle('Select download type');
+        }
+    }
     return (
-        <>
+        <p>
             <Grid container>
                 <Grid item xs={3}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
@@ -20,21 +48,25 @@ export default function QcDiffReportDownload({ dimReportId }: { dimReportId: num
                                 value={key}
                                 key={index}
                                 aria-label={key + ''}
-                                onClick={() => setSelectedOption(ExportFormat[key])}
+                                onClick={() => selectDownloadOption(ExportFormat[key])}
                             >
                                 {value}
                             </MenuItem>
                         ))}
                     </Select>
                 </Grid>
-                <Grid item xs={2} lg={1}>
+                <Grid item xs={2} lg={6}>
                     <FileDownload
-                        fileIds={[dimReportId]}
-                        queryKeyName="qcDiffReportDownload"
+                        fileIds={selectedReport.reportId!=0?[selectedReport.reportId]:[]}
+                        errorMessage='Please select the report you wish to download.'
+                        queryKeyName='dimReportDownload'
+                        filename={'EmissionsReport_'+selectedReport.reportName}
                         queryFunction={queryFunction}
+                        disabled={downloadDisabled}
+                        title={title}
                     />
                 </Grid>
             </Grid>
-        </>
+        </p>
     );
 }

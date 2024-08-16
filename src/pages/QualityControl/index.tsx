@@ -15,6 +15,7 @@ import { useQuery } from '@tanstack/react-query';
 import QcDiffReportDisplay from '@/components/qualityControl/Display';
 import QcFilter from '@/components/qualityControl/Filter';
 import QcRefreshReport from '@/components/qualityControl/Refresh';
+import QcDiffReportSelect from '@/components/qualityControl/Select';
 
 
 
@@ -54,10 +55,10 @@ export default function QcDiffReport() {
     return (
         <>
             <Grid container spacing={2}>
-                <Grid item xs={4} style={{ display: 'flex' }}>
+            <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
-                        <h4>&nbsp;Refresh Report</h4>
-                        <QcRefreshReport /> 
+                        <h4>&nbsp;Select Reports</h4>
+                        <QcDiffReportSelect selectedReport={selectedReport} setSelectedReport={setSelectedReport} /> 
                     </Paper>
                 </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
@@ -69,7 +70,7 @@ export default function QcDiffReport() {
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
-                        <QcDiffReportDownload dimReportId={selectedReport.reportId} />
+                        <QcDiffReportDownload selectedReport={selectedReport} />
                     </Paper>
                 </Grid>
                 <Grid item xs={12}>
