@@ -20,10 +20,7 @@ export default function ReportSelect({
     selectedReport: IDimReport;
     setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
 }) {
-    const { user } = useAuth();
     const { usecase, year } = useYearUsecase();
-    const queryClient = useQueryClient();
-    const [isDisabled, setDisabled] = useState(false);
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
 
@@ -43,7 +40,7 @@ export default function ReportSelect({
         reportingYear: 0,
         reportLastGenerated: ''
     };
-    
+
     if (isLoading) return <>Loading...</>;
 
     return (

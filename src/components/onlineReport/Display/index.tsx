@@ -21,7 +21,7 @@ const label = { inputProps: { 'aria-label': 'Select DimReport' } };
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
 
-    const yearsListData=useQuery({
+    const yearsListData = useQuery({
         queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(year),
         queryFn: () => dimService().getOnlineReportYears(year)
     }).data;

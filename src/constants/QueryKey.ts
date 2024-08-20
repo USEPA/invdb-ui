@@ -41,6 +41,8 @@ export const QUERY_KEY = {
     DIM_ONLINE_REPORT_REFRESH: (reportId: number, userId: number) => ['reportId', reportId, userId],
     DIM_ONLINE_REPORT_DATA: (reportId: number) => ['reportId', reportId],
 
-    DIM_ONLINE_REPORT_YEARS: (year: number) => []
+    DIM_ONLINE_REPORT_YEARS: (year: number) => ['year', year],
+
+    DIM_ONLINE_REPORT_BY_ID: (reportId: number) => ['reportId', reportId]
 
 };

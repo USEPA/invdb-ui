@@ -59,6 +59,18 @@ export function dimService() {
         });
     };
 
+    const getOnlineReportStatus = async (reportId: number) => {
+        return httpService.getJSON('/dim/getReportStatus', {
+            reportId: reportId
+        });
+    };
+
+    const getOnlineReportById = async (reportId: number) => {
+        return httpService.getJSON('/dim/getReportById', {
+            reportId: reportId
+        });
+    };
+
     return {
         getAllUsecases,
         getAllPubYears,
@@ -70,6 +82,8 @@ export function dimService() {
         getOnlineReportYears,
         getOnlineReportDataAge,
         getOnlineReportData,
+        getOnlineReportStatus,
+        getOnlineReportById,
         download
     };
 }
