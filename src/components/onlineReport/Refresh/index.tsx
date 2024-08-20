@@ -78,6 +78,7 @@ export default function RefreshReport({
     const handleClick = () => {
         if (selectedReport) {
             selectedReport.refreshStatus = 'Processing...';
+            setSelectedReport(selectedReport);
             refreshReport.mutateAsync();
         } else {
             alert('Select Report');

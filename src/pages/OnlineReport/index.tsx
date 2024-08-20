@@ -59,7 +59,7 @@ export default function OnlineReport() {
                 </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
-                        <AgeOfData selectedReport={selectedReport} /> 
+                        <AgeOfData selectedReport={selectedReport} refreshStatus={selectedReport.refreshStatus} /> 
                     </Paper>
                 </Grid>
                 <Grid item xs={2} lg={4} style={{ display: 'flex' }}> 
