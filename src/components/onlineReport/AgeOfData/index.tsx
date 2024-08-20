@@ -5,9 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useEffect, useState } from 'react';
 
-export default function AgeOfData({ selectedReport, refreshStatus }: { selectedReport: IDimReport, refreshStatus: string }) {
+export default function AgeOfData({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
-    const [rptRefreshStatus, setRptRefreshStatus] = useState(selectedReport.refreshStatus);
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_DATA_AGE(usecase.id, year),
@@ -15,18 +14,14 @@ export default function AgeOfData({ selectedReport, refreshStatus }: { selectedR
     });
     const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
 
-    useEffect(() => {
-        setRptRefreshStatus(selectedReport.refreshStatus);
-    }, [selectedReport, selectedReport.refreshStatus, refreshStatus, isLoading, data]);
-
     return (
         <>
             <h4>&nbsp;Age of Data</h4>
             {selectedReport.reportId != 0 &&
                 <span>
-                <p><b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
-                <p><b>Report Generated:&nbsp;</b> {selectedReport.reportRefreshDate.substring(0, selectedReport.reportRefreshDate.lastIndexOf('.')).replace("T", " ")}
-                   &nbsp;&nbsp;&nbsp;<b> Refresh Status: </b>{rptRefreshStatus}</p>
+                <p>&nbsp;<b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
+                <p>&nbsp;<b>Report Generated:&nbsp;</b> {selectedReport.reportRefreshDate.substring(0, selectedReport.reportRefreshDate.lastIndexOf('.')).replace("T", " ")}
+                   </p>
                 </span>
             }
             {selectedReport.reportId == 0 &&

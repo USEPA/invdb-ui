@@ -27,6 +27,7 @@ export default function RefreshReport({
     const getReportById = useMutation({
         mutationFn: async () => {
             const resp = await dimService().getOnlineReportById(selectedReport.reportId);
+            // console.log(resp);
             return resp;
         },
         onError: (error) => {
@@ -41,12 +42,13 @@ export default function RefreshReport({
 
     useEffect(() => {
         if (selectedReport.reportId != 0){
-            // Set up an interval to fetch data every 7 sec (7000 milliseconds)
+            // Set up an interval to fetch data every 2 sec (2000 milliseconds)
             intervalId.current = setInterval(() => {
+                // console.log('Checking reportStatus for selected report: ' + selectedReport.reportName);
                 getReportById.mutateAsync();
-                console.log('Checking reportStatus for selected report: ' + selectedReport.reportName);
+                // console.log('waiting for data');
                 if (!!getReportById.data){
-                    console.log(getReportById.data);
+                    // console.log(getReportById.data);
                     if (selectedReport.reportId == getReportById.data.reportId){
                         if (getReportById.data.refreshStatus.includes('Processing')){
                             setInProgress(true);
@@ -56,11 +58,11 @@ export default function RefreshReport({
                         setSelectedReport(getReportById.data);//refresh relevant components by re-setting selected report
                         selectedReport.refreshStatus=getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
                     } else {
-                        console.log("something weird happened, pretend it didn't");
+                        console.log("Stale data: request and response report_id didn't match. Ignoring until next iteration. ");
                         //do nothing
                     }
                 }
-            }, 7000);
+            }, 2000);
             // Clean up the interval when the component is unmounted or when the condition changes
             return () => clearInterval(intervalId.current);
         }
@@ -77,7 +79,7 @@ export default function RefreshReport({
 
     const handleClick = () => {
         if (selectedReport) {
-            selectedReport.refreshStatus = 'Processing...';
+            selectedReport.refreshStatus = 'Processing..';
             setSelectedReport(selectedReport);
             refreshReport.mutateAsync();
         } else {
@@ -96,21 +98,24 @@ export default function RefreshReport({
     return (
         <>
             {selectedReport.reportId != 0 && (
-                <BaseButton
-                    style={{ float: 'right' }}
-                    size="small"
-                    disabled={inProgress}
-                    onClick={handleClick}
-                >
-                    {!inProgress && <span>Refresh Report</span>}
-                    {inProgress && (
-                        <span>
-                            <CircularProgress size={24} color="inherit" />
-                            &nbsp; Processing...
-                        </span>
-                    )}
-                    &nbsp;
-                </BaseButton>
+                <p>
+                    <b>&nbsp;Refresh Status: </b> {selectedReport.refreshStatus}.
+                    <BaseButton
+                        style={{ float: 'right' }}
+                        size="small"
+                        disabled={inProgress}
+                        onClick={handleClick}
+                    >
+                        {!inProgress && <span>Refresh Report</span>}
+                        {inProgress && (
+                            <span >
+                                <CircularProgress size={24} color="inherit" style={{ verticalAlign: 'bottom' }} />
+                                &nbsp; Generating Report
+                            </span>
+                        )}
+                        &nbsp;
+                    </BaseButton>
+                </p>
             )}
         </>
     );
