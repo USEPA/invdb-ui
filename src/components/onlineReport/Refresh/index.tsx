@@ -85,14 +85,14 @@ export default function RefreshReport({
                 if (!!getReportById.data) {
                     // console.log(getReportById.data);
                     if (selectedReport.reportId == getReportById.data.reportId) {
-                        if (!((getReportById.data.refreshStatus == 'Ready' || getReportById.data.refreshStatus == 'Error') && refreshReport.isLoading)) {
+                        if (!((getReportById.data.refreshStatus == 'Ready' ||
+                                    getReportById.data.refreshStatus == 'Error' ||
+                                    getReportById.data.refreshStatus == '') && refreshReport.isLoading)) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
-                            selectedReport.refreshStatus=getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
+                            selectedReport.refreshStatus = getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
                         }
                     } else {
-                        console.log(
-                            "Stale data: request and response report_id didn't match. Ignoring until next iteration. "
-                        );
+                        console.log("Stale data: request and response report_id didn't match. Ignoring until next iteration. ");
                         //do nothing
                     }
                 }
