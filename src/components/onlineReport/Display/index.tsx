@@ -1,4 +1,3 @@
-import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
@@ -8,12 +7,7 @@ import { dimService } from '@/services/dimService';
 import Checkbox from '@mui/material/Checkbox';
 import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useRef, useState } from 'react';
-import OnlineReportDownload from '../Download';
-import OnlineReportErrorLog from '../ErrorLog';
-import { dateUtil } from '@/utils/dateUtil';
 import { IReportingYear } from '@/models/IReportingYear';
-import { IOnlineReportOutput } from '@/models/IOnlineReportOutput';
 import { IDimReportRow } from '@/models/IDimReportRow';
 
 const label = { inputProps: { 'aria-label': 'Select DimReport' } };

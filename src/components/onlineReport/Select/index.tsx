@@ -10,7 +10,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
 
 import { Dispatch, SetStateAction, useState } from 'react';
-import { useStore } from '@/store';
 import RefreshReport from '../Refresh';
 
 export default function ReportSelect({
@@ -21,8 +20,6 @@ export default function ReportSelect({
     setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
 }) {
     const { usecase, year } = useYearUsecase();
-    const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_LIST(usecase.id, year),
@@ -76,9 +73,6 @@ export default function ReportSelect({
             </FormControl>
             <br />
             <RefreshReport selectedReport={selectedReport} setSelectedReport={setSelectedReport} />
-            {message && (
-                <DisappearingAlert message={message} severity={alertType} duration={6000} />
-            )}
         </>
     );
 }
