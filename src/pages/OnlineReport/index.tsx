@@ -2,7 +2,6 @@ import { Box, Card, CardContent, CircularProgress, Grid, Paper } from '@mui/mate
 import { useEffect, useRef } from 'react';
 import OnlineReportSelect from '@/components/onlineReport/Select';
 import React, {useState} from 'react';
-import "@silevis/reactgrid/styles.css";
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import OnlineReportDownload from '@/components/onlineReport/Download';
 import { IDimReport } from '@/models/IDimReport';
