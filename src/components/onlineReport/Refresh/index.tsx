@@ -85,12 +85,7 @@ export default function RefreshReport({
                 if (!!getReportById.data) {
                     // console.log(getReportById.data);
                     if (selectedReport.reportId == getReportById.data.reportId) {
-                        // if (getReportById.data.refreshStatus.includes('Processing')){
-                        //     setInProgress(true);
-                        // } else {
-                        //     setInProgress(false);
-                        // }
-                        if (!(getReportById.data.refreshStatus == 'Ready' && refreshReport.isLoading)) {
+                        if (!((getReportById.data.refreshStatus == 'Ready' || getReportById.data.refreshStatus == 'Error') && refreshReport.isLoading)) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
                             selectedReport.refreshStatus=getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
                         }
