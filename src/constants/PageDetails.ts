@@ -31,7 +31,7 @@ export const PAGE_DETAILS: IPageDetails[] = [
     {
         path: '/report',
         details: {
-            title: 'Reports',
+            title: 'Excel Reports',
             description: ` <p>
             Please correct all report load errors shown below then re-upload the report.
             The corrected report will not be processed until you are ready to rerun the
@@ -40,6 +40,16 @@ export const PAGE_DETAILS: IPageDetails[] = [
             <br />
             Note that any data errors that have not been corrected may result in erroneous
             values in reports or templates.
+        </p>`
+        }
+    },
+    {
+        path: '/onlineReport',
+        details: {
+            title: 'Online Reports',
+            description: ` <p>
+            Please select the report you wish to view.
+            <br />
         </p>`
         }
     },

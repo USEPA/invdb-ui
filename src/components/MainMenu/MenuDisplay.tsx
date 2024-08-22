@@ -37,7 +37,12 @@ export function MenuDisplay({
                 </MenuItem>
                 <MenuItem>
                     <Link to="/report" onClick={handleClose}>
-                        Reports
+                        Excel Reports
+                    </Link>
+                </MenuItem>
+                <MenuItem>
+                    <Link to="/onlineReport" onClick={handleClose}>
+                        Online Reports
                     </Link>
                 </MenuItem>
                 <MenuItem>

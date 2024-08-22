@@ -29,11 +29,13 @@ export function dimService() {
             year: reportingYear
         });
     };
+
     const getReportRows = async (reportId: number) => {
         return httpService.getJSON('/dim/reportRows', {
             reportId: reportId
         });
     };
+
     return {
         getAllUsecases,
         getAllPubYears,

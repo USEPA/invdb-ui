@@ -24,16 +24,25 @@ export function ListDisplay({ isAdmin = false }: { isAdmin?: boolean }) {
                             <Link to="/dataFile">Data Files</Link>
                         </ListItemText>
                     </ListItemButton>
-                    <ListItemButton>
-                        <ListItemText>
-                            <Link to="/report">Reports</Link>
-                        </ListItemText>
-                    </ListItemButton>
                     <ListItemButton onClick={() => handleItemClick(1)}>
-                        <ListItemText primary="Quality Control" />
+                        <ListItemText primary="Reports" />
                         {openItem === 1 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
                     </ListItemButton>
                     <Collapse in={openItem === 1} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/report">Excel Reports</Link>
+                            </ListItemButton>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/onlineReport">Online Reports</Link>
+                            </ListItemButton>
+                        </List>
+                    </Collapse>
+                    <ListItemButton onClick={() => handleItemClick(2)}>
+                        <ListItemText primary="Quality Control" />
+                        {openItem === 2 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                    </ListItemButton>
+                    <Collapse in={openItem === 2} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
                             <ListItemButton sx={{ pl: 4 }}>
                                 <Link to="/notImplemented">Trend Reports</Link>
@@ -43,11 +52,11 @@ export function ListDisplay({ isAdmin = false }: { isAdmin?: boolean }) {
                             </ListItemButton>
                         </List>
                     </Collapse>
-                    <ListItemButton onClick={() => handleItemClick(2)}>
+                    <ListItemButton onClick={() => handleItemClick(3)}>
                         <ListItemText primary="Publication" />
-                        {openItem === 2 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                        {openItem === 3 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
                     </ListItemButton>
-                    <Collapse in={openItem === 2} timeout="auto" unmountOnExit>
+                    <Collapse in={openItem === 3} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
                             <ListItemButton sx={{ pl: 4 }}>
                                 <Link to="/publication/unredacted">Unredacted Data Tables</Link>
@@ -57,11 +66,11 @@ export function ListDisplay({ isAdmin = false }: { isAdmin?: boolean }) {
                             </ListItemButton>
                         </List>
                     </Collapse>
-                    <ListItemButton onClick={() => handleItemClick(3)}>
+                    <ListItemButton onClick={() => handleItemClick(4)}>
                         <ListItemText primary="Archives" />
-                        {openItem === 3 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                        {openItem === 4 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
                     </ListItemButton>
-                    <Collapse in={openItem === 3} timeout="auto" unmountOnExit>
+                    <Collapse in={openItem === 4} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
                             <ListItemButton sx={{ pl: 4 }}>
                                 <Link to="/archive/create">Create an Archive</Link>
