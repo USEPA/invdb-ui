@@ -17,7 +17,7 @@ export default function AdminDimReportRow({
     onChange: (reportRow: IDimReportRow) => void;
 }) {
     const { data, isLoading } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_ROWS(reportId),
+        queryKey: QUERY_KEY.DIM_REPORT_ROWS(reportId),
         queryFn: () => dimService().getReportRows(reportId)
     });
     const [selectedRptRow, setSelectedRptRow] = useState<IDimReportRow>();
