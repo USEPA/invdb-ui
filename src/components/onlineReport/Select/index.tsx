@@ -22,10 +22,10 @@ export default function ReportSelect({
     const { usecase, year } = useYearUsecase();
 
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_LIST(usecase.id, year),
-        queryFn: () => dimService().getOnlineReports(usecase.id, year)
+        queryKey: QUERY_KEY.DIM_REPORTS(usecase.id, year),
+        queryFn: () => dimService().getReports(usecase.id, year)
     });
-    
+
     const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
     const blankSelect: IDimReport = {
         reportId: 0,

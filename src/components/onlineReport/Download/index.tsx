@@ -4,22 +4,22 @@ import { Grid, MenuItem } from '@mui/material';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
 import './styles.scss';
-import { dimService } from '@/services/dimService';
+import { onlineReportService } from '@/services/onlineReportService';
 import { IDimReport } from '@/models/IDimReport';
 
 export default function OnlineReportDownload({ selectedReport }: { selectedReport: IDimReport }) {
-    const queryFunction = (fileIds: number [] ) =>
-        dimService().download(fileIds?.[0], selectedOption);
+    const queryFunction = (fileIds: number[]) =>
+        onlineReportService().download(fileIds?.[0], selectedOption);
     const [selectedOption, setSelectedOption] = useState(ExportFormat.Json);
     const [downloadDisabled, setDownloadDisabled] = useState(false);
     const [title, setTitle] = useState('Download Report File');
 
-    function selectDownloadOption(exportFormat: ExportFormat){
+    function selectDownloadOption(exportFormat: ExportFormat) {
         setSelectedOption(exportFormat);
         setTitle('Download ' + exportFormat + ' report file.');
 
-        switch(exportFormat){
-            case ExportFormat.Csv: 
+        switch (exportFormat) {
+            case ExportFormat.Csv:
                 setDownloadDisabled(false);
                 break;
             case ExportFormat.Excel:
@@ -56,10 +56,10 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
                 </Grid>
                 <Grid item xs={2} lg={6}>
                     <FileDownload
-                        fileIds={selectedReport.reportId!=0?[selectedReport.reportId]:[]}
-                        errorMessage='Please select the report you wish to download.'
-                        queryKeyName='dimReportDownload'
-                        filename={'EmissionsReport_'+selectedReport.reportName}
+                        fileIds={selectedReport.reportId != 0 ? [selectedReport.reportId] : []}
+                        errorMessage="Please select the report you wish to download."
+                        queryKeyName="dimReportDownload"
+                        filename={'EmissionsReport_' + selectedReport.reportName}
                         queryFunction={queryFunction}
                         disabled={downloadDisabled}
                         title={title}

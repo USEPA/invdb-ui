@@ -1,15 +1,13 @@
 import DisappearingAlert from '@/components/DisappearingAlert';
 import BaseButton from '@/components/base/Button';
-import { LocalStorage } from '@/models/LocalStorage';
 import { QUERY_KEY } from '@/constants/QueryKey';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
-import { IDimReport } from '@/models/IDimReport';
-import { dimService } from '@/services/dimService';
-import { CircularProgress, FormControl, InputLabel, MenuItem, Select } from '@mui/material';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
+import { IDimReport } from '@/models/IDimReport';
+import { onlineReportService } from '@/services/onlineReportService';
+import { CircularProgress } from '@mui/material';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { Component, Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 
 export default function RefreshReport({
     selectedReport,
@@ -30,7 +28,7 @@ export default function RefreshReport({
             setInProgress(true);
             selectedReport.refreshStatus = 'Processing..';
             var reportName = selectedReport.reportName;
-            await dimService().getRefreshOnlineReport(
+            await onlineReportService().refreshReport(
                 selectedReport.reportId,
                 user ? user.userId : 0
             );
@@ -61,7 +59,7 @@ export default function RefreshReport({
 
     const getReportById = useMutation({
         mutationFn: async () => {
-            const resp = await dimService().getOnlineReportById(selectedReport.reportId);
+            const resp = await onlineReportService().getByReportId(selectedReport.reportId);
             // console.log(resp);
             return resp;
         },
@@ -85,14 +83,21 @@ export default function RefreshReport({
                 if (!!getReportById.data) {
                     // console.log(getReportById.data);
                     if (selectedReport.reportId == getReportById.data.reportId) {
-                        if (!((getReportById.data.refreshStatus == 'Ready' ||
+                        if (
+                            !(
+                                (getReportById.data.refreshStatus == 'Ready' ||
                                     getReportById.data.refreshStatus == 'Error' ||
-                                    getReportById.data.refreshStatus == '') && refreshReport.isLoading)) {
+                                    getReportById.data.refreshStatus == '') &&
+                                refreshReport.isLoading
+                            )
+                        ) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
                             selectedReport.refreshStatus = getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
                         }
                     } else {
-                        console.log("Stale data: request and response report_id didn't match. Ignoring until next iteration. ");
+                        console.log(
+                            "Stale data: request and response report_id didn't match. Ignoring until next iteration. "
+                        );
                         //do nothing
                     }
                 }
