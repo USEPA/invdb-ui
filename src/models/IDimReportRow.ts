@@ -1,3 +1,5 @@
+import { IOnlineReportOutput } from "./IOnlineReportOutput";
+
 export interface IDimReportRow {
     reportId: number;
     reportRowId: number;
@@ -9,4 +11,5 @@ export interface IDimReportRow {
     queryFormulaParameters: {
         [key: string]: string;
     };
+    emissionsMap: Map<string, any>;
 }

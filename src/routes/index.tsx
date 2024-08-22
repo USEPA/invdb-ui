@@ -11,6 +11,7 @@ import MainPage from '@/pages/MainPage';
 import { PageLayout } from '@/pages/PageLayout';
 import Publication from '@/pages/Publication';
 import Report from '@/pages/Report';
+import OnlineReport from '@/pages/OnlineReport';
 import SourceFile from '@/pages/SourceFile';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
 
@@ -40,6 +41,10 @@ const routes: RouteObject[] = [
                             {
                                 path: 'report',
                                 element: <Report />
+                            },
+                            {
+                                path: 'onlineReport',
+                                element: <OnlineReport />
                             },
                             {
                                 path: 'publication',
