@@ -31,7 +31,7 @@ export const PAGE_DETAILS: IPageDetails[] = [
     {
         path: '/report',
         details: {
-            title: 'Reports',
+            title: 'Excel Reports',
             description: ` <p>
             Please correct all report load errors shown below then re-upload the report.
             The corrected report will not be processed until you are ready to rerun the

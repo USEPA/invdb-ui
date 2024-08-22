@@ -10,31 +10,53 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
 
 import { Dispatch, SetStateAction, useState } from 'react';
-import { useStore } from '@/store';
 import RefreshReport from '../Refresh';
 
-
-export default function ReportSelect( { selectedReport, setSelectedReport }: { selectedReport: IDimReport, setSelectedReport: Dispatch<SetStateAction<IDimReport>> }) {
-    const { user } = useAuth();
+export default function ReportSelect({
+    selectedReport,
+    setSelectedReport
+}: {
+    selectedReport: IDimReport;
+    setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
+}) {
     const { usecase, year } = useYearUsecase();
-    const queryClient = useQueryClient();
-    const [isDisabled, setDisabled] = useState(false);
-    const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_LIST(usecase.id, year),
         queryFn: () => dimService().getOnlineReports(usecase.id, year)
     });
-    if (isLoading) return <>Loading...</>;
+    
     const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
+    const blankSelect: IDimReport = {
+        reportId: 0,
+        reportName: '',
+        reportTitle: '',
+        reportRowsHeader: '',
+        reportRefreshDate: '',
+        refreshStatus: '',
+        reportingYear: 0,
+        reportLastGenerated: ''
+    };
+
+    if (isLoading) return <>Loading...</>;
 
     return (
         <>
             <FormControl fullWidth>
-                <InputLabel id="event-type-label">Report Type</InputLabel>
-                <Select labelId="event-type-label" value={selectedReport.reportId} label="Report Type *">
-                    <MenuItem value="0">-- Select --</MenuItem>
+                <InputLabel id="event-type-label">Report Name</InputLabel>
+                <Select
+                    labelId="event-type-label"
+                    value={selectedReport.reportId}
+                    label="Report Name *"
+                >
+                    <MenuItem
+                        value="0"
+                        onClick={() => {
+                            setSelectedReport(blankSelect);
+                        }}
+                    >
+                        -- Select --
+                    </MenuItem>
                     {onlineReports.map((et, index) => (
                         <MenuItem
                             value={et.reportId}
@@ -50,10 +72,7 @@ export default function ReportSelect( { selectedReport, setSelectedReport }: { s
                 </Select>
             </FormControl>
             <br />
-            <RefreshReport selectedReport={selectedReport} />
-            {message && (
-                <DisappearingAlert message={message} severity={alertType} duration={6000} />
-            )}
+            <RefreshReport selectedReport={selectedReport} setSelectedReport={setSelectedReport} />
         </>
     );
 }

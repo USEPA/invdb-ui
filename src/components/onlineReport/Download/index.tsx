@@ -23,23 +23,22 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
                 setDownloadDisabled(false);
                 break;
             case ExportFormat.Excel:
-                setDownloadDisabled(true);
-                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                setDownloadDisabled(false);
                 break;
             case ExportFormat.Json:
                 setDownloadDisabled(false);
                 break;
-            case ExportFormat.Pdf:
-                setDownloadDisabled(true);
-                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
-                break;
+            // case ExportFormat.Pdf:
+            //     setDownloadDisabled(true);
+            //     setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+            //     break;
             default:
                 setDownloadDisabled(true);
                 setTitle('Select download type');
         }
     }
     return (
-        <p>
+        <>
             <Grid container>
                 <Grid item xs={3}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
@@ -67,6 +66,6 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
                     />
                 </Grid>
             </Grid>
-        </p>
+        </>
     );
 }

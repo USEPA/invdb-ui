@@ -9,7 +9,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 export default function Report() {
     const { usecase, year } = useYearUsecase();
     useEffect(() => {
-        document.title = 'InvDB Reports';
+        document.title = 'InvDB Excel Reports';
     });
     return (
         <>

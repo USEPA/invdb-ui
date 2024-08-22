@@ -51,6 +51,11 @@ export function dimService() {
             reportId: reportId
         });
     };
+    const getReportRows = async (reportId: number) => {
+        return httpService.getJSON('/dim/getReportRows', {
+            reportId: reportId
+        });
+    };
 
     const download = async (dimReportId: number, format: string) => {
         return httpService.getBLOB('/dim/download', {
@@ -59,7 +64,17 @@ export function dimService() {
         });
     };
 
-   
+    const getOnlineReportStatus = async (reportId: number) => {
+        return httpService.getJSON('/dim/getReportStatus', {
+            reportId: reportId
+        });
+    };
+
+    const getOnlineReportById = async (reportId: number) => {
+        return httpService.getJSON('/dim/getReportById', {
+            reportId: reportId
+        });
+    };
 
     return {
         getAllUsecases,
@@ -68,11 +83,13 @@ export function dimService() {
         getArchiveEventType,
         getExcelReport,
         getOnlineReports,
+        getReportRows,
         getRefreshOnlineReport,
         getOnlineReportYears,
         getOnlineReportDataAge,
         getOnlineReportData,
-        download,
-
+        getOnlineReportStatus,
+        getOnlineReportById,
+        download
     };
 }

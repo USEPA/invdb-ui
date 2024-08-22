@@ -30,10 +30,10 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
                 setDownloadDisabled(false);
                 setTitle('Download ' + exportFormat + ' Report');
                 break;
-            case ExportFormat.Pdf:
-                setDownloadDisabled(true);
-                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
-                break;
+            // case ExportFormat.Pdf:
+            //     setDownloadDisabled(true);
+            //     setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+            //     break;
             default:
                 setDownloadDisabled(true);
                 setTitle('Select download type');

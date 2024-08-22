@@ -28,8 +28,8 @@ export default function DataTable({
                 <DataGrid
                     initialState={{
                         pagination: {
-                            paginationModel: { pageSize: rows.length >= 100 ? 100 : rows.length }
-                        } // Set pageSize to display all rows without pagination. there is a limitation of 100
+                            paginationModel: { pageSize: 100 }
+                        } 
                     }}
                     columns={columns}
                     rows={rows}

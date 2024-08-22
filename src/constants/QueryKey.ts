@@ -35,20 +35,17 @@ export const QUERY_KEY = {
         usecaseId,
         year
     ],
+
+    DIM_ONLINE_REPORT_ROWS: (reportId: number) => ['reportId', reportId],
+
     DIM_ONLINE_REPORTS_LIST: (usecaseId: number, year: number) => ['dimReports', usecaseId, year],
     DIM_ONLINE_REPORTS_DATA_AGE: (usecaseId: number, year: number) => ['onlineReportsDataAge', usecaseId, year],
 
     DIM_ONLINE_REPORT_REFRESH: (reportId: number, userId: number) => ['reportId', reportId, userId],
     DIM_ONLINE_REPORT_DATA: (reportId: number) => ['reportId', reportId],
 
-    DIM_ONLINE_REPORT_YEARS: (year: number) => [],
+    DIM_ONLINE_REPORT_YEARS: (year: number) => ['year', year],
 
-    DIM_QC_COMP_REPORTS_LIST: (usecaseId: number, year: number) => ['dimReports', usecaseId, year],
-    DIM_QC_COMP_REPORTS_DATA_AGE: (usecaseId: number, year: number) => ['onlineReportsDataAge', usecaseId, year],
-
-    DIM_QC_COMP_REPORT_REFRESH: (reportId: number, reportType: number, userId: number) => ['generateQcReport', reportId, reportType, userId],
-    DIM_QC_COMP_REPORT_DATA: (reportId: number) => ['reportId', reportId],
-
-    DIM_QC_COMP_REPORT_YEARS: () => []
+    DIM_ONLINE_REPORT_BY_ID: (reportId: number) => ['reportId', reportId]
 
 };
