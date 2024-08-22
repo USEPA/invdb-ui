@@ -35,6 +35,9 @@ export const QUERY_KEY = {
         usecaseId,
         year
     ],
+
+    DIM_ONLINE_REPORT_ROWS: (reportId: number) => ['reportId', reportId],
+
     DIM_ONLINE_REPORTS_LIST: (usecaseId: number, year: number) => ['dimReports', usecaseId, year],
     DIM_ONLINE_REPORTS_DATA_AGE: (usecaseId: number, year: number) => ['onlineReportsDataAge', usecaseId, year],
 

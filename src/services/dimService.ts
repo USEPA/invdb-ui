@@ -51,6 +51,11 @@ export function dimService() {
             reportId: reportId
         });
     };
+    const getReportRows = async (reportId: number) => {
+        return httpService.getJSON('/dim/getReportRows', {
+            reportId: reportId
+        });
+    };
 
     const download = async (dimReportId: number, format: string) => {
         return httpService.getBLOB('/dim/download', {
@@ -78,6 +83,7 @@ export function dimService() {
         getArchiveEventType,
         getExcelReport,
         getOnlineReports,
+        getReportRows,
         getRefreshOnlineReport,
         getOnlineReportYears,
         getOnlineReportDataAge,
