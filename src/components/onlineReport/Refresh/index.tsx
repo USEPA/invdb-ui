@@ -65,12 +65,12 @@ export default function RefreshReport({
         },
         onError: (error) => {
             console.log(error);
-        },
-        onSettled: () => {
-            queryClient.invalidateQueries({
-                queryKey: QUERY_KEY.DIM_ONLINE_REPORT_BY_ID(selectedReport.reportId)
-            });
         }
+        // onSettled: () => {
+        //     queryClient.invalidateQueries({
+        //         queryKey: QUERY_KEY.ONLINE_REPORT_BY_ID(selectedReport.reportId)
+        //     });
+        // }
     });
 
     useEffect(() => {

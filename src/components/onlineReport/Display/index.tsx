@@ -14,7 +14,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     const { usecase, year } = useYearUsecase();
 
     const yearsListData = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(year),
+        queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
         queryFn: () => onlineReportService().getYears(year)
     }).data;
     const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
@@ -133,7 +133,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     }
 
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_DATA(selectedReport.reportId),
+        queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
         queryFn: () => onlineReportService().getData(selectedReport.reportId)
     });
     const reportRows: IDimReportRow[] = data ? data : [];
