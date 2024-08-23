@@ -74,7 +74,7 @@ export default function ModifyQueryAction({
             {isDisabled && <Loading />}
             <Dialog
                 open={isOpen}
-                onClose={onClose}
+                onClose={() => onClose('', '')}
                 scroll="paper"
                 aria-labelledby="alert-dialog-title"
                 maxWidth="lg"
