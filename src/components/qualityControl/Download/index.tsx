@@ -24,8 +24,7 @@ export default function QcDiffReportDownload({ selectedReport }: { selectedRepor
                 setDownloadDisabled(false);
                 break;
             case ExportFormat.Excel:
-                setDownloadDisabled(true);
-                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                setDownloadDisabled(false);
                 break;
             case ExportFormat.Json:
                 setDownloadDisabled(false);
