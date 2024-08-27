@@ -1,9 +1,8 @@
-import { onlineReportService } from '@/services/onlineReportService';
-import { IDimReport } from '@/models/IDimReport';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
-import { useQuery } from '@tanstack/react-query';
 import { QUERY_KEY } from '@/constants/QueryKey';
-import { useEffect, useState } from 'react';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IDimReport } from '@/models/IDimReport';
+import { onlineReportService } from '@/services/onlineReportService';
+import { useQuery } from '@tanstack/react-query';
 
 export default function AgeOfData({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
@@ -17,23 +16,18 @@ export default function AgeOfData({ selectedReport }: { selectedReport: IDimRepo
     return (
         <>
             <h4>&nbsp;Age of Data</h4>
-            {selectedReport.reportId != 0 && (
+            {selectedReport.reportId != 0 &&
                 <span>
-                    <p>
-                        &nbsp;<b>Data Last Updated:</b>{' '}
-                        {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}
-                    </p>
-                    <p>
-                        &nbsp;<b>Report Generated:&nbsp;</b>{' '}
-                        {selectedReport.reportRefreshDate
-                            .substring(0, selectedReport.reportRefreshDate.lastIndexOf('.'))
-                            .replace('T', ' ')}
-                    </p>
+                <p>&nbsp;<b>Data Last Updated:</b> {onlineReportsDataAge.substring(0, onlineReportsDataAge.lastIndexOf('.'))}</p>
+                <p>&nbsp;<b>Report Generated:&nbsp;</b> {selectedReport.reportRefreshDate.substring(0, selectedReport.reportRefreshDate.lastIndexOf('.')).replace("T", " ")}
+                   </p>
                 </span>
-            )}
-            {selectedReport.reportId == 0 && (
-                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Select a Report</p>
-            )}
+            }
+            {selectedReport.reportId == 0 &&
+                <p>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Select a Report
+                </p>
+            }
         </>
     );
 }

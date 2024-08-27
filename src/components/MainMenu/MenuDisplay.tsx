@@ -46,7 +46,7 @@ export function MenuDisplay({
                     </Link>
                 </MenuItem>
                 <MenuItem>
-                    <Link to="/notImplemented" onClick={handleClose}>
+                    <Link to="/qcDiffReport" onClick={handleClose}>
                         Quality Control
                     </Link>
                 </MenuItem>

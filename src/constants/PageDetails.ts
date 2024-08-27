@@ -44,6 +44,16 @@ export const PAGE_DETAILS: IPageDetails[] = [
         }
     },
     {
+        path: '/qcDiffReport',
+        details: {
+            title: 'QC Diff Reports',
+            description: ` <p>
+            Please select the report you wish to view.
+            <br />
+        </p>`
+        }
+    },
+    {
         path: '/onlineReport',
         details: {
             title: 'Online Reports',
