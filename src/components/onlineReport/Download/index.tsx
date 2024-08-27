@@ -6,6 +6,7 @@ import { useState } from 'react';
 import './styles.scss';
 import { onlineReportService } from '@/services/onlineReportService';
 import { IDimReport } from '@/models/IDimReport';
+import { dateUtil } from '@/utils/dateUtil';
 
 export default function OnlineReportDownload({ selectedReport }: { selectedReport: IDimReport }) {
     const queryFunction = (fileIds: number[]) =>
@@ -59,7 +60,7 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
                         fileIds={selectedReport.reportId != 0 ? [selectedReport.reportId] : []}
                         errorMessage="Please select the report you wish to download."
                         queryKeyName="dimReportDownload"
-                        filename={'EmissionsReport_' + selectedReport.reportName}
+                        filename={'EmissionsReport_' + selectedReport.reportName +'_'+ dateUtil().todayDateFormatted()}
                         queryFunction={queryFunction}
                         disabled={downloadDisabled}
                         title={title}

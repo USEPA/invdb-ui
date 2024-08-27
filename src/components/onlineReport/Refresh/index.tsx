@@ -27,16 +27,20 @@ export default function RefreshReport({
         mutationFn: async () => {
             setInProgress(true);
             selectedReport.refreshStatus = 'Processing..';
-            var reportName = selectedReport.reportName;
-            await onlineReportService().refreshReport(
+            var reportTitle = selectedReport.reportTitle;
+            var status = await onlineReportService().refreshReport(
                 selectedReport.reportId,
                 user ? user.userId : 0
             );
-            setMessage('Report ' + reportName + ' refreshed successfully.');
-        },
+            if (status !== 'Error'){
+                setMessage('Report ' + reportTitle + ' refreshed successfully.');
+            } else {
+                setAlertType('error');
+                setMessage('Error refreshing report: ' + reportTitle);
+            }        },
         onError: (error) => {
             setAlertType('error');
-            setMessage('Error refreshing report: ' + selectedReport.reportName);
+            setMessage('Error refreshing report: ' + selectedReport.reportTitle);
             console.log(error);
         }
     });
@@ -50,7 +54,7 @@ export default function RefreshReport({
     };
 
     useEffect(() => {
-        if (selectedReport.refreshStatus.includes('Processing')) {
+        if (!!selectedReport.refreshStatus && selectedReport.refreshStatus.includes('Processing')) {
             setInProgress(true);
         } else {
             setInProgress(false);
@@ -66,11 +70,6 @@ export default function RefreshReport({
         onError: (error) => {
             console.log(error);
         }
-        // onSettled: () => {
-        //     queryClient.invalidateQueries({
-        //         queryKey: QUERY_KEY.ONLINE_REPORT_BY_ID(selectedReport.reportId)
-        //     });
-        // }
     });
 
     useEffect(() => {
@@ -117,7 +116,7 @@ export default function RefreshReport({
     return (
         <>
             {selectedReport.reportId != 0 && (
-                <p>
+                <>
                     <b>&nbsp;Refresh Status: </b> {selectedReport.refreshStatus}.
                     <BaseButton
                         style={{ float: 'right' }}
@@ -138,7 +137,7 @@ export default function RefreshReport({
                         )}
                         &nbsp;
                     </BaseButton>
-                </p>
+                </>
             )}
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />
