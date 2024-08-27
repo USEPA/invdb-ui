@@ -8,7 +8,7 @@ export default function AgeOfData({ selectedReport }: { selectedReport: IDimRepo
     const { usecase, year } = useYearUsecase();
 
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_DATA_AGE(usecase.id, year),
+        queryKey: QUERY_KEY.ONLINE_REPORTS_DATA_AGE(usecase.id, year),
         queryFn: () => onlineReportService().getDataAge(usecase.id, year)
     });
     const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';

@@ -40,7 +40,7 @@ export default function QcDiffReportDownload({ selectedReport }: { selectedRepor
         }
     }
     return (
-        <p>
+        <>
             <Grid container>
                 <Grid item xs={3}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
@@ -68,6 +68,6 @@ export default function QcDiffReportDownload({ selectedReport }: { selectedRepor
                     />
                 </Grid>
             </Grid>
-        </p>
+        </>
     );
 }

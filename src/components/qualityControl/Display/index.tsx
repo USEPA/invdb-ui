@@ -13,7 +13,7 @@ export default function QcDiffReportDisplay(props) {
     const filterValue = props.filterValue;
 
     const yearsListData=useQuery({
-        queryKey: QUERY_KEY.DIM_ONLINE_REPORT_YEARS(year),
+        queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
         queryFn: () => onlineReportService().getYears(year)
     }).data;
     const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
@@ -49,7 +49,7 @@ export default function QcDiffReportDisplay(props) {
     let displayRows: IDimQCReportRow[] = [];
 
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_DATA(props.selectedReport.reportId),
+        queryKey: QUERY_KEY.QC_COMP_REPORT_DATA(props.selectedReport.reportId),
         queryFn: () => qcReportService().getQcReportData(props.selectedReport.reportId)
     });
     const reportRows: IDimQCReportRow[] = data ? data : [];

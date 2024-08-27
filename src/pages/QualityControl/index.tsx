@@ -16,12 +16,6 @@ export default function QcDiffReport() {
         document.title = 'InvDB QC Reports';
     });
 
-    // const { isLoading, data } = useQuery({
-    //     queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_DATA_AGE(usecase.id, year),
-    //     queryFn: () => dimService().getOnlineReportDataAge(usecase.id, year)
-    // });
-    // const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
-    
     const [selectedReport, setSelectedReport] = useState<IDimReport>({
         reportId: 0,
         reportName: '',

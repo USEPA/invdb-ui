@@ -33,7 +33,7 @@ export function onlineReportService() {
         });
     };
 
-    const getByReportId = async (reportId: number) => {
+    const getReportById = async (reportId: number) => {
         return httpService.getJSON('/onlineReport/getReportById', {
             reportId: reportId
         });
@@ -44,7 +44,7 @@ export function onlineReportService() {
         getYears,
         getDataAge,
         getData,
-        getByReportId,
+        getReportById,
         download
     };
 }

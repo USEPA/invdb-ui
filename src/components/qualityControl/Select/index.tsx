@@ -18,7 +18,7 @@ export default function QcDiffReportSelect( { selectedReport, setSelectedReport 
     const [alertType, setAlertType] = useState('success');
 
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_LIST(usecase.id, year),
+        queryKey: QUERY_KEY.QC_COMP_REPORT_LIST(usecase.id, year),
         queryFn: () => qcReportService().getQcReports(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
