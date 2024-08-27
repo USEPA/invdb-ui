@@ -1,12 +1,11 @@
 import DisappearingAlert from '@/components/DisappearingAlert';
-import BaseButton from '@/components/base/Button';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
 import { qcReportService } from '@/services/qcReportService';
 import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {  Dispatch, SetStateAction, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Dispatch, SetStateAction, useState } from 'react';
 import RefreshReport from '../Refresh';
 
 
@@ -19,7 +18,7 @@ export default function QcDiffReportSelect( { selectedReport, setSelectedReport 
     const [alertType, setAlertType] = useState('success');
 
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_QC_COMP_REPORTS_LIST(usecase.id, year),
+        queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_LIST(usecase.id, year),
         queryFn: () => qcReportService().getQcReports(usecase.id, year)
     });
     if (isLoading) return <>Loading...</>;
@@ -28,7 +27,7 @@ export default function QcDiffReportSelect( { selectedReport, setSelectedReport 
     return (
         <>
             <FormControl fullWidth>
-                <InputLabel id="event-type-label">Report Type</InputLabel>
+                <InputLabel id="event-type-label">QC Topic</InputLabel>
                 <Select labelId="event-type-label" value={selectedReport.reportId} label="Report Type *">
                     <MenuItem value="0">-- Select --</MenuItem>
                     {onlineReports.map((et, index) => (
@@ -46,7 +45,7 @@ export default function QcDiffReportSelect( { selectedReport, setSelectedReport 
                 </Select>
             </FormControl>
             <br />
-            <RefreshReport selectedReport={selectedReport} />
+            <RefreshReport selectedReport={selectedReport} setSelectedReport={setSelectedReport} />
 
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />

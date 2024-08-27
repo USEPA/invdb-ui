@@ -1,12 +1,11 @@
-import { Box, Card, CardContent, CircularProgress, Grid, Paper } from '@mui/material';
-import { useEffect, useRef } from 'react';
-import OnlineReportSelect from '@/components/onlineReport/Select';
-import React, {useState} from 'react';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
-import OnlineReportDownload from '@/components/onlineReport/Download';
-import { IDimReport } from '@/models/IDimReport';
-import OnlineReportDisplay from '@/components/onlineReport/Display';
 import AgeOfData from '@/components/onlineReport/AgeOfData';
+import OnlineReportDisplay from '@/components/onlineReport/Display';
+import OnlineReportDownload from '@/components/onlineReport/Download';
+import OnlineReportSelect from '@/components/onlineReport/Select';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IDimReport } from '@/models/IDimReport';
+import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
+import { useEffect, useState } from 'react';
 
 
 export default function OnlineReport() {

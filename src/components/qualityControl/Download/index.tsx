@@ -6,6 +6,7 @@ import { useState } from 'react';
 import './styles.scss';
 import { qcReportService } from '@/services/qcReportService';
 import { IDimReport } from '@/models/IDimReport';
+import { dateUtil } from '@/utils/dateUtil';
 
 export default function QcDiffReportDownload({ selectedReport }: { selectedReport: IDimReport }) {
     const queryFunction = (fileIds: number [] ) =>
@@ -29,10 +30,10 @@ export default function QcDiffReportDownload({ selectedReport }: { selectedRepor
             case ExportFormat.Json:
                 setDownloadDisabled(false);
                 break;
-            case ExportFormat.Pdf:
-                setDownloadDisabled(true);
-                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
-                break;
+            // case ExportFormat.Pdf:
+            //     setDownloadDisabled(true);
+            //     setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+            //     break;
             default:
                 setDownloadDisabled(true);
                 setTitle('Select download type');
@@ -60,7 +61,7 @@ export default function QcDiffReportDownload({ selectedReport }: { selectedRepor
                         fileIds={selectedReport.reportId!=0?[selectedReport.reportId]:[]}
                         errorMessage='Please select the report you wish to download.'
                         queryKeyName='dimReportDownload'
-                        filename={'EmissionsReport_'+selectedReport.reportName}
+                        filename={'QcDiffReport_'+selectedReport.reportName +'_'+ dateUtil().todayDateFormatted()}
                         queryFunction={queryFunction}
                         disabled={downloadDisabled}
                         title={title}

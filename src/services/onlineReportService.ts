@@ -34,7 +34,7 @@ export function onlineReportService() {
     };
 
     const getByReportId = async (reportId: number) => {
-        return httpService.getJSON('/onlineReport/getByReportId', {
+        return httpService.getJSON('/onlineReport/getReportById', {
             reportId: reportId
         });
     };

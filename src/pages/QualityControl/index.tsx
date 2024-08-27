@@ -1,21 +1,12 @@
-import { Box, Card, CardContent, CircularProgress, Grid, Paper } from '@mui/material';
-// import OnlineReportDisplay from '@/components/onlineReport/Display';
-import { useEffect, useRef } from 'react';
-import React, {useState} from 'react';
-import {render} from "react-dom";
-import { CellChange, ChevronCell, Id, ReactGrid, Row } from '@silevis/reactgrid';
-import "@silevis/reactgrid/styles.css";
-import { useYearUsecase } from '@/context/YearUsecaseContext';
-import QcDiffReportDownload from '@/components/qualityControl/Download';
-import { IDimReport } from '@/models/IDimReport';
-import BaseButton from '@/components/base/Button';
-import { QUERY_KEY } from '@/constants/QueryKey';
-import { dimService } from '@/services/dimService';
-import { useQuery } from '@tanstack/react-query';
 import QcDiffReportDisplay from '@/components/qualityControl/Display';
+import QcDiffReportDownload from '@/components/qualityControl/Download';
 import QcFilter from '@/components/qualityControl/Filter';
-import QcRefreshReport from '@/components/qualityControl/Refresh';
 import QcDiffReportSelect from '@/components/qualityControl/Select';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IDimReport } from '@/models/IDimReport';
+import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
+import "@silevis/reactgrid/styles.css";
+import { useEffect, useState } from 'react';
 
 
 
@@ -25,21 +16,35 @@ export default function QcDiffReport() {
         document.title = 'InvDB QC Reports';
     });
 
-    const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_QC_COMP_REPORTS_DATA_AGE(usecase.id, year),
-        queryFn: () => dimService().getOnlineReportDataAge(usecase.id, year)
-    });
-    const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
+    // const { isLoading, data } = useQuery({
+    //     queryKey: QUERY_KEY.DIM_QC_COMP_REPORT_DATA_AGE(usecase.id, year),
+    //     queryFn: () => dimService().getOnlineReportDataAge(usecase.id, year)
+    // });
+    // const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
     
     const [selectedReport, setSelectedReport] = useState<IDimReport>({
         reportId: 0,
         reportName: '',
         reportTitle: '',
         reportRowsHeader: '',
-        reportExecDate: '',
+        reportRefreshDate: '',
+        refreshStatus: '',
         reportingYear: 0,
         reportLastGenerated: ''
     });
+
+    useEffect(() => {
+        setSelectedReport({
+            reportId: 0,
+            reportName: '',
+            reportTitle: '',
+            reportRowsHeader: '',
+            reportRefreshDate: '',
+            refreshStatus: '',
+            reportingYear: 0,
+            reportLastGenerated: ''
+        });
+    }, [usecase.id, year]);
 
     const [filterValue, setFilterValue] = useState<number>(0);
 
@@ -73,7 +78,7 @@ export default function QcDiffReport() {
                         <QcDiffReportDownload selectedReport={selectedReport} />
                     </Paper>
                 </Grid>
-                <Grid item xs={12}>
+                {selectedReport.reportId > 0 && <Grid item xs={12}>
                     <Box>
                         <Card>
                             <CardContent>
@@ -81,7 +86,7 @@ export default function QcDiffReport() {
                             </CardContent>
                         </Card>
                     </Box>
-                </Grid>
+                </Grid>}
             </Grid>
         </>
     );

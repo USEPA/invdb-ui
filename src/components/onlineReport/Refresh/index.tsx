@@ -50,7 +50,7 @@ export default function RefreshReport({
     };
 
     useEffect(() => {
-        if (selectedReport.refreshStatus.includes('Processing')) {
+        if (!!selectedReport.refreshStatus && selectedReport.refreshStatus.includes('Processing')) {
             setInProgress(true);
         } else {
             setInProgress(false);

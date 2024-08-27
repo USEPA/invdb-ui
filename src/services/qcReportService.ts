@@ -50,35 +50,39 @@ export function qcReportService() {
     };
 
     const getQcReports = async (layerId: number, reportingYear: number) => {
-        return httpService.getJSON('/reports/qcReports', {
+        return httpService.getJSON('/qc/qcReports', {
             layer: layerId,
             year: reportingYear
         });
     };
+    const getByReportId = async (reportId: number) => {
+        return httpService.getJSON('/qc/getQcReportById', {
+            reportId: reportId
+        });
+    };
     const getQcReportDataAge = async (layerId: number, reportingYear: number) => {
-        return httpService.getJSON('/reports/qcReportsDataAge', {
+        return httpService.getJSON('/qc/qcReportsDataAge', {
             layer: layerId,
             year: reportingYear
         });
     };
     const getQcReportYears = async () => {
-        return httpService.getJSON('/reports/qcReportsYears');
+        return httpService.getJSON('/qc/qcReportsYears');
     };
-    const getRefreshQcReport = async (reportId: number, reportType: number, userId: number) => {
-        return httpService.getJSON('/reports/refreshQcReport', {
+    const getRefreshQcReport = async (reportId: number, userId: number) => {
+        return httpService.getJSON('/qc/refreshQcReport', {
             reportId: reportId,
-            reportType: reportType,
             userId: userId
         });
     };
     const getQcReportData = async (reportId: number) => {
-        return httpService.getJSON('/reports/qcReportData', {
+        return httpService.getJSON('/qc/qcReportData', {
             reportId: reportId
         });
     };
 
     const qcDownload = async (dimReportId: number, format: string) => {
-        return httpService.getBLOB('/reports/qcdownload', {
+        return httpService.getBLOB('/qc/qcdownload', {
             dimReportId: dimReportId,
             format: format
         });
@@ -97,6 +101,7 @@ export function qcReportService() {
         getQcReportYears,
         getQcReportDataAge,
         getQcReportData,
+        getByReportId,
         qcDownload
     };
 }

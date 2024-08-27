@@ -38,9 +38,8 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             width: 66,
             sortable: false,
             disableColumnMenu: true,
-            hideable:
-                (Number.parseInt(reportYear.year) - 1990) % 15 != 0 &&
-                reportYear.year != (year - 2).toFixed(),
+            hideable: !((((Number.parseInt(reportYear.year)-1990) %15 ) == 0 ) ||
+                         ((Number.parseInt(reportYear.year) > (year-7)))),
             renderCell: RenderCellData
         });
     });

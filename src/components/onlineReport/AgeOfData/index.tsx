@@ -1,16 +1,15 @@
-import { dimService } from '@/services/dimService';
-import { IDimReport } from '@/models/IDimReport';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
-import { useQuery } from '@tanstack/react-query';
 import { QUERY_KEY } from '@/constants/QueryKey';
-import { useEffect, useState } from 'react';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IDimReport } from '@/models/IDimReport';
+import { onlineReportService } from '@/services/onlineReportService';
+import { useQuery } from '@tanstack/react-query';
 
 export default function AgeOfData({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_ONLINE_REPORTS_DATA_AGE(usecase.id, year),
-        queryFn: () => dimService().getOnlineReportDataAge(usecase.id, year)
+        queryFn: () => onlineReportService().getDataAge(usecase.id, year)
     });
     const onlineReportsDataAge: String = isLoading ? 'Loading...' : data ? (data as String) : '';
 
