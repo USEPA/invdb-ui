@@ -12,8 +12,6 @@ import RefreshReport from '../Refresh';
 
 export default function QcDiffReportSelect( { selectedReport, setSelectedReport }: { selectedReport: IDimReport, setSelectedReport: Dispatch<SetStateAction<IDimReport>> } ) {
     const { usecase, year } = useYearUsecase();
-    const queryClient = useQueryClient();
-    const [isDisabled, setDisabled] = useState(false);
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
 
@@ -24,13 +22,31 @@ export default function QcDiffReportSelect( { selectedReport, setSelectedReport 
     if (isLoading) return <>Loading...</>;
     const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
 
+    const blankSelect: IDimReport = {
+        reportId: 0,
+        reportName: '',
+        reportTitle: '',
+        reportRowsHeader: '',
+        reportRefreshDate: '',
+        refreshStatus: '',
+        reportingYear: 0,
+        reportLastGenerated: ''
+    };
+
     return (
         <>
             <FormControl fullWidth>
                 <InputLabel id="event-type-label">QC Topic</InputLabel>
                 <Select labelId="event-type-label" value={selectedReport.reportId} label="Report Type *">
-                    <MenuItem value="0">-- Select --</MenuItem>
-                    {onlineReports.map((et, index) => (
+                    <MenuItem
+                        value="0"
+                        onClick={() => {
+                            setSelectedReport(blankSelect);
+                        }}
+                    >
+                        -- Select --
+                    </MenuItem>                
+                        {onlineReports.map((et, index) => (
                         <MenuItem
                             value={et.reportId}
                             key={index}
