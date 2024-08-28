@@ -5,10 +5,7 @@ import QcDiffReportSelect from '@/components/qualityControl/Select';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
 import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
-import "@silevis/reactgrid/styles.css";
 import { useEffect, useState } from 'react';
-
-
 
 export default function QcDiffReport() {
     const { usecase, year } = useYearUsecase();
@@ -44,43 +41,55 @@ export default function QcDiffReport() {
 
     function applyFilter(value) {
         setFilterValue(value);
-    };
-    
-    function showAll(){
-        setFilterValue(0);
-    };
+    }
 
-   
+    function showAll() {
+        setFilterValue(0);
+    }
+
     return (
         <>
             <Grid container spacing={2}>
-            <Grid item xs={4} style={{ display: 'flex' }}>
+                <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Select Reports</h4>
-                        <QcDiffReportSelect selectedReport={selectedReport} setSelectedReport={setSelectedReport} /> 
+                        <QcDiffReportSelect
+                            selectedReport={selectedReport}
+                            setSelectedReport={setSelectedReport}
+                        />
                     </Paper>
                 </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Table Filter</h4>
-                        <QcFilter setFilterValue={setFilterValue} filterValue={filterValue} applyFilter={applyFilter} showAll={showAll} />
+                        <QcFilter
+                            setFilterValue={setFilterValue}
+                            filterValue={filterValue}
+                            applyFilter={applyFilter}
+                            showAll={showAll}
+                        />
                     </Paper>
-                </Grid>                 
+                </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
                         <QcDiffReportDownload selectedReport={selectedReport} />
                     </Paper>
                 </Grid>
-                {selectedReport.reportId > 0 && <Grid item xs={12}>
-                    <Box>
-                        <Card>
-                            <CardContent>
-                                <QcDiffReportDisplay selectedReport={selectedReport} filterValue={filterValue}/>
-                            </CardContent>
-                        </Card>
-                    </Box>
-                </Grid>}
+                {selectedReport.reportId > 0 && (
+                    <Grid item xs={12}>
+                        <Box>
+                            <Card>
+                                <CardContent>
+                                    <QcDiffReportDisplay
+                                        selectedReport={selectedReport}
+                                        filterValue={filterValue}
+                                    />
+                                </CardContent>
+                            </Card>
+                        </Box>
+                    </Grid>
+                )}
             </Grid>
         </>
     );
