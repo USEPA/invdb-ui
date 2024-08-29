@@ -5,13 +5,16 @@ import { IDimReport } from '@/models/IDimReport';
 import { IDimReportRow } from '@/models/IDimReportRow';
 import { IReportingYear } from '@/models/IReportingYear';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { onlineReportService } from '@/services/onlineReportService';
+import { useEffect } from 'react';
 
 const label = { inputProps: { 'aria-label': 'Select DimReport' } };
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
+    const queryClient = useQueryClient();
+
 
     const yearsListData = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
@@ -48,7 +51,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         const { value, row } = props;
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
             return (
-                <span title={row.rowTitle} style={{ fontSize: '16px' }}>
+                <span title={row.rowTitle} style={{ fontSize: '15px' }}>
                     <strong>{value}</strong>
                 </span>
             );
@@ -56,7 +59,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             if (row.rowSubgroup.length > 0) {
                 if (row.rowSubgroup === row.rowTitle) {
                     return (
-                        <span title={row.rowTitle} style={{ fontSize: '14px' }}>
+                        <span title={row.rowTitle} style={{ fontSize: '13px' }}>
                             <b>
                                 <i>&nbsp;&nbsp;&nbsp;{value}</i>
                             </b>
@@ -71,7 +74,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                 }
             } else {
                 return (
-                    <span title={row.rowTitle} style={{ fontSize: '14px' }}>
+                    <span title={row.rowTitle} style={{ fontSize: '13px' }}>
                         &nbsp;&nbsp;&nbsp;{value}
                     </span>
                 );
@@ -82,6 +85,8 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     function RenderCellData(props: GridRenderCellParams<any, String>) {
         const { value, row } = props;
         let stringValue = value?.toString();
+        // console.log(row);
+        // let rawValue = row.emissionsMap.get('');
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
             if (stringValue && stringValue?.includes('+')) {
                 return (
@@ -130,12 +135,12 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             }
         }
     }
-
+    
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
         queryFn: () => onlineReportService().getData(selectedReport.reportId)
     });
-    const reportRows: IDimReportRow[] = data ? data : [];
+    var reportRows: IDimReportRow[] = data ? data : [];
     reportRows.forEach((reportRow, index) => {
         if (reportRow.emissionsMap) {
             for (var key in reportRow.emissionsMap) {
@@ -159,6 +164,27 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             }
         }
     });
+
+    const refreshReportData = useMutation({
+        mutationFn: async () => {
+            const resp = await onlineReportService().getData(selectedReport.reportId);
+            return resp;
+        },
+        onError: (error) => {
+            console.log(error);
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId)
+            });
+        }
+    });
+    useEffect(() => {
+        refreshReportData.mutate();
+        reportRows = refreshReportData.data;
+    }, [
+        selectedReport.refreshStatus
+    ]);
 
     return (
         <>

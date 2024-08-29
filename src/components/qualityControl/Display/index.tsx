@@ -6,12 +6,13 @@ import { IReportingYear } from '@/models/IReportingYear';
 import { onlineReportService } from '@/services/onlineReportService';
 import { qcReportService } from '@/services/qcReportService';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 export default function QcDiffReportDisplay(props) {
     const { usecase, year } = useYearUsecase();
     const filterValue = props.filterValue;
+    const queryClient = useQueryClient();
 
     const yearsListData=useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
@@ -126,6 +127,27 @@ export default function QcDiffReportDisplay(props) {
             />
         )
     }
+
+    const refreshReportData = useMutation({
+        mutationFn: async () => {
+            const resp = await onlineReportService().getData(props.selectedReport.reportId);
+            return resp;
+        },
+        onError: (error) => {
+            console.log(error);
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.ONLINE_REPORT_DATA(props.selectedReport.reportId)
+            });
+        }
+    });
+    useEffect(() => {
+        refreshReportData.mutate();
+        displayRows = refreshReportData.data;
+    }, [
+        props.selectedReport.refreshStatus
+    ]);
 
     return (
         <>
