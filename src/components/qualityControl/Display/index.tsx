@@ -7,6 +7,7 @@ import { onlineReportService } from '@/services/onlineReportService';
 import { qcReportService } from '@/services/qcReportService';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 
 export default function QcDiffReportDisplay(props) {
     const { usecase, year } = useYearUsecase();
@@ -53,7 +54,6 @@ export default function QcDiffReportDisplay(props) {
         queryFn: () => qcReportService().getQcReportData(props.selectedReport.reportId)
     });
     const reportRows: IDimQCReportRow[] = data ? data : [];
-   
     reportRows.forEach((reportRow, index) => {
         let addRow = false;
         if(reportRow.emissionsMap){
@@ -63,7 +63,7 @@ export default function QcDiffReportDisplay(props) {
                     addRow=true;
                 } 
             }
-            if(addRow){
+            if(addRow || reportRow.rowGroup===reportRow.rowTitle){
                 displayRows.push(reportRow);
             }
         }
@@ -90,7 +90,11 @@ export default function QcDiffReportDisplay(props) {
 
     function RenderCellData(props: GridRenderCellParams<any, any>){
         const {value, row} = props;
-        if (row.rowTitle !== row.rowGroup){
+        if (row.rowTitle === row.rowGroup){
+            return (
+                ''
+            );
+        } else {
             if(value < 0) {
                 return <span style={{color:"red"}}>{value}</span>
             } else {
@@ -108,10 +112,6 @@ export default function QcDiffReportDisplay(props) {
                     );
                 }
             }
-        } else {
-            return (
-                ''
-            );
         }
     };
 
