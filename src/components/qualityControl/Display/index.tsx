@@ -72,32 +72,46 @@ export default function QcDiffReportDisplay(props) {
 
     function RenderRowTitle(props: GridRenderCellParams<any, String>) {
         const { value, row } = props;
-        return (
-            <span title={row.rowTitle} style={{ fontSize: '12px' }}>
-                {value}
-            </span>
-        );
+        if (row.rowTitle === row.rowGroup) {
+            return (
+                <span title={row.rowTitle} style={{ fontSize: '15px' }}>
+                    <strong>{value}</strong>
+                </span>
+            );
+        } else {
+            return (
+                <span title={row.rowTitle} style={{ fontSize: '12px' }}>
+                    &nbsp;&nbsp;&nbsp;{value}
+                </span>
+            );
+        }
         
     }
 
     function RenderCellData(props: GridRenderCellParams<any, any>){
-        const {value} = props;
-        if(value < 0) {
-            return <span style={{color:"red"}}>{value}</span>
-        } else {
-            if (filterValue > 0 && Number.parseFloat(value) >= Number.parseFloat(filterValue)){
-                return (
-                    <span style={{ fontSize: '12px', background: 'aqua' }}>
-                        <b>{value}</b>
-                    </span>
-                );
+        const {value, row} = props;
+        if (row.rowTitle !== row.rowGroup){
+            if(value < 0) {
+                return <span style={{color:"red"}}>{value}</span>
             } else {
-                return (
-                    <span style={{ fontSize: '12px' }}>
-                        {value}
-                    </span>
-                );
+                if (filterValue > 0 && Number.parseFloat(value) >= Number.parseFloat(filterValue)){
+                    return (
+                        <span title={Number.parseFloat(value).toString()} style={{ fontSize: '12px', background: 'aqua' }}>
+                            <b>{value}</b>
+                        </span>
+                    );
+                } else {
+                    return (
+                        <span title={Number.parseFloat(value).toString()} style={{ fontSize: '12px' }}>
+                            {value}
+                        </span>
+                    );
+                }
             }
+        } else {
+            return (
+                ''
+            );
         }
     };
 
