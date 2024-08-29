@@ -84,7 +84,6 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                                 refreshReport.isLoading
                             )) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
-                            selectedReport.refreshStatus = getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
                         }
                     } else {
                         console.log(
@@ -100,10 +99,7 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
     }, [
         inProgress,
         getReportById,
-        getReportById.data,
         selectedReport,
-        selectedReport.refreshStatus,
-        refreshReport
     ]);
 
     return (

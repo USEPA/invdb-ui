@@ -5,13 +5,16 @@ import { IDimReport } from '@/models/IDimReport';
 import { IDimReportRow } from '@/models/IDimReportRow';
 import { IReportingYear } from '@/models/IReportingYear';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { onlineReportService } from '@/services/onlineReportService';
+import { useEffect } from 'react';
 
 const label = { inputProps: { 'aria-label': 'Select DimReport' } };
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { usecase, year } = useYearUsecase();
+    const queryClient = useQueryClient();
+
 
     const yearsListData = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
@@ -33,7 +36,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     ];
     yearsList.forEach((reportYear, index) => {
         headers.push({
-            field: 'y' + reportYear.year,
+            field: reportYear.year,
             headerName: reportYear.year,
             width: 66,
             sortable: false,
@@ -48,7 +51,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         const { value, row } = props;
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
             return (
-                <span title={row.rowTitle} style={{ fontSize: '16px' }}>
+                <span title={row.rowTitle} style={{ fontSize: '15px' }}>
                     <strong>{value}</strong>
                 </span>
             );
@@ -56,7 +59,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             if (row.rowSubgroup.length > 0) {
                 if (row.rowSubgroup === row.rowTitle) {
                     return (
-                        <span title={row.rowTitle} style={{ fontSize: '14px' }}>
+                        <span title={row.rowTitle} style={{ fontSize: '13px' }}>
                             <b>
                                 <i>&nbsp;&nbsp;&nbsp;{value}</i>
                             </b>
@@ -71,7 +74,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                 }
             } else {
                 return (
-                    <span title={row.rowTitle} style={{ fontSize: '14px' }}>
+                    <span title={row.rowTitle} style={{ fontSize: '13px' }}>
                         &nbsp;&nbsp;&nbsp;{value}
                     </span>
                 );
@@ -80,62 +83,36 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     }
 
     function RenderCellData(props: GridRenderCellParams<any, String>) {
-        const { value, row } = props;
-        let stringValue = value?.toString();
+        const { value, row, field } = props;
+        let rawValue = row.emissionsMap[field];
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
-            if (stringValue && stringValue?.includes('+')) {
-                return (
-                    <span title={stringValue.substring(1, stringValue.length)}>
-                        <strong>+</strong>
-                    </span>
-                );
-            } else {
-                return (
-                    <span title={stringValue}>
-                        <strong>{stringValue}</strong>
-                    </span>
-                );
-            }
+            return (
+                <span title={rawValue}>
+                    <strong>{value}</strong>
+                </span>
+            );
         } else if (row.rowSubgroup.length > 0) {
             if (row.rowSubgroup === row.rowTitle) {
-                if (stringValue && stringValue?.includes('+')) {
-                    return (
-                        <span title={stringValue.substring(1, stringValue.length)}>
-                            <strong>
-                                <i>+</i>
-                            </strong>
-                        </span>
-                    );
-                } else {
-                    return (
-                        <span title={stringValue}>
-                            <strong>
-                                <i>{stringValue}</i>
-                            </strong>
-                        </span>
-                    );
-                }
+                return (
+                    <span title={rawValue}>
+                        <strong>
+                            <i>{value}</i>
+                        </strong>
+                    </span>
+                );
             } else {
-                if (stringValue && stringValue?.includes('+')) {
-                    return <span title={stringValue.substring(1, stringValue.length)}>+</span>;
-                } else {
-                    return <span title={stringValue}>{stringValue}</span>;
-                }
+                return <span title={rawValue}>{value}</span>;
             }
         } else {
-            if (stringValue && stringValue?.includes('+')) {
-                return <span title={stringValue.substring(1, stringValue.length)}>+</span>;
-            } else {
-                return <span title={stringValue}>{stringValue}</span>;
-            }
+            return <span title={rawValue}>{value}</span>;
         }
     }
-
+    
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
         queryFn: () => onlineReportService().getData(selectedReport.reportId)
     });
-    const reportRows: IDimReportRow[] = data ? data : [];
+    var reportRows: IDimReportRow[] = data ? data : [];
     reportRows.forEach((reportRow, index) => {
         if (reportRow.emissionsMap) {
             for (var key in reportRow.emissionsMap) {
@@ -146,7 +123,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                     cellValue = '-';
                 } else {
                     if (Math.abs(Math.round(value * 100)) <= 5) {
-                        cellValue = '+' + value;
+                        cellValue = '+';
                     } else {
                         cellValue = Math.round(value * 10) / 10;
                     }
@@ -155,10 +132,31 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                         cellValue = '(' + Math.abs(cellValue) + ')';
                     }
                 }
-                reportRow['y' + key] = cellValue;
+                reportRow[key] = cellValue;
             }
         }
     });
+
+    const refreshReportData = useMutation({
+        mutationFn: async () => {
+            const resp = await onlineReportService().getData(selectedReport.reportId);
+            return resp;
+        },
+        onError: (error) => {
+            console.log(error);
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId)
+            });
+        }
+    });
+    useEffect(() => {
+        refreshReportData.mutate();
+        reportRows = refreshReportData.data;
+    }, [
+        selectedReport.refreshStatus
+    ]);
 
     return (
         <>
