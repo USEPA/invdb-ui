@@ -36,7 +36,7 @@ export default function QcDiffReportDisplay(props) {
     yearsList.forEach((reportYear, index) => {
         if(reportYear.year <= (year-2).toFixed()){
             headers.push({
-                field: 'y'+reportYear.year.toString(),
+                field: reportYear.year.toString(),
                 headerName: reportYear.year,
                 width: 120,
                 sortable: false,
@@ -59,8 +59,8 @@ export default function QcDiffReportDisplay(props) {
         let addRow = false;
         if(reportRow.emissionsMap){
             for (var key in reportRow.emissionsMap) {
-                reportRow['y'+key] = reportRow.emissionsMap[key].toExponential(4);
-                if (reportRow['y'+key] && (Number.parseFloat(reportRow['y'+key]) >= Number.parseFloat(filterValue))){
+                reportRow[key] = reportRow.emissionsMap[key].toExponential(4);
+                if (reportRow[key] && (Number.parseFloat(reportRow[key]) >= Number.parseFloat(filterValue))){
                     addRow=true;
                 } 
             }
@@ -90,7 +90,8 @@ export default function QcDiffReportDisplay(props) {
     }
 
     function RenderCellData(props: GridRenderCellParams<any, any>){
-        const {value, row} = props;
+        const { value, row, field } = props;
+        let rawValue = row.emissionsMap[field];
         if (row.rowTitle === row.rowGroup){
             return (
                 ''
@@ -101,13 +102,13 @@ export default function QcDiffReportDisplay(props) {
             } else {
                 if (filterValue > 0 && Number.parseFloat(value) >= Number.parseFloat(filterValue)){
                     return (
-                        <span title={Number.parseFloat(value).toString()} style={{ fontSize: '12px', background: 'aqua' }}>
+                        <span title={rawValue} style={{ fontSize: '12px', background: 'aqua' }}>
                             <b>{value}</b>
                         </span>
                     );
                 } else {
                     return (
-                        <span title={Number.parseFloat(value).toString()} style={{ fontSize: '12px' }}>
+                        <span title={rawValue} style={{ fontSize: '12px' }}>
                             {value}
                         </span>
                     );

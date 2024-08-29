@@ -36,7 +36,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     ];
     yearsList.forEach((reportYear, index) => {
         headers.push({
-            field: 'y' + reportYear.year,
+            field: reportYear.year,
             headerName: reportYear.year,
             width: 66,
             sortable: false,
@@ -83,56 +83,29 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     }
 
     function RenderCellData(props: GridRenderCellParams<any, String>) {
-        const { value, row } = props;
+        const { value, row, field } = props;
         let stringValue = value?.toString();
-        // console.log(row);
-        // let rawValue = row.emissionsMap.get('');
+        let rawValue = row.emissionsMap[field];
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
-            if (stringValue && stringValue?.includes('+')) {
-                return (
-                    <span title={stringValue.substring(1, stringValue.length)}>
-                        <strong>+</strong>
-                    </span>
-                );
-            } else {
-                return (
-                    <span title={stringValue}>
-                        <strong>{stringValue}</strong>
-                    </span>
-                );
-            }
+            return (
+                <span title={rawValue}>
+                    <strong>{stringValue}</strong>
+                </span>
+            );
         } else if (row.rowSubgroup.length > 0) {
             if (row.rowSubgroup === row.rowTitle) {
-                if (stringValue && stringValue?.includes('+')) {
-                    return (
-                        <span title={stringValue.substring(1, stringValue.length)}>
-                            <strong>
-                                <i>+</i>
-                            </strong>
-                        </span>
-                    );
-                } else {
-                    return (
-                        <span title={stringValue}>
-                            <strong>
-                                <i>{stringValue}</i>
-                            </strong>
-                        </span>
-                    );
-                }
+                return (
+                    <span title={rawValue}>
+                        <strong>
+                            <i>{stringValue}</i>
+                        </strong>
+                    </span>
+                );
             } else {
-                if (stringValue && stringValue?.includes('+')) {
-                    return <span title={stringValue.substring(1, stringValue.length)}>+</span>;
-                } else {
-                    return <span title={stringValue}>{stringValue}</span>;
-                }
+                return <span title={rawValue}>{stringValue}</span>;
             }
         } else {
-            if (stringValue && stringValue?.includes('+')) {
-                return <span title={stringValue.substring(1, stringValue.length)}>+</span>;
-            } else {
-                return <span title={stringValue}>{stringValue}</span>;
-            }
+            return <span title={rawValue}>{stringValue}</span>;
         }
     }
     
@@ -151,7 +124,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                     cellValue = '-';
                 } else {
                     if (Math.abs(Math.round(value * 100)) <= 5) {
-                        cellValue = '+' + value;
+                        cellValue = '+';
                     } else {
                         cellValue = Math.round(value * 10) / 10;
                     }
@@ -160,7 +133,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                         cellValue = '(' + Math.abs(cellValue) + ')';
                     }
                 }
-                reportRow['y' + key] = cellValue;
+                reportRow[key] = cellValue;
             }
         }
     });
