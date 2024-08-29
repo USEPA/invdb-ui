@@ -84,12 +84,11 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
 
     function RenderCellData(props: GridRenderCellParams<any, String>) {
         const { value, row, field } = props;
-        let stringValue = value?.toString();
         let rawValue = row.emissionsMap[field];
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
             return (
                 <span title={rawValue}>
-                    <strong>{stringValue}</strong>
+                    <strong>{value}</strong>
                 </span>
             );
         } else if (row.rowSubgroup.length > 0) {
@@ -97,15 +96,15 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                 return (
                     <span title={rawValue}>
                         <strong>
-                            <i>{stringValue}</i>
+                            <i>{value}</i>
                         </strong>
                     </span>
                 );
             } else {
-                return <span title={rawValue}>{stringValue}</span>;
+                return <span title={rawValue}>{value}</span>;
             }
         } else {
-            return <span title={rawValue}>{stringValue}</span>;
+            return <span title={rawValue}>{value}</span>;
         }
     }
     
