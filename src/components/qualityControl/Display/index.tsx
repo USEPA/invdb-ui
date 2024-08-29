@@ -59,7 +59,7 @@ export default function QcDiffReportDisplay(props) {
         if(reportRow.emissionsMap){
             for (var key in reportRow.emissionsMap) {
                 reportRow['y'+key] = reportRow.emissionsMap[key].toExponential(4);
-                if (reportRow.emissionsMap[key] && Number.parseFloat(reportRow.emissionsMap[key]) >= Number.parseFloat(filterValue)){
+                if (reportRow['y'+key] && (Number.parseFloat(reportRow['y'+key]) >= Number.parseFloat(filterValue))){
                     addRow=true;
                 } 
             }
