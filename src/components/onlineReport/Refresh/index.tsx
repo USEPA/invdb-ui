@@ -1,11 +1,10 @@
 import DisappearingAlert from '@/components/DisappearingAlert';
 import BaseButton from '@/components/base/Button';
-import { QUERY_KEY } from '@/constants/QueryKey';
 import { useAuth } from '@/context/AuthContext';
 import { IDimReport } from '@/models/IDimReport';
 import { onlineReportService } from '@/services/onlineReportService';
 import { CircularProgress } from '@mui/material';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 
@@ -17,7 +16,6 @@ export default function RefreshReport({
     setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
 }) {
     const intervalId = useRef<NodeJS.Timeout>();
-    const queryClient = useQueryClient();
     const { user } = useAuth();
     const [inProgress, setInProgress] = useState(false);
     const [message, setMessage] = useState('');
@@ -28,16 +26,21 @@ export default function RefreshReport({
             setInProgress(true);
             selectedReport.refreshStatus = 'Processing..';
             var reportTitle = selectedReport.reportTitle;
-            var status = await onlineReportService().refreshReport(
+            var refreshedReport = await onlineReportService().refreshReport(
                 selectedReport.reportId,
                 user ? user.userId : 0
             );
-            if (status !== 'Error'){
-                setMessage('Report ' + reportTitle + ' refreshed successfully.');
+            if (refreshedReport.refreshStatus !== 'Error'){
+                setAlertType('success');
+                setMessage('Report "' + reportTitle + '" refreshed successfully.');
             } else {
                 setAlertType('error');
-                setMessage('Error refreshing report: ' + reportTitle);
-            }        },
+                setMessage('Error refreshing report: "' + reportTitle + "'");
+            }
+            // setSelectedReport(refreshedReport);  I tried updating report status as soon as this is complete, 
+            // but this creates a conflict with the getReportById() mutation resulting in a brief incorrect status displayed after processing completes,
+            // so instead we'll have to settle for a brief delay until next iteration of getReportById();
+        },
         onError: (error) => {
             setAlertType('error');
             setMessage('Error refreshing report: ' + selectedReport.reportTitle);
@@ -47,7 +50,7 @@ export default function RefreshReport({
 
     const handleClick = () => {
         if (selectedReport) {
-            refreshReport.mutateAsync();
+            refreshReport.mutate();
         } else {
             alert('Select Report');
         }
@@ -64,7 +67,6 @@ export default function RefreshReport({
     const getReportById = useMutation({
         mutationFn: async () => {
             const resp = await onlineReportService().getReportById(selectedReport.reportId);
-            // console.log(resp);
             return resp;
         },
         onError: (error) => {
@@ -77,21 +79,16 @@ export default function RefreshReport({
             // Set up an interval to fetch data every 2 sec (2000 milliseconds)
             intervalId.current = setInterval(() => {
                 // console.log('Checking reportStatus for selected report: ' + selectedReport.reportName);
-                getReportById.mutateAsync();
-                // console.log('waiting for data');
+                getReportById.mutate();
                 if (!!getReportById.data) {
-                    // console.log(getReportById.data);
                     if (selectedReport.reportId == getReportById.data.reportId) {
-                        if (
-                            !(
-                                (getReportById.data.refreshStatus == 'Ready' ||
+                        if (!((getReportById.data.refreshStatus == 'Ready' ||
                                     getReportById.data.refreshStatus == 'Error' ||
                                     getReportById.data.refreshStatus == '') &&
-                                refreshReport.isLoading
-                            )
+                                refreshReport.isLoading)
                         ) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
-                        }
+                        } 
                     } else {
                         console.log(
                             "Stale data: request and response report_id didn't match. Ignoring until next iteration. "
@@ -109,7 +106,8 @@ export default function RefreshReport({
         getReportById.data,
         selectedReport,
         selectedReport.refreshStatus,
-        refreshReport
+        refreshReport,
+        refreshReport.isLoading
     ]);
 
     return (

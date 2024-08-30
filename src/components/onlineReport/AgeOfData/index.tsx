@@ -14,9 +14,6 @@ export default function AgeOfData({ selectedReport }: { selectedReport: IDimRepo
     });
     const onlineReportsDataAge: string = isLoading ? 'Loading...' : data ? (data as string) : '';
 
-    // console.log(onlineReportsDataAge);
-    // console.log(selectedReport.reportRefreshDate);
-
     const dataAge = dateUtil().formatDate(onlineReportsDataAge);
     const reportAge = dateUtil().formatDate(selectedReport.reportRefreshDate);
 
