@@ -91,7 +91,6 @@ export default function RefreshReport({
                             )
                         ) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
-                            selectedReport.refreshStatus = getReportById.data.refreshStatus; //for some reason, this needs to be done explicitly despite previous line, or else we might get stuck with previous value
                         }
                     } else {
                         console.log(
