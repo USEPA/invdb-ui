@@ -87,24 +87,26 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         let rawValue = row.emissionsMap[field];
         if (!row.rowGroup || row.rowTitle === row.rowGroup) {
             return (
-                <span title={rawValue}>
-                    <strong>{value}</strong>
+                <span title={rawValue} style={{ fontSize: '14px' }}>
+                    <strong>
+                        {value}
+                    </strong>
                 </span>
             );
         } else if (row.rowSubgroup.length > 0) {
             if (row.rowSubgroup === row.rowTitle) {
                 return (
-                    <span title={rawValue}>
+                    <span title={rawValue} style={{ fontSize: '13px' }}>
                         <strong>
                             <i>{value}</i>
                         </strong>
                     </span>
                 );
             } else {
-                return <span title={rawValue}>{value}</span>;
+                return <span title={rawValue} style={{ fontSize: '13px' }}>{value}</span>;
             }
         } else {
-            return <span title={rawValue}>{value}</span>;
+            return <span title={rawValue} style={{ fontSize: '13px' }}>{value}</span>;
         }
     }
     
