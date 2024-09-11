@@ -7,10 +7,11 @@ import { dimService } from '@/services/dimService';
 import { ISourceName } from '@/models/ISourceName';
 import SourceFileLoad from '@/components/sourceFile/Load';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function SourceFile() {
     const { usecase, year } = useYearUsecase();
+    const [sourceNames, setSourceNames] = useState<ISourceName[]>([]);
     useEffect(() => {
         document.title = 'InvDB Data Files';
     });
@@ -18,8 +19,20 @@ export default function SourceFile() {
         queryKey: QUERY_KEY.SOURCE_NAMES(usecase.id),
         queryFn: () => dimService().getSourceNamesByLayer(usecase.id)
     });
+    useEffect(() => {
+        if (!isLoading) {
+            const results = data ? (data as ISourceName[]) : [];
+            setSourceNames(
+                results.map((r) => {
+                    return {
+                        id: r.id,
+                        name: r.name.trim().toLowerCase()
+                    };
+                })
+            );
+        }
+    }, [data, isLoading]);
     if (isLoading) return <div>Loading...</div>;
-    const sourceNames: ISourceName[] = data as ISourceName[];
     return (
         <>
             <Grid container spacing={2}>

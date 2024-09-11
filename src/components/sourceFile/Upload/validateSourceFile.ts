@@ -23,8 +23,8 @@ export async function validateSourceFile(
             } else {
                 const worksheet = workbook.Sheets[sheetName];
                 // 2. Cell C8:  Source - lookup in Dim_SourceFile_Names
-                const sourceName = readExcelCell(worksheet, 'c8');
-                if (sourceNames.findIndex((s) => s.name === sourceName) < 0) {
+                const sourceName = readExcelCell(worksheet, 'c8').trim();
+                if (sourceNames.findIndex((s) => s.name === sourceName.toLowerCase()) < 0) {
                     errors.push(ERROR_MESSAGE.INVALID_SOURCENAME(sourceName));
                 }
                 //3. Cell C11: Publication Year not equal to selected usecase year
