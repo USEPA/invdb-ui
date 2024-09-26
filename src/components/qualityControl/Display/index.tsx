@@ -131,7 +131,7 @@ export default function QcDiffReportDisplay(props) {
 
     const refreshReportData = useMutation({
         mutationFn: async () => {
-            const resp = await onlineReportService().getData(props.selectedReport.reportId);
+            const resp = await qcReportService().getQcReportData(props.selectedReport.reportId);
             return resp;
         },
         onError: (error) => {
@@ -139,16 +139,14 @@ export default function QcDiffReportDisplay(props) {
         },
         onSettled: () => {
             queryClient.invalidateQueries({
-                queryKey: QUERY_KEY.ONLINE_REPORT_DATA(props.selectedReport.reportId)
+                queryKey: QUERY_KEY.QC_COMP_REPORT_DATA(props.selectedReport.reportId)
             });
         }
     });
     useEffect(() => {
         refreshReportData.mutate();
         displayRows = refreshReportData.data;
-    }, [
-        props.selectedReport.refreshStatus
-    ]);
+    }, [props.selectedReport.refreshStatus]);
 
     return (
         <>
