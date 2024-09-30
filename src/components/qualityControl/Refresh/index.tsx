@@ -74,12 +74,8 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                 getReportById.mutate();
                 if (!!getReportById.data) {
                     if (selectedReport.reportId == getReportById.data.reportId) {
-                        if (!(
-                                (getReportById.data.refreshStatus == 'Ready' ||
-                                    getReportById.data.refreshStatus == 'Error' ||
-                                    getReportById.data.refreshStatus == '') &&
-                                refreshReport.isLoading
-                            )) {
+                        const isRefreshStatusValid = ['Ready', 'Error', ''].includes(getReportById.data.refreshStatus);
+                        if (!isRefreshStatusValid || !refreshReport.isLoading) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
                         }
                     } else {
