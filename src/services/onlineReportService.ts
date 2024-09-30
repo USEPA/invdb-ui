@@ -9,11 +9,7 @@ export function onlineReportService() {
             year: reportingYear
         });
     };
-    const getYears = async (reportingYear: number) => {
-        return httpService.getJSON('/onlineReport/years', {
-            year: reportingYear
-        });
-    };
+
     const refreshReport = async (reportId: number, userId: number) => {
         return httpService.getJSON('/onlineReport/refresh', {
             reportId: reportId,
@@ -41,7 +37,6 @@ export function onlineReportService() {
 
     return {
         refreshReport,
-        getYears,
         getDataAge,
         getData,
         getReportById,

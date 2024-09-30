@@ -1,7 +1,6 @@
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import CircularProgress from '@mui/material/CircularProgress';
 import './styles.scss';
-import { isOverflown } from '@mui/x-data-grid/utils/domUtils';
 
 export default function DataTable({
     columns,
@@ -14,14 +13,14 @@ export default function DataTable({
     rows: any[];
     rowIdColumn?: string;
     loading?: boolean;
-    customStyle?: React.CSSProperties
+    customStyle?: React.CSSProperties;
 }) {
     const getRowId = (row: any) => row[rowIdColumn];
     if (!loading && rows.length === 0) {
         return <div>No data available</div>;
     }
     return (
-        <div style={{ width: '100%'}}>
+        <div style={{ width: '100%' }}>
             {loading ? (
                 <CircularProgress />
             ) : (
@@ -29,7 +28,7 @@ export default function DataTable({
                     initialState={{
                         pagination: {
                             paginationModel: { pageSize: 100 }
-                        } 
+                        }
                     }}
                     columns={columns}
                     rows={rows}
@@ -39,7 +38,7 @@ export default function DataTable({
                     density="compact"
                     columnBuffer={33}
                     hideFooter={rows.length >= 100 ? false : true}
-                    style={customStyle} 
+                    style={customStyle}
                 />
             )}
         </div>

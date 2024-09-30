@@ -36,6 +36,12 @@ export function dimService() {
         });
     };
 
+    const getTimeSeries = async (reportingYear: number) => {
+        return httpService.getJSON('/dim/timeSeries', {
+            year: reportingYear
+        });
+    };
+
     return {
         getAllUsecases,
         getAllPubYears,
@@ -43,6 +49,7 @@ export function dimService() {
         getArchiveEventType,
         getExcelReport,
         getReports,
-        getReportRows
+        getReportRows,
+        getTimeSeries
     };
 }
