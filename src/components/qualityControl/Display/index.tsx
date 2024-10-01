@@ -146,7 +146,7 @@ export default function QcDiffReportDisplay(props) {
     useEffect(() => {
         refreshReportData.mutate();
         displayRows = refreshReportData.data;
-    }, [props.selectedReport.refreshStatus]);
+    }, [props.selectedReport.reportRefreshDate]);
 
     return (
         <>
