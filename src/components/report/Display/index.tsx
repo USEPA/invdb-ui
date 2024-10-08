@@ -6,7 +6,7 @@ import { IReport } from '@/models/IReport';
 import { reportService } from '@/services/reportService';
 
 import Checkbox from '@mui/material/Checkbox';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import ReportDownload from '../Download';
@@ -44,11 +44,11 @@ export default function ReportDisplay() {
             field: 'loadedDate',
             headerName: 'Loaded',
             flex: 0.75,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         { field: 'loadedBy', headerName: 'Loaded By', flex: 0.75 },
@@ -74,11 +74,11 @@ export default function ReportDisplay() {
             field: 'processedDate',
             headerName: 'Processed',
             flex: 0.75,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         { field: 'attachmentName', headerName: 'File Name', flex: 1 }

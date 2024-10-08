@@ -8,8 +8,8 @@ import { ISourceName } from '@/models/ISourceName';
 import { sourceFileService } from '@/services/sourceFileService';
 
 import Checkbox from '@mui/material/Checkbox';
-import Grid from '@mui/material/Unstable_Grid2';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import Grid from '@mui/material/Grid2';
+import { GridCellParams, GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { MdOutlineWarningAmber } from 'react-icons/md';
@@ -68,11 +68,11 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
             field: 'loadedDate',
             headerName: 'Loaded',
             flex: 0.9,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         {
@@ -102,11 +102,11 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
             field: 'processedDate',
             headerName: 'Processed',
             flex: 1,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         { field: 'attachmentName', headerName: 'Data File Name', flex: 1 },
@@ -157,7 +157,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
     return (
         <>
             <Grid container rowSpacing={1}>
-                <Grid xs={6}>
+                <Grid size={{ xs: 6 }}>
                     {sourceFiles.length > 0 && (
                         <div
                             style={{
@@ -169,7 +169,7 @@ export default function SourceFileDisplay({ sourceNames }: { sourceNames: ISourc
                         </div>
                     )}
                 </Grid>
-                <Grid xs={6}>
+                <Grid size={{ xs: 6 }}>
                     <SourceFileMissing sourceNames={sourceNames} sourceFiles={sourceFiles} />
                 </Grid>
             </Grid>

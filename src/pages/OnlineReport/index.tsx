@@ -1,12 +1,12 @@
 import AgeOfData from '@/components/onlineReport/AgeOfData';
 import OnlineReportDisplay from '@/components/onlineReport/Display';
 import OnlineReportDownload from '@/components/onlineReport/Download';
+import RefreshReport from '@/components/onlineReport/Refresh';
 import OnlineReportSelect from '@/components/onlineReport/Select';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
 import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
 import { useEffect, useState } from 'react';
-
 
 export default function OnlineReport() {
     const { usecase, year } = useYearUsecase();
@@ -44,29 +44,40 @@ export default function OnlineReport() {
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Select Reports</h4>
-                        <OnlineReportSelect selectedReport={selectedReport} setSelectedReport={setSelectedReport} /> 
+                        <OnlineReportSelect setSelectedReport={setSelectedReport} />
                     </Paper>
                 </Grid>
                 <Grid item xs={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
-                        <AgeOfData selectedReport={selectedReport} /> 
+                        <AgeOfData reportRefreshDate={selectedReport.reportRefreshDate} />
                     </Paper>
                 </Grid>
-                <Grid item xs={2} lg={4} style={{ display: 'flex' }}> 
+                <Grid item xs={2} lg={4} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
                         <OnlineReportDownload selectedReport={selectedReport} />
                     </Paper>
                 </Grid>
-                {selectedReport.reportId > 0 && <Grid item xs={12} >
-                    <Box>
-                        <Card>
-                            <CardContent >
-                                <OnlineReportDisplay selectedReport={selectedReport}/>
-                            </CardContent>
-                        </Card>
-                    </Box>
-                </Grid>}
+                {selectedReport.reportId > 0 && (
+                    <>
+                        <Grid item xs={12}>
+                            <RefreshReport
+                                selectedReport={selectedReport}
+                                setSelectedReport={setSelectedReport}
+                            />
+                        </Grid>
+
+                        <Grid item xs={12}>
+                            <Box>
+                                <Card>
+                                    <CardContent>
+                                        <OnlineReportDisplay selectedReport={selectedReport} />
+                                    </CardContent>
+                                </Card>
+                            </Box>
+                        </Grid>
+                    </>
+                )}
             </Grid>
         </>
     );

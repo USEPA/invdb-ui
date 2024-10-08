@@ -11,7 +11,7 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Checkbox from '@mui/material/Checkbox';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import JsonView from '../JsonView';
@@ -95,11 +95,11 @@ export default function Refined() {
             field: 'lastRefinedDate',
             headerName: 'Last Redacted/Refined',
             flex: 0.75,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         {

@@ -1,5 +1,3 @@
-import { IOnlineReportOutput } from "./IOnlineReportOutput";
-
 export interface IDimReportRow {
     reportId: number;
     reportRowId: number;

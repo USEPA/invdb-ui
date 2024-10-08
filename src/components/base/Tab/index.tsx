@@ -4,6 +4,7 @@ import Tab from '@mui/material/Tab';
 import React from 'react';
 import './styles.scss';
 import { makeStyles } from '@mui/styles';
+import { Theme } from '@mui/material/styles';
 
 interface BaseTabsProps {
     tabNames: string[]; // Define a type for the expected props
@@ -12,7 +13,7 @@ interface BaseTabsProps {
 }
 
 // Custom styles for tabs
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     tabContainer: {
         flexGrow: 1,
         backgroundColor: theme.palette.background.paper,
