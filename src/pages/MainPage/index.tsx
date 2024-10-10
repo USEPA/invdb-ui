@@ -63,7 +63,7 @@ export default function MainPage() {
     };
     const handleChangeYear = (value: IPublicationYear) => {
         setOpen(false);
-        setYear(value.pubYear);
+        if (value.pubYear) { setYear(value.pubYear); }
     };
     if (isLoading) {
         return <div>Loading...</div>;
