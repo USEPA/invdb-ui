@@ -23,13 +23,14 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                 selectedReport.reportId,
                 user ? user.userId : 0
             );
-            if (refreshedReport.refreshStatus !== 'Error'){
+            if (refreshedReport.refreshStatus !== 'Error') {
                 setAlertType('success');
                 setMessage('Report "' + reportTitle + '" refreshed successfully.');
             } else {
                 setAlertType('error');
                 setMessage('Error refreshing report: "' + reportTitle + '"');
             }
+
             // setSelectedReport(refreshedReport); I tried updating report status as soon as this is complete, 
             // but this creates a conflict with the getReportById() mutation resulting in a brief incorrect status displayed after processing completes,
             // so instead we'll have to settle for a brief delay until next iteration of getReportById();
@@ -79,10 +80,7 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
                         }
                     } else {
-                        console.log(
-                            "Stale data: request and response report_id didn't match. Ignoring until next iteration. "
-                        );
-                        //do nothing
+                        console.log("Stale data: request and response report_id didn't match. Ignoring until next iteration.");
                     }
                 }
             }, 2000);
@@ -126,7 +124,7 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                 </>
             )}
             {message && (
-                <DisappearingAlert message={message} severity={alertType} duration={6000} />
+                <DisappearingAlert message={message} severity={alertType} duration={6000} onClose={() => setMessage('')} />
             )}
         </>
     );

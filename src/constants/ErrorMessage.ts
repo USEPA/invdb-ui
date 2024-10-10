@@ -2,6 +2,8 @@ export const ERROR_MESSAGE = {
     MISSING_SHEET: (sheetName: string) =>
         `The Excel file must contain the "${sheetName}" worksheet.`,
     INVALID_SOURCENAME: (sourceName: string) => `Invalid source name: ${sourceName}.`,
+    MISSING_TEMPLATE_3_SOURCENAME: (sector: string, subsector: string, category: string, subcategory1: string) => 
+        `No source name found with [sector, subsector, category and subcategory1] combo: [${sector}, ${subsector}, ${category}, ${subcategory1}]`,
     INVALID_YEAR: (cellYear: number, useCaseYear: number) =>
         `Publication Year ${cellYear} in excel doesn't match with the selected Year ${useCaseYear}`,
     INVALID_COLUMNHEADER: (header: string, position: string) =>

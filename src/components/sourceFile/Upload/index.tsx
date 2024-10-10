@@ -14,7 +14,7 @@ export default function SourceFileUpload({ sourceNames }: { sourceNames: ISource
     ];
     const invalidateQueryKey: QueryKey = QUERY_KEY.SOURCE_FILES(usecase.id, year);
     const queryFunction = (formData: FormData) => sourceFileService().createSourceFiles(formData);
-    const validateFunction = (file: File) => validateSourceFile(file, sourceNames, year);
+    const validateFunction = (file: File) => validateSourceFile(file, sourceNames, year, usecase.id);
 
     return (
         <FileUpload

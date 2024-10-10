@@ -25,7 +25,7 @@ export default function YearDialog(props: YearDialogProps) {
         <Dialog open={props.open} onClose={() => props.onClose()}>
             <DialogContent>
                 <DialogContentText id="alert-dialog-description">
-                    At this time, the expected/defualt year to be working in is {props.year}. You
+                    At this time, the expected/default year to be working in is {props.year}. You
                     can choose to review and/or work in another year below.
                 </DialogContentText>
                 <YearDropdown

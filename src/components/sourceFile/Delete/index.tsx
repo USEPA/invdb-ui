@@ -6,7 +6,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function SourceFileDelete({ ids }: { ids: number[] }) {
     const { usecase, year } = useYearUsecase();
-    const queryFunction = (fileIds: number[]) => sourceFileService().deleteSourceFiles(fileIds);
+    const queryFunction = (fileIds: number[]) => sourceFileService().deleteSourceFiles(fileIds, usecase.id);
     const queryKey: QueryKey = QUERY_KEY.SOURCE_FILES(usecase.id, year);
     return <FileDelete fileIds={ids} invalidateQueryKey={queryKey} queryFunction={queryFunction} />;
 }

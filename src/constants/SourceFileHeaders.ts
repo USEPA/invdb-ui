@@ -1,4 +1,4 @@
-export const SOURCEFILE_HEADERS = [
+const TEMPLATE_2_HEADERS = [
     { name: 'Data Type', column: 'a' },
     { name: 'Sector', column: 'b' },
     { name: 'Subsector', column: 'c' },
@@ -52,3 +52,69 @@ export const SOURCEFILE_HEADERS = [
     { name: '2021', column: 'az' },
     { name: '2022', column: 'ba' }
 ];
+
+const TEMPLATE_3_HEADERS = [
+    { name: 'Data Type', column: 'a' },
+    { name: 'Sector', column: 'b' },
+    { name: 'Subsector', column: 'c' },
+    { name: 'Category', column: 'd' },
+    { name: 'Subcategory1', column: 'e' },
+    { name: 'Subcategory2', column: 'f' },
+    { name: 'Subcategory3', column: 'g' },
+    { name: 'Subcategory4', column: 'h' },
+    { name: 'Subcategory5', column: 'i' },
+    { name: 'Carbon Pool', column: 'j' },
+    { name: 'Fuel1', column: 'k' },
+    { name: 'Fuel2', column: 'l' },
+    { name: 'GeoRef', column: 'm' },
+    { name: 'Exclude', column: 'n' },
+    { name: 'CRT Code', column: 'o' },
+    { name: 'ID', column: 'p' },
+    { name: 'Sensitive (Y or N)', column: 'q' },
+    { name: 'GHG Category', column: 's' },
+    { name: 'GHG', column: 't' },
+    { name: 'GWP', column: 'u' },
+    { name: '1990', column: 'v' },
+    { name: '1991', column: 'w' },
+    { name: '1992', column: 'x' },
+    { name: '1993', column: 'y' },
+    { name: '1994', column: 'z' },
+    { name: '1995', column: 'aa' },
+    { name: '1996', column: 'ab' },
+    { name: '1997', column: 'ac' },
+    { name: '1998', column: 'ad' },
+    { name: '1999', column: 'ae' },
+    { name: '2000', column: 'af' },
+    { name: '2001', column: 'ag' },
+    { name: '2002', column: 'ah' },
+    { name: '2003', column: 'ai' },
+    { name: '2004', column: 'aj' },
+    { name: '2005', column: 'ak' },
+    { name: '2006', column: 'al' },
+    { name: '2007', column: 'am' },
+    { name: '2008', column: 'an' },
+    { name: '2009', column: 'ao' },
+    { name: '2010', column: 'ap' },
+    { name: '2011', column: 'aq' },
+    { name: '2012', column: 'ar' },
+    { name: '2013', column: 'as' },
+    { name: '2014', column: 'at' },
+    { name: '2015', column: 'au' },
+    { name: '2016', column: 'av' },
+    { name: '2017', column: 'aw' },
+    { name: '2018', column: 'ax' },
+    { name: '2019', column: 'ay' },
+    { name: '2020', column: 'az' },
+    { name: '2021', column: 'ba' },
+    { name: '2022', column: 'bb' },
+    { name: '2023', column: 'bc' }
+];
+
+export const HEADER_ROW = {
+    2: 16, 3: 1
+}
+
+export const SOURCEFILE_HEADERS = {
+    2: TEMPLATE_2_HEADERS,
+    3: TEMPLATE_3_HEADERS
+};

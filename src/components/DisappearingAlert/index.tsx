@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
 
-const DisappearingAlert = ({ message, severity, duration }) => {
+const DisappearingAlert = ({ message, severity, duration, onClose = () => {} }) => {
     const [open, setOpen] = useState(true);
 
     const handleClose = (event, reason) => {
@@ -11,6 +11,7 @@ const DisappearingAlert = ({ message, severity, duration }) => {
             return;
         }
         setOpen(false);
+        onClose();
     };
 
     return (

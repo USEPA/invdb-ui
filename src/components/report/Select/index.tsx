@@ -12,7 +12,7 @@ import { useState } from 'react';
 export default function ReportSelect() {
     const { usecase, year } = useYearUsecase();
     const queryClient = useQueryClient();
-    const [isDisabled, setDisabled] = useState(false);
+    const [isDisabled, setDisabled] = useState(true);
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
     const [excelReport, setExcelReport] = useState<IExcelReport>({
@@ -43,10 +43,13 @@ export default function ReportSelect() {
             });
         }
     });
+
+    const {isLoading: isCreatingReport} = createReport;
+
     if (isLoading) return <>Loading...</>;
     const excelReports: IExcelReport[] = data ? (data as IExcelReport[]) : [];
     const handleClick = () => {
-        if (excelReport) {
+        if (excelReport && excelReport.id !== 0) {
             setDisabled(true);
             createReport.reset();
             createReport.mutate();
@@ -58,7 +61,11 @@ export default function ReportSelect() {
         <>
             <FormControl fullWidth>
                 <InputLabel id="event-type-label">Event Type</InputLabel>
-                <Select labelId="event-type-label" value={excelReport.id} label="Event Type *">
+                <Select labelId="event-type-label" value={excelReport.id} label="Event Type *"
+                onChange={(e) => {const selectedReport = excelReports.find(et => et.id === e.target.value);
+                                  setExcelReport(selectedReport || { filename: '', id: 0, reportName: '' });
+                                   setDisabled(!selectedReport); 
+                                   }} >
                     <MenuItem value="0">-- Select --</MenuItem>
                     {excelReports.map((et, index) => (
                         <MenuItem
@@ -74,9 +81,9 @@ export default function ReportSelect() {
             </FormControl>
             <br />
             <br />
-            <BaseButton size="small" disabled={isDisabled} onClick={handleClick}>
+            <BaseButton size="small" disabled={isDisabled || isCreatingReport} onClick={handleClick}>
                 Upload
-                {isDisabled && <CircularProgress size={24} color="inherit" />}
+                {isCreatingReport && <CircularProgress size={24} color="inherit" />}
             </BaseButton>
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />

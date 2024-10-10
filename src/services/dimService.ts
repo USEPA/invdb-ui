@@ -42,6 +42,16 @@ export function dimService() {
         });
     };
 
+    const checkTemplate3DimSourceNameExists = async (
+        layerId: number, year: number,
+        sector: string, subsector: string,
+        category: string, subcategory1: string) => {
+
+        return httpService.getJSON('/dim/checkTemplate3SourceName', {
+            layerId, year, sector, subsector, category, subcategory1
+        })
+    };
+
     return {
         getAllUsecases,
         getAllPubYears,
@@ -51,5 +61,6 @@ export function dimService() {
         getReports,
         getReportRows,
         getTimeSeries
+        checkTemplate3DimSourceNameExists,
     };
 }

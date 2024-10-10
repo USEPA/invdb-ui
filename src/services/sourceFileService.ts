@@ -44,9 +44,10 @@ export function sourceFileService() {
         });
     };
 
-    const deleteSourceFiles = async (sourceFileIds: number[]) => {
+    const deleteSourceFiles = async (sourceFileIds: number[], layerId: number) => {
         return httpService.post('/sourceFiles/delete', {
-            sourceFileIds: sourceFileIds.join(',')
+            sourceFileIds: sourceFileIds.join(','),
+            layerId
         });
     };
 
