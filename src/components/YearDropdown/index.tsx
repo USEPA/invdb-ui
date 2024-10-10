@@ -14,11 +14,7 @@ export function YearDropdown({
 }) {
     const [selectedOption, setSelectedOption] = useState<IDimPublicationYear | null>(null);
     const filterYears = (data: IDimPublicationYear[]) => {
-        if (currentYear) {
-            return data.filter((dimyear: IDimPublicationYear) => dimyear.pubYear < currentYear);
-        } else {
             return data;
-        }
     };
     const { data, isLoading } = useQuery({
         queryKey: ['pubYears'],
@@ -37,15 +33,17 @@ export function YearDropdown({
         }
     };
 
+    const currentPubYear = data?.find(year => year.pubYear === currentYear);
+
     if (isLoading) {
         return <div>...Loading...</div>;
     }
     return (
         <Select
-            value={selectedOption ? selectedOption.pubYearId + '' : ''}
-            label="Year"
+            value={selectedOption ? selectedOption.pubYearId + '' : currentPubYear?.pubYearId + ''}
             onChange={handleChange}
             fullWidth
+            displayEmpty
         >
             {data?.map((year: IDimPublicationYear) => (
                 <MenuItem
