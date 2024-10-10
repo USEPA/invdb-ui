@@ -10,7 +10,7 @@ import { publicationService } from '@/services/publicationService';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import JsonView from '../JsonView';
@@ -121,22 +121,22 @@ export default function Unredacted() {
             field: 'lastImportDate',
             headerName: 'Last Import',
             flex: 0.5,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         {
             field: 'lastRefinedDate',
             headerName: 'Last Redacted/Refined',
             flex: 0.5,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         {

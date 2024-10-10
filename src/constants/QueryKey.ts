@@ -41,18 +41,16 @@ export const QUERY_KEY = {
 
     // Online Reports
     DIM_REPORT_ROWS: (reportId: number) => ['reportId', reportId],
+    DIM_REPORT_BY_ID: (reportId: number) => ['dimReport', reportId],
     DIM_REPORTS: (usecaseId: number, year: number) => ['dimReports', usecaseId, year],
     ONLINE_REPORTS_DATA_AGE: (usecaseId: number, year: number) => [
         'onlineReportsDataAge',
         usecaseId,
         year
     ],
-    ONLINE_REPORT_REFRESH: (reportId: number, userId: number) => [
-        'onlineReportRefresh',
-        reportId,
-        userId
-    ],
     ONLINE_REPORT_DATA: (reportId: number) => ['onlineReportData', reportId],
+    ONLINE_REPORT_EMISSIONSMMTYR: (reportId: number) => ['onlineReportEmissionsMMTYr', reportId],
+    ONLINE_REPORT_EMISSIONSCHNG: (reportId: number) => ['onlineReportEmissionsChng', reportId],
     ONLINE_REPORT_YEARS: (year: number) => ['onlineReportYears', year],
     ONLINE_REPORT_BY_ID: (reportId: number) => ['onlineReport', reportId],
 

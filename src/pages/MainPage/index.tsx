@@ -14,7 +14,7 @@ import {
     ToggleButton,
     ToggleButtonGroup
 } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
+import Grid from '@mui/material/Grid2';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
@@ -76,7 +76,7 @@ export default function MainPage() {
                 pageTitle={page && page.details ? page.details.title : 'InvDB'}
             />
             <Grid container spacing={2}>
-                <Grid xs={6}>
+                <Grid size={{ xs: 6 }}>
                     <Box
                         sx={{
                             backgroundColor: '#3377aa'
@@ -86,14 +86,14 @@ export default function MainPage() {
                             <CardContent>
                                 <h4>Year & Use Case</h4>
                                 <Grid container rowSpacing={2}>
-                                    <Grid xs={4}>
+                                    <Grid size={{ xs: 4 }}>
                                         <b>Year: </b>
                                     </Grid>
-                                    <Grid xs={8}>{year}</Grid>
-                                    <Grid xs={4}>
+                                    <Grid size={{ xs: 8 }}>{year}</Grid>
+                                    <Grid size={{ xs: 4 }}>
                                         <b>Use Case: </b>
                                     </Grid>
-                                    <Grid xs={8}>
+                                    <Grid size={{ xs: 8 }}>
                                         <ToggleButtonGroup
                                             sx={{
                                                 display: 'grid',
@@ -135,7 +135,7 @@ export default function MainPage() {
                         </Card>
                     </Box>
                 </Grid>
-                <Grid xs={6}>
+                <Grid size={{ xs: 6 }}>
                     <div
                         dangerouslySetInnerHTML={{
                             __html:

@@ -9,15 +9,10 @@ export function onlineReportService() {
             year: reportingYear
         });
     };
-    const getYears = async (reportingYear: number) => {
-        return httpService.getJSON('/onlineReport/years', {
-            year: reportingYear
-        });
-    };
-    const refreshReport = async (reportId: number, userId: number) => {
+
+    const refreshReport = async (reportId: number) => {
         return httpService.getJSON('/onlineReport/refresh', {
-            reportId: reportId,
-            userId: userId
+            reportId: reportId
         });
     };
     const getData = async (reportId: number) => {
@@ -38,13 +33,32 @@ export function onlineReportService() {
             reportId: reportId
         });
     };
+    const getReportRowsMetadata = async (reportId: number) => {
+        return httpService.getJSON('/onlineReport/getReportRowsMetadata', {
+            reportId: reportId
+        });
+    };
+
+    const getEmissionsMMTYr = async (reportId: number) => {
+        return httpService.getJSON('/onlineReport/getEmissionsMMTYr', {
+            reportId: reportId
+        });
+    };
+
+    const getEmissionsChange = async (reportId: number) => {
+        return httpService.getJSON('/onlineReport/getEmissionsChange', {
+            reportId: reportId
+        });
+    };
 
     return {
         refreshReport,
-        getYears,
         getDataAge,
         getData,
         getReportById,
-        download
+        download,
+        getReportRowsMetadata,
+        getEmissionsMMTYr,
+        getEmissionsChange
     };
 }

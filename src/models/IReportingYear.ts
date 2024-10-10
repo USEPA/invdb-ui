@@ -1,4 +1,4 @@
 export interface IReportingYear {
     yearId: number;
-    year: string;
+    year: number;
 }

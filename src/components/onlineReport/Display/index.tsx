@@ -1,175 +1,93 @@
-import DataTable from '@/components/base/DataTable';
+import { BaseTabs } from '@/components/base/Tab';
+import { BaseTabPanel } from '@/components/base/Tab/BaseTabPanel';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
-import { IDimReportRow } from '@/models/IDimReportRow';
-import { IReportingYear } from '@/models/IReportingYear';
-import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 import { onlineReportService } from '@/services/onlineReportService';
-import { useEffect } from 'react';
-
-const label = { inputProps: { 'aria-label': 'Select DimReport' } };
+import { Box, CircularProgress } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
+import React, { useEffect, useRef, useState } from 'react';
+import EmissionsChange from './EmissionsChange';
+import EmissionsMMTYr from './EmissionsMMTYr';
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
-    const { usecase, year } = useYearUsecase();
-    const queryClient = useQueryClient();
-
-
-    const yearsListData = useQuery({
-        queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
-        queryFn: () => onlineReportService().getYears(year)
-    }).data;
-    const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
-
-    const headers: GridColDef[] = [
-        {
-            field: 'rowTitle',
-            headerName: selectedReport.reportRowsHeader,
-            width: 404,
-            // resizable: true, //requires pro version
-            sortable: false,
-            hideSortIcons: true,
-            hideable: false,
-            renderCell: RenderRowTitle
-        }
-    ];
-    yearsList.forEach((reportYear, index) => {
-        headers.push({
-            field: reportYear.year,
-            headerName: reportYear.year,
-            width: 66,
-            sortable: false,
-            disableColumnMenu: true,
-            hideable: !((((Number.parseInt(reportYear.year)-1990) %15 ) == 0 ) ||
-                         ((Number.parseInt(reportYear.year) > (year-7)))),
-            renderCell: RenderCellData
-        });
-    });
-
-    function RenderRowTitle(props: GridRenderCellParams<any, String>) {
-        const { value, row } = props;
-        if (!row.rowGroup || row.rowTitle === row.rowGroup) {
-            return (
-                <span title={row.rowTitle} style={{ fontSize: '15px' }}>
-                    <strong>{value}</strong>
-                </span>
-            );
-        } else {
-            if (row.rowSubgroup.length > 0) {
-                if (row.rowSubgroup === row.rowTitle) {
-                    return (
-                        <span title={row.rowTitle} style={{ fontSize: '13px' }}>
-                            <b>
-                                <i>&nbsp;&nbsp;&nbsp;{value}</i>
-                            </b>
-                        </span>
-                    );
-                } else {
-                    return (
-                        <span title={row.rowTitle} style={{ fontSize: '12px' }}>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{value}
-                        </span>
-                    );
-                }
-            } else {
-                return (
-                    <span title={row.rowTitle} style={{ fontSize: '13px' }}>
-                        &nbsp;&nbsp;&nbsp;{value}
-                    </span>
-                );
-            }
-        }
-    }
-
-    function RenderCellData(props: GridRenderCellParams<any, String>) {
-        const { value, row, field } = props;
-        let rawValue = row.emissionsMap[field];
-        if (!row.rowGroup || row.rowTitle === row.rowGroup) {
-            return (
-                <span title={rawValue} style={{ fontSize: '14px' }}>
-                    <strong>
-                        {value}
-                    </strong>
-                </span>
-            );
-        } else if (row.rowSubgroup.length > 0) {
-            if (row.rowSubgroup === row.rowTitle) {
-                return (
-                    <span title={rawValue} style={{ fontSize: '13px' }}>
-                        <strong>
-                            <i>{value}</i>
-                        </strong>
-                    </span>
-                );
-            } else {
-                return <span title={rawValue} style={{ fontSize: '13px' }}>{value}</span>;
-            }
-        } else {
-            return <span title={rawValue} style={{ fontSize: '13px' }}>{value}</span>;
-        }
-    }
-    
-    const { isLoading, data } = useQuery({
+    const { year } = useYearUsecase();
+    const tabContainerRef = useRef<HTMLDivElement>(null);
+    const [reportRowRecords, setReportRowRecords] = useState<IOnlineReportRowRecord[]>([]);
+    const [activeTab, setActiveTab] = useState(0);
+    const [reloadKey, setReloadKey] = useState(0);
+    const { data, isLoading, error } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
-        queryFn: () => onlineReportService().getData(selectedReport.reportId)
-    });
-    var reportRows: IDimReportRow[] = data ? data : [];
-    reportRows.forEach((reportRow, index) => {
-        if (reportRow.emissionsMap) {
-            for (var key in reportRow.emissionsMap) {
-                let cellValue;
-                let value = reportRow.emissionsMap[key];
-
-                if (!value || value == 0) {
-                    cellValue = '-';
-                } else {
-                    if (Math.abs(Math.round(value * 100)) <= 5) {
-                        cellValue = '+';
-                    } else {
-                        cellValue = Math.round(value * 10) / 10;
-                    }
-
-                    if (cellValue < 0) {
-                        cellValue = '(' + Math.abs(cellValue) + ')';
-                    }
-                }
-                reportRow[key] = cellValue;
-            }
-        }
-    });
-
-    const refreshReportData = useMutation({
-        mutationFn: async () => {
-            const resp = await onlineReportService().getData(selectedReport.reportId);
-            return resp;
-        },
-        onError: (error) => {
-            console.log(error);
-        },
-        onSettled: () => {
-            queryClient.invalidateQueries({
-                queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId)
-            });
-        }
+        queryFn: () => onlineReportService().getReportRowsMetadata(selectedReport.reportId)
     });
     useEffect(() => {
-        refreshReportData.mutate();
-        reportRows = refreshReportData.data;
-    }, [
-        selectedReport.refreshStatus
-    ]);
+        if (!isLoading && data) {
+            setReportRowRecords(
+                data.map((d) => {
+                    return {
+                        reportId: d.reportId,
+                        reportRowId: d.reportRowId,
+                        rowGroup: d.rowGroup,
+                        rowSubgroup: d.rowSubgroup,
+                        rowTitle: d.rowTitle,
+                        emissionsMap: new Map<string, any>(),
+                        emissionsChangeMap: new Map<string, any>()
+                    };
+                })
+            );
+            setReloadKey((prevKey) => prevKey + 1);
+        }
+    }, [data, isLoading]);
+    if (isLoading) {
+        return <CircularProgress />;
+    }
+    if (error) {
+        return <div>Error fetching report data</div>;
+    }
 
+    // Now assign your tabs and show tabs
+    const tabDefinitions = [
+        {
+            name: 'Emissions (MMT/yr)',
+            component: EmissionsMMTYr,
+            props: {
+                selectedReport: selectedReport,
+                reportRowRecords: reportRowRecords,
+                year: year
+            }
+        },
+        {
+            name: 'Emissions Change',
+            component: EmissionsChange,
+            props: {
+                selectedReport: selectedReport,
+                reportRowRecords: reportRowRecords
+            }
+        }
+    ];
+    const tabNames = tabDefinitions.map((tab) => tab.name);
+    const handleTabChange = (newValue: number) => {
+        setActiveTab(newValue);
+        if (tabContainerRef.current) {
+            tabContainerRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
     return (
         <>
+            {/* <Grid size={{ xs: 12 }} component="div"> */}
+            {/* <RefreshReport selectedReport={selectedReport} onRefresh={handleTabRefresh} setSelectedReport={setSelectedReport} /> */}
+            {/* </Grid> */}
             <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
-            <DataTable
-                columns={headers}
-                rows={reportRows}
-                rowIdColumn="reportRowId"
-                loading={isLoading}
-                customStyle={{ maxHeight: '700px', overflowY: 'auto' }}
-            />
+            <BaseTabs tabNames={tabNames} value={activeTab} onTabChange={handleTabChange} />
+            <Box style={{ minHeight: '700px' }}>
+                {tabDefinitions.map((tab, index) => (
+                    <BaseTabPanel value={activeTab} index={index} key={`${index}${reloadKey}`}>
+                        {activeTab === index && React.createElement(tab.component, tab.props)}
+                    </BaseTabPanel>
+                ))}
+            </Box>
+            <div ref={tabContainerRef} />
         </>
     );
 }

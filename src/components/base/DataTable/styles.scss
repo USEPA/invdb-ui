@@ -2,9 +2,8 @@
 	visibility: hidden !important; // Use !important to ensure the override
   }
 
-.MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor{
-	background-color: #9ac555;
-	background-color: #3275a7;
+.MuiDataGrid-columnHeader{
+	background-color: #3275a7 !important;
 	color: white;
 	font-family: 'PT Sans Narrow';
 	font-size: 18px;

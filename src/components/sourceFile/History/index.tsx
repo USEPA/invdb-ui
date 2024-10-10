@@ -12,7 +12,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import { GridColDef, GridRenderCellParams, GridValueFormatterParams } from '@mui/x-data-grid';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import SourceFileDownload from '../Download';
@@ -56,11 +56,11 @@ export default function SourceFileHistory({
             field: 'loadedDate',
             headerName: 'Loaded Date',
             flex: 0.75,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         { field: 'loadedBy', headerName: 'Loaded By', flex: 0.5 },
@@ -86,11 +86,11 @@ export default function SourceFileHistory({
             field: 'processedDate',
             headerName: 'Last Processed',
             flex: 0.75,
-            valueFormatter: (params: GridValueFormatterParams<string>) => {
-                if (params.value == null) {
+            valueFormatter: (params: GridRenderCellParams<any, string>) => {
+                if (!params) {
                     return '';
                 }
-                return dateUtil().formatDate(params.value);
+                return dateUtil().formatDate(params as unknown as string);
             }
         },
         {
