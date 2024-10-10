@@ -53,7 +53,10 @@ export default function OnlineReport() {
                 </Grid>
                 <Grid style={{ display: 'flex' }} size={{ xs: 4 }} component="div">
                     <Paper style={{ flex: 1 }}>
-                        <AgeOfData reportRefreshDate={selectedReport.reportRefreshDate} />
+                        <AgeOfData
+                            reportRefreshDate={selectedReport.reportRefreshDate}
+                            reportId={selectedReport.reportId}
+                        />
                     </Paper>
                 </Grid>
                 <Grid style={{ display: 'flex' }} size={{ xs: 2, lg: 4 }} component="div">

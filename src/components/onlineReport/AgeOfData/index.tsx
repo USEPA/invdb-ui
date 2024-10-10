@@ -4,7 +4,13 @@ import { onlineReportService } from '@/services/onlineReportService';
 import { dateUtil } from '@/utils/dateUtil';
 import { useQuery } from '@tanstack/react-query';
 
-export default function AgeOfData({ reportRefreshDate }: { reportRefreshDate: string }) {
+export default function AgeOfData({
+    reportRefreshDate,
+    reportId
+}: {
+    reportRefreshDate: string;
+    reportId: number;
+}) {
     const { usecase, year } = useYearUsecase();
 
     const { isLoading, data } = useQuery({
@@ -23,6 +29,8 @@ export default function AgeOfData({ reportRefreshDate }: { reportRefreshDate: st
                     &nbsp;<b>Report Generated:&nbsp;</b>{' '}
                     {reportRefreshDate
                         ? dateUtil().formatDate(reportRefreshDate)
+                        : reportId > 0
+                        ? 'Not yet generated'
                         : 'Select a Report'}
                 </p>
             </span>

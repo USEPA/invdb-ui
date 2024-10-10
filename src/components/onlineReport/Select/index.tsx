@@ -18,13 +18,17 @@ export default function OnlineReportSelect({
         queryFn: () => dimService().getReports(usecase.id, year)
     });
     const [reportId, setReportId] = useState('');
+    const [refreshStatus, setRefreshStatus] = useState('');
 
     const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
 
     const handleReportChange = (event) => {
         setReportId(event.target.value);
         const selectedRpt = onlineReports.find((r) => r.reportId === event.target.value);
-        if (selectedRpt) setSelectedReport(selectedRpt);
+        if (selectedRpt) {
+            setRefreshStatus(selectedRpt.refreshStatus);
+            setSelectedReport(selectedRpt);
+        }
     };
 
     if (isLoading) return <>Loading...</>;
@@ -48,6 +52,9 @@ export default function OnlineReportSelect({
                     ))}
                 </Select>
             </FormControl>
+            <div>
+                <b>&nbsp;Refresh Status: </b> {refreshStatus}.
+            </div>
         </>
     );
 }

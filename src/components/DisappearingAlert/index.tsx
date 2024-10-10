@@ -5,7 +5,11 @@ import Alert from '@mui/material/Alert';
 const DisappearingAlert = ({ message, severity, duration }) => {
     const [open, setOpen] = useState(true);
 
-    const handleClose = () => {
+    const handleClose = (event, reason) => {
+        // Prevent close when clicking on the "escape key" or when clicking on the Alert itself
+        if (reason === 'clickaway') {
+            return;
+        }
         setOpen(false);
     };
 
@@ -16,7 +20,7 @@ const DisappearingAlert = ({ message, severity, duration }) => {
             autoHideDuration={duration}
             onClose={handleClose}
         >
-            <Alert onClose={handleClose} severity={severity} sx={{ width: '100%' }}>
+            <Alert severity={severity} sx={{ width: '100%' }}>
                 {message}
             </Alert>
         </Snackbar>

@@ -18,6 +18,7 @@ export default function OnlineRefreshReport({
     const queryClient = useQueryClient();
     const [inProgress, setInProgress] = useState(false);
     const [message, setMessage] = useState('');
+    const [rptTitle, setRptTitle] = useState('');
     const [alertType, setAlertType] = useState('success');
     const handleInvalidateQueries = (id: number) => {
         // Invalidate queries of all tabs
@@ -44,10 +45,10 @@ export default function OnlineRefreshReport({
     const refreshReport = useMutation({
         mutationFn: async () => {
             const refreshedReport = await onlineReportService().refreshReport(reportId);
+            setRptTitle(refreshedReport.reportTitle);
             return refreshedReport;
         },
         onSuccess: (refreshedReport) => {
-            setAlertType('');
             if (refreshedReport.refreshStatus == 'Ready') {
                 refetch().then((newData) => {
                     setSelectedReport(newData.data);
@@ -62,7 +63,7 @@ export default function OnlineRefreshReport({
         },
         onError: (error) => {
             setAlertType('error');
-            // setMessage('Error refreshing report: ' + refreshedReport.reportTitle);
+            setMessage('Error refreshing one or more report(s) ');
             console.log(error);
         },
         onSettled: () => {
@@ -137,7 +138,12 @@ export default function OnlineRefreshReport({
             </BaseButton>
 
             {message && (
-                <DisappearingAlert message={message} severity={alertType} duration={6000} />
+                <DisappearingAlert
+                    key={rptTitle}
+                    message={message}
+                    severity={alertType}
+                    duration={3000}
+                />
             )}
         </>
     );
