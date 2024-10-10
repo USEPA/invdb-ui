@@ -18,7 +18,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
     const year: number = props.year;
-    const [pageLoading, setPageLoading] = useState(true);
+    const [pageLoading, setPageLoading] = useState(false);
     const yearsListData = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
         queryFn: () => dimService().getTimeSeries(year)
@@ -55,7 +55,6 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
         queryFn: () => onlineReportService().getEmissionsMMTYr(selectedReport.reportId)
     });
     useEffect(() => {
-        setPageLoading(true);
         if (!isLoading && data) {
             const emissionsMMTYrRecords = data ? (data as IOnlineReportOutput[]) : [];
             // set emissions value into reportRowRecord
@@ -74,7 +73,6 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     renderYearValue(reportRowRecords);
     return (
         <>
-            <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
             <DataTable
                 columns={headers}
                 rows={reportRowRecords}

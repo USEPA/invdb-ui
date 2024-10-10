@@ -21,10 +21,10 @@ export function renderYearValue(reportRowRecords: IOnlineReportRowRecord[]) {
                 let cellValue;
                 const value = reportRow.emissionsChangeMap[key];
 
-                if (!value) {
+                if (value === null || value === undefined) {
                     cellValue = '-';
                 } else {
-                    cellValue = Math.round(value * 10) / 10;
+                    cellValue = value.toFixed(1);
                     if (key.toLowerCase().endsWith('percent')) {
                         cellValue = cellValue + '%';
                     }

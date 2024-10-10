@@ -15,17 +15,17 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
     const [pageLoading, setPageLoading] = useState(true);
+    const [isEcDataGenerated, setEcDataGenerated] = useState(false);
     const startToEndYr = useRef('');
     const startToMidYr = useRef('');
     const midToEndYr = useRef('');
     const prevToEndYr = useRef('');
     const endYr = useRef('');
     const { isLoading, data } = useQuery({
-        queryKey: QUERY_KEY.DIM_REPORT_BY_ID(selectedReport.reportId),
+        queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSCHNG(selectedReport.reportId),
         queryFn: () => onlineReportService().getEmissionsChange(selectedReport.reportId)
     });
     useEffect(() => {
-        setPageLoading(true);
         if (!isLoading && data) {
             const emissionsChangeRecords = data
                 ? (data as IOnlineReportEmissionChangeOutput[])
@@ -55,12 +55,23 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
                         });
                     }
                 });
-                setPageLoading(false);
+                setEcDataGenerated(true);
+            } else {
+                setEcDataGenerated(false);
             }
+            setPageLoading(false);
         }
     }, [data, isLoading]);
     if (pageLoading) {
         return <CircularProgress />;
+    }
+    if (!isEcDataGenerated) {
+        return (
+            <h5>
+                Looks like Emissions Change data for report <i>{selectedReport.reportName}</i> is
+                not yet generated. Please click on 'Refresh Report' button.
+            </h5>
+        );
     }
     const headers: GridColDef[] = [
         {
@@ -144,13 +155,13 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     renderYearValue(reportRowRecords);
     return (
         <>
-            <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
             <DataTable
                 columns={headers}
                 rows={reportRowRecords}
                 rowIdColumn="reportRowId"
                 loading={isLoading}
                 columnGroupingModel={columnGroupingModel}
+                customStyle={{ maxHeight: '700px', overflowY: 'auto' }}
             />
         </>
     );

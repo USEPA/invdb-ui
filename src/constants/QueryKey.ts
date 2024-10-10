@@ -50,6 +50,7 @@ export const QUERY_KEY = {
     ],
     ONLINE_REPORT_DATA: (reportId: number) => ['onlineReportData', reportId],
     ONLINE_REPORT_EMISSIONSMMTYR: (reportId: number) => ['onlineReportEmissionsMMTYr', reportId],
+    ONLINE_REPORT_EMISSIONSCHNG: (reportId: number) => ['onlineReportEmissionsChng', reportId],
     ONLINE_REPORT_YEARS: (year: number) => ['onlineReportYears', year],
     ONLINE_REPORT_BY_ID: (reportId: number) => ['onlineReport', reportId],
 

@@ -3,18 +3,20 @@ import { BaseTabPanel } from '@/components/base/Tab/BaseTabPanel';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
-import { onlineReportService } from '@/services/onlineReportService';
-import { useQuery } from '@tanstack/react-query';
-import React, { useEffect, useState } from 'react';
 import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
-import { CircularProgress } from '@mui/material';
-import EmissionsMMTYr from './EmissionsMMTYr';
+import { onlineReportService } from '@/services/onlineReportService';
+import { Box, CircularProgress } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
+import React, { useEffect, useRef, useState } from 'react';
 import EmissionsChange from './EmissionsChange';
+import EmissionsMMTYr from './EmissionsMMTYr';
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { year } = useYearUsecase();
+    const tabContainerRef = useRef<HTMLDivElement>(null);
     const [reportRowRecords, setReportRowRecords] = useState<IOnlineReportRowRecord[]>([]);
     const [activeTab, setActiveTab] = useState(0);
+    const [reloadKey, setReloadKey] = useState(0);
     const { data, isLoading, error } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
         queryFn: () => onlineReportService().getReportRowsMetadata(selectedReport.reportId)
@@ -34,6 +36,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                     };
                 })
             );
+            setReloadKey((prevKey) => prevKey + 1);
         }
     }, [data, isLoading]);
     if (isLoading) {
@@ -66,15 +69,25 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     const tabNames = tabDefinitions.map((tab) => tab.name);
     const handleTabChange = (newValue: number) => {
         setActiveTab(newValue);
+        if (tabContainerRef.current) {
+            tabContainerRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
     };
     return (
         <>
+            {/* <Grid size={{ xs: 12 }} component="div"> */}
+            {/* <RefreshReport selectedReport={selectedReport} onRefresh={handleTabRefresh} setSelectedReport={setSelectedReport} /> */}
+            {/* </Grid> */}
+            <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
             <BaseTabs tabNames={tabNames} value={activeTab} onTabChange={handleTabChange} />
-            {tabDefinitions.map((tab, index) => (
-                <BaseTabPanel value={activeTab} index={index} key={index}>
-                    {activeTab === index && React.createElement(tab.component, tab.props)}
-                </BaseTabPanel>
-            ))}
+            <Box style={{ minHeight: '700px' }}>
+                {tabDefinitions.map((tab, index) => (
+                    <BaseTabPanel value={activeTab} index={index} key={`${index}${reloadKey}`}>
+                        {activeTab === index && React.createElement(tab.component, tab.props)}
+                    </BaseTabPanel>
+                ))}
+            </Box>
+            <div ref={tabContainerRef} />
         </>
     );
 }

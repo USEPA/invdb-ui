@@ -1,10 +1,10 @@
 import Box from '@mui/material/Box';
-import Tabs from '@mui/material/Tabs';
+import { Theme } from '@mui/material/styles';
 import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
+import { makeStyles } from '@mui/styles';
 import React from 'react';
 import './styles.scss';
-import { makeStyles } from '@mui/styles';
-import { Theme } from '@mui/material/styles';
 
 interface BaseTabsProps {
     tabNames: string[]; // Define a type for the expected props

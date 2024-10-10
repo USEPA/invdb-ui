@@ -4,46 +4,65 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { IDimReport } from '@/models/IDimReport';
 import { onlineReportService } from '@/services/onlineReportService';
 import { CircularProgress } from '@mui/material';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 export default function OnlineRefreshReport({
-    selectedReport,
+    reportId,
     setSelectedReport
 }: {
-    selectedReport: IDimReport;
+    reportId: number;
     setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
 }) {
+    const queryClient = useQueryClient();
     const [inProgress, setInProgress] = useState(false);
     const [message, setMessage] = useState('');
     const [alertType, setAlertType] = useState('success');
-    const getReportById = useQuery({
-        queryKey: QUERY_KEY.DIM_REPORT_BY_ID(selectedReport.reportId),
-        queryFn: () => onlineReportService().getReportById(selectedReport.reportId)
+    const handleInvalidateQueries = (id: number) => {
+        // Invalidate queries of all tabs
+        queryClient.invalidateQueries({
+            queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSMMTYR(id)
+        });
+        queryClient.invalidateQueries({
+            queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSCHNG(id)
+        });
+    };
+    const { data, isLoading, refetch } = useQuery({
+        queryKey: QUERY_KEY.DIM_REPORT_BY_ID(reportId),
+        queryFn: () => onlineReportService().getReportById(reportId)
     });
+    useEffect(() => {
+        if (!isLoading && data) {
+            if (data.refreshStatus === 'Ready' || data.refreshStatus === 'Error') {
+                setInProgress(false);
+            } else {
+                setInProgress(true);
+            }
+        }
+    }, [data, isLoading]);
     const refreshReport = useMutation({
         mutationFn: async () => {
-            const refreshedReport = await onlineReportService().refreshReport(
-                selectedReport.reportId
-            );
+            const refreshedReport = await onlineReportService().refreshReport(reportId);
             return refreshedReport;
         },
         onSuccess: (refreshedReport) => {
+            setAlertType('');
             if (refreshedReport.refreshStatus == 'Ready') {
-                getReportById.refetch().then((newData) => {
+                refetch().then((newData) => {
                     setSelectedReport(newData.data);
                 });
+                handleInvalidateQueries(refreshedReport.reportId);
                 setAlertType('success');
-                setMessage('Report "' + selectedReport.reportTitle + '" refreshed successfully.');
+                setMessage('Report "' + refreshedReport.reportTitle + '" refreshed successfully.');
             } else {
                 setAlertType('error');
-                setMessage('Error refreshing report: "' + selectedReport.reportTitle + "'");
+                setMessage('Error refreshing report: "' + refreshedReport.reportTitle + "'");
             }
         },
         onError: (error) => {
             setAlertType('error');
-            setMessage('Error refreshing report: ' + selectedReport.reportTitle);
+            // setMessage('Error refreshing report: ' + refreshedReport.reportTitle);
             console.log(error);
         },
         onSettled: () => {
@@ -52,7 +71,7 @@ export default function OnlineRefreshReport({
     });
 
     const handleClick = () => {
-        if (selectedReport.reportId) {
+        if (reportId) {
             setInProgress(true);
             setMessage('');
             refreshReport.mutate();

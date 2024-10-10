@@ -9,7 +9,7 @@ import { sourceFileService } from '@/services/sourceFileService';
 
 import Checkbox from '@mui/material/Checkbox';
 import Grid from '@mui/material/Grid2';
-import { GridCellParams, GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { MdOutlineWarningAmber } from 'react-icons/md';
