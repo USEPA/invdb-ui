@@ -52,9 +52,13 @@ export default function OnlineReportSelect({
                     ))}
                 </Select>
             </FormControl>
-            <div>
-                <b>&nbsp;Refresh Status: </b> {refreshStatus}.
-            </div>
+            {refreshStatus && (
+                <>
+                    <b>&nbsp;Refresh Status: </b> {refreshStatus}.
+                    <br />
+                    <br />
+                </>
+            )}
         </>
     );
 }

@@ -49,6 +49,9 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
                     );
                     if (record) {
                         Object.keys(ecr).forEach((key) => {
+                            if (key === 'reportRowId') {
+                                return;
+                            }
                             record.emissionsChangeMap[
                                 key as keyof IOnlineReportEmissionChangeOutput
                             ] = ecr[key];

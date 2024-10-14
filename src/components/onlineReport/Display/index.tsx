@@ -33,7 +33,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                         rowTitle: d.rowTitle,
                         emissionsMap: new Map<string, any>(),
                         emissionsChangeMap: new Map<string, any>()
-                    };
+                    } as IOnlineReportRowRecord;
                 })
             );
             setReloadKey((prevKey) => prevKey + 1);
@@ -80,14 +80,13 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             {/* </Grid> */}
             <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
             <BaseTabs tabNames={tabNames} value={activeTab} onTabChange={handleTabChange} />
-            <Box style={{ minHeight: '700px' }}>
+            <Box ref={tabContainerRef} style={{ minHeight: '700px' }}>
                 {tabDefinitions.map((tab, index) => (
                     <BaseTabPanel value={activeTab} index={index} key={`${index}${reloadKey}`}>
                         {activeTab === index && React.createElement(tab.component, tab.props)}
                     </BaseTabPanel>
                 ))}
             </Box>
-            <div ref={tabContainerRef} />
         </>
     );
 }
