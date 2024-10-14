@@ -51,6 +51,12 @@ export function onlineReportService() {
         });
     };
 
+    const getEmissionsKtYr = async (reportId: number) => {
+        return httpService.getJSON('/onlineReport/getEmissionsKilotonYr', {
+            reportId: reportId
+        });
+    };
+
     return {
         refreshReport,
         getDataAge,
@@ -59,6 +65,7 @@ export function onlineReportService() {
         download,
         getReportRowsMetadata,
         getEmissionsMMTYr,
-        getEmissionsChange
+        getEmissionsChange,
+        getEmissionsKtYr
     };
 }

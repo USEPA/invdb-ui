@@ -6,4 +6,5 @@ export interface IOnlineReportRowRecord {
     rowTitle: string;
     emissionsMap: Map<string, any>;
     emissionsChangeMap: Map<string, any>;
+    emissionsKtYrMap: Map<string, any>;
 }
