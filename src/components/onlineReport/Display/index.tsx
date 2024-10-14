@@ -10,6 +10,9 @@ import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useRef, useState } from 'react';
 import EmissionsChange from './EmissionsChange';
 import EmissionsMMTYr from './EmissionsMMTYr';
+import { dimService } from '@/services/dimService';
+import { IReportingYear } from '@/models/IReportingYear';
+import EmissionsKilotonYr from './EmissionsKilotonYr';
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { year } = useYearUsecase();
@@ -17,6 +20,11 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     const [reportRowRecords, setReportRowRecords] = useState<IOnlineReportRowRecord[]>([]);
     const [activeTab, setActiveTab] = useState(0);
     const [reloadKey, setReloadKey] = useState(0);
+    const yearsListData = useQuery({
+        queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
+        queryFn: () => dimService().getTimeSeries(year)
+    }).data;
+    const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
     const { data, isLoading, error } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
         queryFn: () => onlineReportService().getReportRowsMetadata(selectedReport.reportId)
@@ -32,7 +40,8 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
                         rowSubgroup: d.rowSubgroup,
                         rowTitle: d.rowTitle,
                         emissionsMap: new Map<string, any>(),
-                        emissionsChangeMap: new Map<string, any>()
+                        emissionsChangeMap: new Map<string, any>(),
+                        emissionsKtYrMap: new Map<string, any>()
                     } as IOnlineReportRowRecord;
                 })
             );
@@ -54,7 +63,8 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             props: {
                 selectedReport: selectedReport,
                 reportRowRecords: reportRowRecords,
-                year: year
+                year: year,
+                yearsList: yearsList
             }
         },
         {
@@ -63,6 +73,16 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             props: {
                 selectedReport: selectedReport,
                 reportRowRecords: reportRowRecords
+            }
+        },
+        {
+            name: 'Emissions (Kiloton/yr)',
+            component: EmissionsKilotonYr,
+            props: {
+                selectedReport: selectedReport,
+                reportRowRecords: reportRowRecords,
+                year: year,
+                yearsList: yearsList
             }
         }
     ];
@@ -75,9 +95,6 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     };
     return (
         <>
-            {/* <Grid size={{ xs: 12 }} component="div"> */}
-            {/* <RefreshReport selectedReport={selectedReport} onRefresh={handleTabRefresh} setSelectedReport={setSelectedReport} /> */}
-            {/* </Grid> */}
             <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
             <BaseTabs tabNames={tabNames} value={activeTab} onTabChange={handleTabChange} />
             <Box ref={tabContainerRef} style={{ minHeight: '700px' }}>

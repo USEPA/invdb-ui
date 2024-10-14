@@ -4,26 +4,21 @@ import { IDimReport } from '@/models/IDimReport';
 import { IOnlineReportOutput } from '@/models/IOnlineReportOutput';
 import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 import { IReportingYear } from '@/models/IReportingYear';
-import { dimService } from '@/services/dimService';
 import { onlineReportService } from '@/services/onlineReportService';
 import { CircularProgress } from '@mui/material';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { RenderRowTitle } from '../RenderRowTitle';
 import { RenderCellData } from '../RenderCellData';
+import { RenderRowTitle } from '../RenderRowTitle';
 import { renderYearValue } from './utils';
 
 export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
     const year: number = props.year;
+    const yearsList: IReportingYear[] = props.yearsList;
     const [pageLoading, setPageLoading] = useState(true);
-    const yearsListData = useQuery({
-        queryKey: QUERY_KEY.ONLINE_REPORT_YEARS(year),
-        queryFn: () => dimService().getTimeSeries(year)
-    }).data;
-    const yearsList: IReportingYear[] = yearsListData ? yearsListData : [];
     const headers: GridColDef[] = [
         {
             field: 'rowTitle',
