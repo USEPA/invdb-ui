@@ -2,12 +2,12 @@ import EmissionsChange from './EmissionsChange';
 import EmissionsKilotonYr from './EmissionsKilotonYr';
 import EmissionsMMTYr from './EmissionsMMTYr';
 
-export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[]) {
+export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[] | undefined) {
     const tabDefinitions: {
         label: string;
         component: ({ ...props }: { [key: string]: any }) => JSX.Element;
     }[] = [];
-    tabs.forEach((t) => {
+    tabs?.forEach((t) => {
         switch (t.tabName) {
             case 'emissions_mmt_yr':
                 tabDefinitions.push({
