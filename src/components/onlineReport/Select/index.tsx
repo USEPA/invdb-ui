@@ -15,12 +15,12 @@ export default function OnlineReportSelect({
     const { usecase, year } = useYearUsecase();
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.DIM_REPORTS(usecase.id, year),
-        queryFn: () => dimService().getReports(usecase.id, year)
+        queryFn: () => dimService().getReportsWithTabDets(usecase.id, year)
     });
     const [reportId, setReportId] = useState('');
     const [refreshStatus, setRefreshStatus] = useState('');
 
-    const onlineReports: IDimReport[] = data ? (data as IDimReport[]) : [];
+    const onlineReports = data ? data : [];
 
     const handleReportChange = (event) => {
         setReportId(event.target.value);

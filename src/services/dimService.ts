@@ -30,6 +30,13 @@ export function dimService() {
         });
     };
 
+    const getReportsWithTabDets = async (layerId: number, reportingYear: number) => {
+        return httpService.getJSON('/dim/reportsWithTabDets', {
+            layer: layerId,
+            year: reportingYear
+        });
+    };
+
     const getReportRows = async (reportId: number) => {
         return httpService.getJSON('/dim/reportRows', {
             reportId: reportId
@@ -69,6 +76,7 @@ export function dimService() {
         getReports,
         getReportRows,
         getTimeSeries,
-        checkTemplate3DimSourceNameExists
+        checkTemplate3DimSourceNameExists,
+        getReportsWithTabDets
     };
 }

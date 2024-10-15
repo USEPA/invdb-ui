@@ -4,15 +4,13 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
 import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
+import { IReportingYear } from '@/models/IReportingYear';
+import { dimService } from '@/services/dimService';
 import { onlineReportService } from '@/services/onlineReportService';
 import { Box, CircularProgress } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useRef, useState } from 'react';
-import EmissionsChange from './EmissionsChange';
-import EmissionsMMTYr from './EmissionsMMTYr';
-import { dimService } from '@/services/dimService';
-import { IReportingYear } from '@/models/IReportingYear';
-import EmissionsKilotonYr from './EmissionsKilotonYr';
+import { getTabDefinitions } from './tabDefinitions';
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { year } = useYearUsecase();
@@ -29,6 +27,9 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         queryKey: QUERY_KEY.ONLINE_REPORT_DATA(selectedReport.reportId),
         queryFn: () => onlineReportService().getReportRowsMetadata(selectedReport.reportId)
     });
+    useEffect(() => {
+        setActiveTab(0);
+    }, [selectedReport.reportId]);
     useEffect(() => {
         if (!isLoading && data) {
             setReportRowRecords(
@@ -56,37 +57,16 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     }
 
     // Now assign your tabs and show tabs
-    const tabDefinitions = [
-        {
-            name: 'Emissions (MMT/yr)',
-            component: EmissionsMMTYr,
-            props: {
-                selectedReport: selectedReport,
-                reportRowRecords: reportRowRecords,
-                year: year,
-                yearsList: yearsList
-            }
-        },
-        {
-            name: 'Emissions Change',
-            component: EmissionsChange,
-            props: {
-                selectedReport: selectedReport,
-                reportRowRecords: reportRowRecords
-            }
-        },
-        {
-            name: 'Emissions (Kiloton/yr)',
-            component: EmissionsKilotonYr,
-            props: {
-                selectedReport: selectedReport,
-                reportRowRecords: reportRowRecords,
-                year: year,
-                yearsList: yearsList
-            }
+    const tabDefinitions = getTabDefinitions(selectedReport.tabs).map((tab) => ({
+        ...tab,
+        props: {
+            selectedReport: selectedReport,
+            reportRowRecords: reportRowRecords,
+            year: year,
+            yearsList: yearsList
         }
-    ];
-    const tabNames = tabDefinitions.map((tab) => tab.name);
+    }));
+    const tabNames = tabDefinitions.map((tab) => tab.label);
     const handleTabChange = (newValue: number) => {
         setActiveTab(newValue);
         if (tabContainerRef.current) {

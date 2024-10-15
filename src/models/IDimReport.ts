@@ -7,4 +7,5 @@ export interface IDimReport {
     refreshStatus: string;
     reportingYear: number;
     reportLastGenerated: string;
+    tabs: { tabName: string; tabLabel: string }[];
 }

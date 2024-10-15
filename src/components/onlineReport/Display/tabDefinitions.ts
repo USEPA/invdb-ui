@@ -1,0 +1,34 @@
+import EmissionsChange from './EmissionsChange';
+import EmissionsKilotonYr from './EmissionsKilotonYr';
+import EmissionsMMTYr from './EmissionsMMTYr';
+
+export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[]) {
+    const tabDefinitions: {
+        label: string;
+        component: ({ ...props }: { [key: string]: any }) => JSX.Element;
+    }[] = [];
+    tabs.forEach((t) => {
+        switch (t.tabName) {
+            case 'emissions_mmt_yr':
+                tabDefinitions.push({
+                    label: t.tabLabel,
+                    component: EmissionsMMTYr
+                });
+                break;
+            case 'emission_change':
+                tabDefinitions.push({
+                    label: t.tabLabel,
+                    component: EmissionsChange
+                });
+                break;
+            case 'emissions_kt_yr':
+                tabDefinitions.push({
+                    label: t.tabLabel,
+                    component: EmissionsKilotonYr
+                });
+                break;
+            default:
+        }
+    });
+    return tabDefinitions;
+}

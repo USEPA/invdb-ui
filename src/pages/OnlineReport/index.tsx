@@ -23,7 +23,8 @@ export default function OnlineReport() {
         reportRefreshDate: '',
         refreshStatus: '',
         reportingYear: 0,
-        reportLastGenerated: ''
+        reportLastGenerated: '',
+        reportTabs: []
     });
 
     useEffect(() => {
@@ -35,7 +36,8 @@ export default function OnlineReport() {
             reportRefreshDate: '',
             refreshStatus: '',
             reportingYear: 0,
-            reportLastGenerated: ''
+            reportLastGenerated: '',
+            reportTabs: []
         });
     }, [usecase.id, year]);
 
