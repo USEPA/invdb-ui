@@ -32,7 +32,7 @@ export async function validateSourceFile(
                 const worksheet = workbook.Sheets[sheetName];
                 if (template === 2) {
                     // 2. Cell C8:  Source - lookup in Dim_SourceFile_Names
-                    const sourceName = readExcelCell(worksheet, 'c8').trim();
+                    const sourceName = readExcelCell(worksheet, 'c8')?.trim() + '';
                     if (sourceNames.findIndex((s) => s.name === sourceName.toLowerCase()) < 0) {
                         errors.push(ERROR_MESSAGE.INVALID_SOURCENAME(sourceName));
                     }
@@ -44,10 +44,10 @@ export async function validateSourceFile(
                 }
                 if (template === 3) {
                     // check sector, subsector, category combo for source name
-                    const sector = readExcelCell(worksheet, 'b2').trim();
-                    const subsector = readExcelCell(worksheet, 'c2').trim();
-                    const category = readExcelCell(worksheet, 'd2').trim();
-                    const subcategory1 = readExcelCell(worksheet, 'e2').trim();
+                    const sector = readExcelCell(worksheet, 'b2')?.trim() + '';
+                    const subsector = readExcelCell(worksheet, 'c2')?.trim() + '';
+                    const category = readExcelCell(worksheet, 'd2')?.trim() + '';
+                    const subcategory1 = readExcelCell(worksheet, 'e2')?.trim() + '';
 
                     const exists = await dimService().checkTemplate3DimSourceNameExists(layerId, year, sector, subsector, category, subcategory1);
                     if (exists === false) {
