@@ -62,6 +62,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
         props: {
             selectedReport: selectedReport,
             reportRowRecords: reportRowRecords,
+            reload: true,
             year: year,
             yearsList: yearsList
         }
@@ -80,7 +81,7 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             <Box ref={tabContainerRef} style={{ minHeight: '700px' }}>
                 {tabDefinitions.map((tab, index) => (
                     <BaseTabPanel value={activeTab} index={index} key={`${index}${reloadKey}`}>
-                        {activeTab === index && React.createElement(tab.component, tab.props)}
+                        {React.createElement(tab.component, tab.props)}
                     </BaseTabPanel>
                 ))}
             </Box>

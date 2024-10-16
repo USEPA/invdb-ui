@@ -8,7 +8,7 @@ import { onlineReportService } from '@/services/onlineReportService';
 import { CircularProgress } from '@mui/material';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { renderYearValue } from './utils';
@@ -17,6 +17,8 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
     const year: number = props.year;
+    const startYr = useRef('');
+    const endYr = useRef('');
     const yearsList: IReportingYear[] = props.yearsList;
     const [pageLoading, setPageLoading] = useState(true);
     const headers: GridColDef[] = [
@@ -53,18 +55,65 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
         if (!isLoading && data) {
             const emissionsMMTYrRecords = data ? (data as IOnlineReportOutput[]) : [];
             // set emissions value into reportRowRecord
-            emissionsMMTYrRecords.forEach((d) => {
-                const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
-                if (record) {
-                    record.emissionsMap[d.reportOutputYearId + ''] = d.reportOutputValue;
-                }
-            });
+            if (emissionsMMTYrRecords.length > 0) {
+                startYr.current = emissionsMMTYrRecords[0].startYear + '';
+                endYr.current = emissionsMMTYrRecords[0].endYear + '';
+                emissionsMMTYrRecords.forEach((d) => {
+                    const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
+                    if (record) {
+                        record.emissionsMap[d.reportOutputYearId + ''] = d.reportOutputValue;
+                        if (
+                            !Object.prototype.hasOwnProperty.call(
+                                record.emissionsMap,
+                                'startToEndPercent'
+                            )
+                        ) {
+                            record.emissionsMap['startToEndPercent'] =
+                                d.startToEndPercent === null || d.startToEndPercent === undefined
+                                    ? d.startToEndPercent
+                                    : d.startToEndPercent + '%'; // Add key-value pair if it doesn't exist
+                        }
+                        if (
+                            !Object.prototype.hasOwnProperty.call(
+                                record.emissionsMap,
+                                'endYrAllEmissionsPercent'
+                            )
+                        ) {
+                            record.emissionsMap['endYrAllEmissionsPercent'] =
+                                d.endYrAllEmissionsPercent === null ||
+                                d.endYrAllEmissionsPercent === undefined
+                                    ? d.endYrAllEmissionsPercent
+                                    : d.endYrAllEmissionsPercent + '%'; // Add key-value pair if it doesn't exist
+                        }
+                    }
+                });
+            }
             setPageLoading(false);
         }
     }, [data, isLoading]);
     if (pageLoading) {
         return <CircularProgress />;
     }
+    headers.push({
+        field: 'startToEndPercent',
+        headerName: `Percent Change Since ${startYr.current}`,
+        width: 66,
+        sortable: false,
+        disableColumnMenu: true,
+        renderCell: (params: GridRenderCellParams<any, string>) => {
+            return RenderCellData(params, 'emissionsMap');
+        }
+    });
+    headers.push({
+        field: 'endYrAllEmissionsPercent',
+        headerName: `${endYr.current} Percent of Total`,
+        width: 66,
+        sortable: false,
+        disableColumnMenu: true,
+        renderCell: (params: GridRenderCellParams<any, string>) => {
+            return RenderCellData(params, 'emissionsMap');
+        }
+    });
     renderYearValue(reportRowRecords);
     return (
         <>

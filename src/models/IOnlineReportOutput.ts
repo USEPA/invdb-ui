@@ -3,4 +3,8 @@ export interface IOnlineReportOutput {
     reportRowId: number;
     reportOutputYearId: number;
     reportOutputValue: number;
+    startYear: number;
+    endYear: number;
+    startToEndPercent: number;
+    endYrAllEmissionsPercent: number;
 }

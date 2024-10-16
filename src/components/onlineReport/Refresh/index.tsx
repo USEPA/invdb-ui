@@ -22,11 +22,13 @@ export default function OnlineRefreshReport({
     const [alertType, setAlertType] = useState('success');
     const handleInvalidateQueries = (id: number) => {
         // Invalidate queries of all tabs
-        queryClient.invalidateQueries({
-            queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSMMTYR(id)
-        });
-        queryClient.invalidateQueries({
-            queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSCHNG(id)
+        const queryKeys = [
+            QUERY_KEY.ONLINE_REPORT_EMISSIONSMMTYR(id),
+            QUERY_KEY.ONLINE_REPORT_EMISSIONSCHNG(id),
+            QUERY_KEY.ONLINE_REPORT_EMISSIONSKTYR(id)
+        ];
+        queryKeys.forEach((key) => {
+            queryClient.invalidateQueries({ queryKey: key });
         });
     };
     const { data, isLoading, refetch } = useQuery({
@@ -80,49 +82,6 @@ export default function OnlineRefreshReport({
             alert('Select Report');
         }
     };
-
-    // useEffect(() => {
-    //     if (inProgress) {
-    //         // Set up an interval to fetch data every 2 sec (2000 milliseconds)
-    //         intervalId.current = setInterval(() => {
-    //             getReportById
-    //                 .refetch()
-    //                 .then((newData) => {
-    //                     if (
-    //                         newData.data.refreshStatus != 'Processing queries' &&
-    //                         !refreshReport.isLoading
-    //                     ) {
-    //                         setInProgress(false);
-    //                     }
-    //                 })
-    //                 .catch((error) => {
-    //                     // Handle any errors from refetching data
-    //                     console.error(error);
-    //                 });
-    //             // if (getReportById.data) {
-    //             //     if (selectedReport.reportId == getReportById.data.reportId) {
-    //             //         if (
-    //             //             !(
-    //             //                 (getReportById.data.refreshStatus == 'Ready' ||
-    //             //                     getReportById.data.refreshStatus == 'Error' ||
-    //             //                     getReportById.data.refreshStatus == '') &&
-    //             //                 refreshReport.isLoading
-    //             //             )
-    //             //         ) {
-    //             //             // setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
-    //             //         }
-    //             //     } else {
-    //             //         console.log(
-    //             //             "Stale data: request and response report_id didn't match. Ignoring until next iteration. "
-    //             //         );
-    //             //         //do nothing
-    //             //     }
-    //             // }
-    //         }, 2000);
-    //         // Clean up the interval when the component is unmounted or when the condition changes
-    //         return () => clearInterval(intervalId.current);
-    //     }
-    // }, [inProgress, getReportById, refreshReport.isLoading]);
 
     return (
         <>
