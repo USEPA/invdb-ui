@@ -4,7 +4,7 @@ import Export from '@/components/common/Export';
 import SummaryInfo from '@/components/common/SummaryInfo';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { ISourceFile } from '@/models/ISourceFile';
-import { ISourceFileErrorLog } from '@/models/ISourceFileErrorLog';
+import { ISourceFileErrorLogWrapper } from '@/models/ISourceFileErrorLogWrapper';
 import { sourceFileService } from '@/services/sourceFileService';
 import { dateUtil } from '@/utils/dateUtil';
 
@@ -44,7 +44,19 @@ export default function SourceFileErrorLog({
         queryKey: ['sourceFileErrors', attachmentId],
         queryFn: () => sourceFileService().getErrorLogs(attachmentId)
     });
-    const sourceFileErrorLogs: ISourceFileErrorLog[] = data ? (data as ISourceFileErrorLog[]) : [];
+    const sourceFileErrorLogWrapper: ISourceFileErrorLogWrapper | null = data ? (data as ISourceFileErrorLogWrapper) : null;
+    const sourceFileErrorLogs = sourceFileErrorLogWrapper ? [
+        ...sourceFileErrorLogWrapper.validationLogLoadDtos,
+        ...sourceFileErrorLogWrapper.validationLogExtractDtos.map(x => {
+            return {
+                logId: x.logId,
+                fieldName: `Dim Emissions QC ID - ${x.emissionsQcLoadTargetId}`,
+                rowNumber: x.cellLocation,
+                fieldValue: x.cellValue,
+                explanation: x.description,
+            }
+        })
+    ] : [];
     const summaryInfo = [
         ['Year:', year.toString()],
         ['Use Case:', usecase.displayName],

@@ -36,7 +36,7 @@ export default function MainPage() {
     const setYearUsecase = (usecase: ILayer) => {
         setUsecase(usecase);
         setDefaultYear(usecase.defaultYear);
-        setYear(usecase.defaultYear);
+        setYear(year === 0 ? usecase.defaultYear : year); // don't reset to default year every time layer changes
     };
     const handleUsecaseChange = (_e: React.MouseEvent, newUsecase: ILayer) => {
         if (newUsecase) {
