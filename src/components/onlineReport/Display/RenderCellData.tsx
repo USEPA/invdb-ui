@@ -1,34 +1,30 @@
-import { GridRenderCellParams } from '@mui/x-data-grid';
-
-export function RenderCellData(props: GridRenderCellParams<any, string>, tabFieldMap: string) {
-    const { value, row, field } = props;
-    const rawValue = row[tabFieldMap][field];
+export function RenderCellData(row: any, value: any, formattedValue?: any) {
     if (!row.rowGroup || row.rowTitle === row.rowGroup) {
         return (
-            <span title={rawValue} style={{ fontSize: '14px' }}>
-                <strong>{value ? value : rawValue}</strong>
+            <span title={value} style={{ fontSize: '14px' }}>
+                <strong>{formattedValue ? formattedValue : value}</strong>
             </span>
         );
     } else if (row.rowSubgroup.length > 0) {
         if (row.rowSubgroup === row.rowTitle) {
             return (
-                <span title={rawValue} style={{ fontSize: '13px' }}>
+                <span title={value} style={{ fontSize: '13px' }}>
                     <strong>
-                        <i>{value ? value : rawValue}</i>
+                        <i>{formattedValue ? formattedValue : value}</i>
                     </strong>
                 </span>
             );
         } else {
             return (
-                <span title={rawValue} style={{ fontSize: '13px' }}>
-                    {value ? value : rawValue}
+                <span title={value} style={{ fontSize: '13px' }}>
+                    {formattedValue ? formattedValue : value}
                 </span>
             );
         }
     } else {
         return (
-            <span title={rawValue} style={{ fontSize: '13px' }}>
-                {value ? value : rawValue}
+            <span title={value} style={{ fontSize: '13px' }}>
+                {formattedValue ? formattedValue : value}
             </span>
         );
     }

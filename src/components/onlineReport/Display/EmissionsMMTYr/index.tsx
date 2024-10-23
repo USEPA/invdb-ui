@@ -11,7 +11,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
-import { renderYearValue } from './utils';
+import { getFormattedValue } from './utils';
 
 export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -42,7 +42,9 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
             disableColumnMenu: true,
             hideable: !((reportYear.year - 1990) % 15 == 0 || reportYear.year > year - 7),
             renderCell: (params: GridRenderCellParams<any, string>) => {
-                return RenderCellData(params, 'emissionsMap');
+                const value = params.row['emissionsMap'].get(reportYear.yearId + '');
+                const formattedValue = getFormattedValue(value);
+                return RenderCellData(params.row, value, formattedValue);
             }
         });
     });
@@ -54,37 +56,29 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     useEffect(() => {
         if (!isLoading && data) {
             const emissionsMMTYrRecords = data ? (data as IOnlineReportOutput[]) : [];
-            // set emissions value into reportRowRecord
-            if (emissionsMMTYrRecords.length > 0) {
+            // set emissions value into reportRowRecord. You don't want to perform below
+            // code if the emissionsMap is already populated. This to avoid unnecessary
+            // re-initializing of map when moving between tabs.
+            if (emissionsMMTYrRecords.length > 0 && reportRowRecords[0].emissionsMap.size <= 0) {
                 startYr.current = emissionsMMTYrRecords[0].startYear + '';
                 endYr.current = emissionsMMTYrRecords[0].endYear + '';
                 emissionsMMTYrRecords.forEach((d) => {
                     const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
                     if (record) {
-                        record.emissionsMap[d.reportOutputYearId + ''] = d.reportOutputValue;
-                        if (
-                            !Object.prototype.hasOwnProperty.call(
-                                record.emissionsMap,
-                                'startToEndPercent'
-                            )
-                        ) {
-                            record.emissionsMap['startToEndPercent'] =
-                                d.startToEndPercent === null || d.startToEndPercent === undefined
-                                    ? d.startToEndPercent
-                                    : d.startToEndPercent + '%'; // Add key-value pair if it doesn't exist
-                        }
-                        if (
-                            !Object.prototype.hasOwnProperty.call(
-                                record.emissionsMap,
-                                'endYrAllEmissionsPercent'
-                            )
-                        ) {
-                            record.emissionsMap['endYrAllEmissionsPercent'] =
-                                d.endYrAllEmissionsPercent === null ||
+                        record.emissionsMap.set(d.reportOutputYearId + '', d.reportOutputValue);
+                        record.emissionsMap.set(
+                            'startToEndPercent',
+                            d.startToEndPercent === null || d.startToEndPercent === undefined
+                                ? d.startToEndPercent
+                                : d.startToEndPercent + '%'
+                        );
+                        record.emissionsMap.set(
+                            'endYrAllEmissionsPercent',
+                            d.endYrAllEmissionsPercent === null ||
                                 d.endYrAllEmissionsPercent === undefined
-                                    ? d.endYrAllEmissionsPercent
-                                    : d.endYrAllEmissionsPercent + '%'; // Add key-value pair if it doesn't exist
-                        }
+                                ? d.endYrAllEmissionsPercent
+                                : d.endYrAllEmissionsPercent + '%'
+                        );
                     }
                 });
             }
@@ -101,7 +95,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
         sortable: false,
         disableColumnMenu: true,
         renderCell: (params: GridRenderCellParams<any, string>) => {
-            return RenderCellData(params, 'emissionsMap');
+            return RenderCellData(params.row, params.row['emissionsMap'].get('startToEndPercent'));
         }
     });
     headers.push({
@@ -111,10 +105,12 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
         sortable: false,
         disableColumnMenu: true,
         renderCell: (params: GridRenderCellParams<any, string>) => {
-            return RenderCellData(params, 'emissionsMap');
+            return RenderCellData(
+                params.row,
+                params.row['emissionsMap'].get('endYrAllEmissionsPercent')
+            );
         }
     });
-    renderYearValue(reportRowRecords);
     return (
         <>
             <DataTable

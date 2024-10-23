@@ -1,6 +1,5 @@
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { RenderCellData } from '../RenderCellData';
-import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 
 export function getGridColDef(field: string, headerName: string): GridColDef {
     return {
@@ -10,27 +9,22 @@ export function getGridColDef(field: string, headerName: string): GridColDef {
         hideSortIcons: true,
         hideable: false,
         renderCell: (params: GridRenderCellParams<any, string>) => {
-            return RenderCellData(params, 'emissionsChangeMap');
+            const value = params.row['emissionsChangeMap'].get(field);
+            const formattedValue = getFormattedValue(value, field);
+            return RenderCellData(params.row, value, formattedValue);
         }
     } as GridColDef;
 }
-export function renderYearValue(reportRowRecords: IOnlineReportRowRecord[]) {
-    reportRowRecords.forEach((reportRow) => {
-        if (reportRow.emissionsChangeMap) {
-            for (const key in reportRow.emissionsChangeMap) {
-                let cellValue;
-                const value = reportRow.emissionsChangeMap[key];
 
-                if (value === null || value === undefined) {
-                    cellValue = '-';
-                } else {
-                    cellValue = value.toFixed(1);
-                    if (key.toLowerCase().endsWith('percent')) {
-                        cellValue = cellValue + '%';
-                    }
-                }
-                reportRow[key] = cellValue;
-            }
+export function getFormattedValue(value: number, field: string) {
+    let formattedValue;
+    if (value === null || value === undefined) {
+        formattedValue = '-';
+    } else {
+        formattedValue = value.toFixed(1);
+        if (field.toLowerCase().endsWith('percent')) {
+            formattedValue = formattedValue + '%';
         }
-    });
+    }
+    return formattedValue;
 }

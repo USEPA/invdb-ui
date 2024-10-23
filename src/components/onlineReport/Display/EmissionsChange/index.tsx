@@ -1,15 +1,15 @@
-import { IDimReport } from '@/models/IDimReport';
-import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
-import { useQuery } from '@tanstack/react-query';
+import DataTable from '@/components/base/DataTable';
 import { QUERY_KEY } from '@/constants/QueryKey';
-import { onlineReportService } from '@/services/onlineReportService';
-import { useEffect, useRef, useState } from 'react';
+import { IDimReport } from '@/models/IDimReport';
 import { IOnlineReportEmissionChangeOutput } from '@/models/IOnlineReportEmissionChangeOutput';
 import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
+import { onlineReportService } from '@/services/onlineReportService';
 import { CircularProgress } from '@mui/material';
-import DataTable from '@/components/base/DataTable';
-import { getGridColDef, renderYearValue } from './utils';
+import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
 import { RenderRowTitle } from '../RenderRowTitle';
+import { getGridColDef } from './utils';
 
 export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -30,7 +30,10 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
             const emissionsChangeRecords = data
                 ? (data as IOnlineReportEmissionChangeOutput[])
                 : [];
-            if (emissionsChangeRecords.length > 0) {
+            if (
+                emissionsChangeRecords.length > 0 &&
+                reportRowRecords[0].emissionsChangeMap.size <= 0
+            ) {
                 const emissionsChangeRecord = emissionsChangeRecords[0];
                 const startYear = emissionsChangeRecord.startYear;
                 const midYear = emissionsChangeRecord.midYear;
@@ -49,12 +52,10 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
                     );
                     if (record) {
                         Object.keys(ecr).forEach((key) => {
-                            if (key === 'reportRowId') {
-                                return;
-                            }
-                            record.emissionsChangeMap[
-                                key as keyof IOnlineReportEmissionChangeOutput
-                            ] = ecr[key];
+                            record.emissionsChangeMap.set(
+                                key as keyof IOnlineReportEmissionChangeOutput,
+                                ecr[key]
+                            );
                         });
                     }
                 });
@@ -155,7 +156,6 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
             ]
         }
     ];
-    renderYearValue(reportRowRecords);
     return (
         <>
             <DataTable

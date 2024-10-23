@@ -1,17 +1,17 @@
+import DataTable from '@/components/base/DataTable';
+import { QUERY_KEY } from '@/constants/QueryKey';
 import { IDimReport } from '@/models/IDimReport';
+import { IOnlineReportOutput } from '@/models/IOnlineReportOutput';
+import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
+import { IReportingYear } from '@/models/IReportingYear';
+import { onlineReportService } from '@/services/onlineReportService';
+import { CircularProgress } from '@mui/material';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { QUERY_KEY } from '@/constants/QueryKey';
-import { onlineReportService } from '@/services/onlineReportService';
 import { useEffect, useState } from 'react';
-import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
-import { CircularProgress } from '@mui/material';
-import DataTable from '@/components/base/DataTable';
-import { renderYearValue } from './utils';
-import { RenderRowTitle } from '../RenderRowTitle';
-import { IReportingYear } from '@/models/IReportingYear';
 import { RenderCellData } from '../RenderCellData';
-import { IOnlineReportOutput } from '@/models/IOnlineReportOutput';
+import { RenderRowTitle } from '../RenderRowTitle';
+import { getFormattedValue } from './utils';
 
 export default function EmissionsKilotonYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -29,12 +29,11 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
         if (!isLoading && data) {
             const emissionsKTYrRecords = data ? (data as IOnlineReportOutput[]) : [];
             // set emissions value into reportRowRecord
-            if (emissionsKTYrRecords.length > 0) {
+            if (emissionsKTYrRecords.length > 0 && reportRowRecords[0].emissionsKtYrMap.size <= 0) {
                 emissionsKTYrRecords.forEach((d) => {
                     const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
                     if (record) {
-                        record.emissionsKtYrMap[d.reportOutputYearId + 'KtYr'] =
-                            d.reportOutputValue;
+                        record.emissionsKtYrMap.set(d.reportOutputYearId + '', d.reportOutputValue);
                     }
                 });
                 setKtYrDataGenerated(true);
@@ -69,18 +68,19 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
     ];
     yearsList.forEach((reportYear) => {
         headers.push({
-            field: reportYear.yearId + 'KtYr',
+            field: reportYear.yearId + '',
             headerName: reportYear.year + '',
             width: 66,
             sortable: false,
             disableColumnMenu: true,
             hideable: !((reportYear.year - 1990) % 15 == 0 || reportYear.year > year - 7),
             renderCell: (params: GridRenderCellParams<any, string>) => {
-                return RenderCellData(params, 'emissionsKtYrMap');
+                const value = params.row['emissionsKtYrMap'].get(reportYear.yearId + '');
+                const formattedValue = getFormattedValue(value);
+                return RenderCellData(params.row, value, formattedValue);
             }
         });
     });
-    renderYearValue(reportRowRecords);
     return (
         <>
             <DataTable
