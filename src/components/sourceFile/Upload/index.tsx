@@ -22,6 +22,7 @@ export default function SourceFileUpload({ sourceNames }: { sourceNames: ISource
             invalidateQueryKey={invalidateQueryKey}
             formDataAdditionalParams={formDataAdditionalParams}
             fileValidateFn={validateFunction}
+            allowCsvJson={year >= 2025}
         />
     );
 }

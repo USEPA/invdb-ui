@@ -22,7 +22,7 @@ export function getJobStatus(jobEvent: IJobEvent | undefined) {
                     )} </b> : ${jobEvent.eventDetails}`;
                     break;
                 case JobStatus.Error:
-                    status = `Error occured processing files. Please check server logs for more details.`;
+                    status = `Error occurred processing files. Please check server logs for more details.`;
                     break;
                 default:
                     status = `Unknown job status: ${jobEvent.jobStatus}`;

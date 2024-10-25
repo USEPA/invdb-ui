@@ -19,12 +19,14 @@ export default function FileUpload({
     queryFunction,
     invalidateQueryKey,
     formDataAdditionalParams,
-    fileValidateFn
+    fileValidateFn,
+    allowCsvJson
 }: {
     queryFunction: (formData: FormData) => Promise<any>;
     invalidateQueryKey: QueryKey;
     formDataAdditionalParams?: { paramName: string; paramValue: string }[];
     fileValidateFn?: (file: File) => Promise<any>;
+    allowCsvJson?: boolean;
 }) {
     const [fileErrors, setFileErrors] = useState<FileError[]>([]);
     const [openErrDialog, setOpenErrDialog] = useState(false);
@@ -103,7 +105,7 @@ export default function FileUpload({
     return (
         <>
             {isDisabled && <Loading />}
-            <FileDropzone onDrop={handleDrop} />
+            <FileDropzone onDrop={handleDrop} allowCsvJson={allowCsvJson} />
             <Snackbar
                 anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
                 open={openErrSnackbar}
