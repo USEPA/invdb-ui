@@ -4,10 +4,12 @@ import { Typography } from '@mui/material';
 
 export function FileDropzone({
     onDrop,
-    disabled = false
+    disabled = false,
+    allowCsvJson
 }: {
     onDrop: (files: File[]) => void;
     disabled?: boolean;
+    allowCsvJson?: boolean;
 }) {
     const onDropCallback = useCallback(
         (acceptedFiles: File[]) => {
@@ -18,13 +20,16 @@ export function FileDropzone({
         [onDrop]
     );
 
+    const acceptedFileTypes = allowCsvJson ? ['.xls', '.xlsx', '.csv', '.json'] : ['.xls', '.xlsx'];
     const { getRootProps, getInputProps } = useDropzone({
         disabled: disabled,
         onDrop: onDropCallback,
         accept: {
-            'application/octet-stream': ['.xlsx', '.xls'] //, '.csv', '.json']
+            'application/octet-stream': acceptedFileTypes
         }
     });
+
+    const addStr = allowCsvJson ? ', *.xlsx, *.csv and *.json' : ' and *.xlsx';
 
     return (
         <div {...getRootProps()} style={disabled ? dropzoneStylesDisabled : dropzoneStyles}>
@@ -32,8 +37,7 @@ export function FileDropzone({
             <Typography variant="h6">
                 Drag and drop files here, or click to select files.
             </Typography>
-            <em>(Only *.xlsx, *.xls files will be accepted)</em>
-            {/* , *.csv and *.json */}
+            <em>({`Only *.xls${addStr} files will be accepted`})</em>
         </div>
     );
 }
