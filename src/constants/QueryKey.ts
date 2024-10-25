@@ -54,7 +54,11 @@ export const QUERY_KEY = {
     ONLINE_REPORT_EMISSIONSKTYR: (reportId: number) => ['onlineReportEmissionsKtYr', reportId],
     ONLINE_REPORT_YEARS: (year: number) => ['onlineReportYears', year],
     ONLINE_REPORT_BY_ID: (reportId: number) => ['onlineReport', reportId],
-
+    ONLINE_REPORT_AR_COMPARISION: (reportId: number, arSelect: string) => [
+        'onlineReportArComparision',
+        reportId,
+        arSelect
+    ],
     // QC
     DIM_EMISSIONSQC_LOAD_TARGET: (usecaseId: number, year: number) => [
         'dimEmissionsQcLoadTarget',

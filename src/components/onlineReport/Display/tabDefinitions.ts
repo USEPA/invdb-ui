@@ -1,3 +1,4 @@
+import ArComparisions from './ArComparisions';
 import EmissionsChange from './EmissionsChange';
 import EmissionsKilotonYr from './EmissionsKilotonYr';
 import EmissionsMMTYr from './EmissionsMMTYr';
@@ -25,6 +26,12 @@ export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[] 
                 tabDefinitions.push({
                     label: t.tabLabel,
                     component: EmissionsKilotonYr
+                });
+                break;
+            case 'ar5_ar6_compare':
+                tabDefinitions.push({
+                    label: t.tabLabel,
+                    component: ArComparisions
                 });
                 break;
             default:

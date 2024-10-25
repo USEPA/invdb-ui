@@ -57,6 +57,13 @@ export function onlineReportService() {
         });
     };
 
+    const getArComparisonData = async (reportId: number, arOption: string) => {
+        return httpService.getJSON('/onlineReport/getArComparisonData', {
+            reportId: reportId,
+            arOption: arOption
+        });
+    };
+
     return {
         refreshReport,
         getDataAge,
@@ -66,6 +73,7 @@ export function onlineReportService() {
         getReportRowsMetadata,
         getEmissionsMMTYr,
         getEmissionsChange,
-        getEmissionsKtYr
+        getEmissionsKtYr,
+        getArComparisonData
     };
 }
