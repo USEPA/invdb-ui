@@ -2,6 +2,7 @@ import ArComparisions from './ArComparisions';
 import EmissionsChange from './EmissionsChange';
 import EmissionsKilotonYr from './EmissionsKilotonYr';
 import EmissionsMMTYr from './EmissionsMMTYr';
+import GwpComparison from './GwpComparison';
 
 export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[] | undefined) {
     const tabDefinitions: {
@@ -32,6 +33,12 @@ export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[] 
                 tabDefinitions.push({
                     label: t.tabLabel,
                     component: ArComparisions
+                });
+                break;
+            case 'gwp_comparison':
+                tabDefinitions.push({
+                    label: t.tabLabel,
+                    component: GwpComparison
                 });
                 break;
             default:

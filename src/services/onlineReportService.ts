@@ -64,6 +64,12 @@ export function onlineReportService() {
         });
     };
 
+    const getGwpComparisonData = async (reportId: number) => {
+        return httpService.getJSON('/onlineReport/getGwpComparisonData', {
+            reportId: reportId
+        });
+    };
+
     return {
         refreshReport,
         getDataAge,
@@ -74,6 +80,7 @@ export function onlineReportService() {
         getEmissionsMMTYr,
         getEmissionsChange,
         getEmissionsKtYr,
-        getArComparisonData
+        getArComparisonData,
+        getGwpComparisonData
     };
 }

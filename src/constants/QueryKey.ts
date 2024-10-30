@@ -59,6 +59,7 @@ export const QUERY_KEY = {
         reportId,
         arSelect
     ],
+    ONLINE_REPORT_GWP_COMPARISION: (reportId: number) => ['onlineReportGwpComparision', reportId],
     // QC
     DIM_EMISSIONSQC_LOAD_TARGET: (usecaseId: number, year: number) => [
         'dimEmissionsQcLoadTarget',
