@@ -32,18 +32,18 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
                 : [];
             if (emissionsChangeRecords.length > 0) {
                 setEcDataGenerated(true);
-                if (reportRowRecords[0].emissionsChangeMap.size <= 0) {
-                    const emissionsChangeRecord = emissionsChangeRecords[0];
-                    const startYear = emissionsChangeRecord.startYear;
-                    const midYear = emissionsChangeRecord.midYear;
-                    const endYear = emissionsChangeRecord.endYear;
-                    const prevYear = endYear - 1;
-                    startToEndYr.current = `${startYear}-${endYear}`;
-                    startToMidYr.current = `${startYear}-${midYear}`;
-                    midToEndYr.current = `${midYear}-${endYear}`;
-                    prevToEndYr.current = `${prevYear}-${endYear}`;
-                    endYr.current = `${endYear}`;
+                const emissionsChangeRecord = emissionsChangeRecords[0];
+                const startYear = emissionsChangeRecord.startYear;
+                const midYear = emissionsChangeRecord.midYear;
+                const endYear = emissionsChangeRecord.endYear;
+                const prevYear = endYear - 1;
+                startToEndYr.current = `${startYear}-${endYear}`;
+                startToMidYr.current = `${startYear}-${midYear}`;
+                midToEndYr.current = `${midYear}-${endYear}`;
+                prevToEndYr.current = `${prevYear}-${endYear}`;
+                endYr.current = `${endYear}`;
 
+                if (reportRowRecords[0].emissionsChangeMap.size <= 0) {
                     // set emissions value into reportRowRecord
                     emissionsChangeRecords.forEach((ecr) => {
                         const record = reportRowRecords.find(
