@@ -29,14 +29,21 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
         if (!isLoading && data) {
             const emissionsKTYrRecords = data ? (data as IOnlineReportOutput[]) : [];
             // set emissions value into reportRowRecord
-            if (emissionsKTYrRecords.length > 0 && reportRowRecords[0].emissionsKtYrMap.size <= 0) {
-                emissionsKTYrRecords.forEach((d) => {
-                    const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
-                    if (record) {
-                        record.emissionsKtYrMap.set(d.reportOutputYearId + '', d.reportOutputValue);
-                    }
-                });
+            if (emissionsKTYrRecords.length > 0) {
                 setKtYrDataGenerated(true);
+                if (reportRowRecords[0].emissionsKtYrMap.size <= 0) {
+                    emissionsKTYrRecords.forEach((d) => {
+                        const record = reportRowRecords.find(
+                            (rr) => rr.reportRowId === d.reportRowId
+                        );
+                        if (record) {
+                            record.emissionsKtYrMap.set(
+                                d.reportOutputYearId + '',
+                                d.reportOutputValue
+                            );
+                        }
+                    });
+                }
             } else {
                 setKtYrDataGenerated(false);
             }

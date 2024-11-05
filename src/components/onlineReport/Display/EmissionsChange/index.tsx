@@ -30,36 +30,35 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
             const emissionsChangeRecords = data
                 ? (data as IOnlineReportEmissionChangeOutput[])
                 : [];
-            if (
-                emissionsChangeRecords.length > 0 &&
-                reportRowRecords[0].emissionsChangeMap.size <= 0
-            ) {
-                const emissionsChangeRecord = emissionsChangeRecords[0];
-                const startYear = emissionsChangeRecord.startYear;
-                const midYear = emissionsChangeRecord.midYear;
-                const endYear = emissionsChangeRecord.endYear;
-                const prevYear = endYear - 1;
-                startToEndYr.current = `${startYear}-${endYear}`;
-                startToMidYr.current = `${startYear}-${midYear}`;
-                midToEndYr.current = `${midYear}-${endYear}`;
-                prevToEndYr.current = `${prevYear}-${endYear}`;
-                endYr.current = `${endYear}`;
-
-                // set emissions value into reportRowRecord
-                emissionsChangeRecords.forEach((ecr) => {
-                    const record = reportRowRecords.find(
-                        (rr) => rr.reportRowId === ecr.reportRowId
-                    );
-                    if (record) {
-                        Object.keys(ecr).forEach((key) => {
-                            record.emissionsChangeMap.set(
-                                key as keyof IOnlineReportEmissionChangeOutput,
-                                ecr[key]
-                            );
-                        });
-                    }
-                });
+            if (emissionsChangeRecords.length > 0) {
                 setEcDataGenerated(true);
+                if (reportRowRecords[0].emissionsChangeMap.size <= 0) {
+                    const emissionsChangeRecord = emissionsChangeRecords[0];
+                    const startYear = emissionsChangeRecord.startYear;
+                    const midYear = emissionsChangeRecord.midYear;
+                    const endYear = emissionsChangeRecord.endYear;
+                    const prevYear = endYear - 1;
+                    startToEndYr.current = `${startYear}-${endYear}`;
+                    startToMidYr.current = `${startYear}-${midYear}`;
+                    midToEndYr.current = `${midYear}-${endYear}`;
+                    prevToEndYr.current = `${prevYear}-${endYear}`;
+                    endYr.current = `${endYear}`;
+
+                    // set emissions value into reportRowRecord
+                    emissionsChangeRecords.forEach((ecr) => {
+                        const record = reportRowRecords.find(
+                            (rr) => rr.reportRowId === ecr.reportRowId
+                        );
+                        if (record) {
+                            Object.keys(ecr).forEach((key) => {
+                                record.emissionsChangeMap.set(
+                                    key as keyof IOnlineReportEmissionChangeOutput,
+                                    ecr[key]
+                                );
+                            });
+                        }
+                    });
+                }
             } else {
                 setEcDataGenerated(false);
             }
