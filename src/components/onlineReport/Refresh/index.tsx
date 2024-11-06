@@ -10,9 +10,11 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 export default function OnlineRefreshReport({
     reportId,
+    selectedReport,
     setSelectedReport
 }: {
     reportId: number;
+    selectedReport: IDimReport;
     setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
 }) {
     const queryClient = useQueryClient();
@@ -53,7 +55,12 @@ export default function OnlineRefreshReport({
         onSuccess: (refreshedReport) => {
             if (refreshedReport.refreshStatus == 'Ready') {
                 refetch().then((newData) => {
-                    setSelectedReport(newData.data);
+                    const rptData = newData.data;
+                    setSelectedReport({
+                        ...selectedReport,
+                        refreshStatus: rptData.refreshStatus,
+                        reportRefreshDate: rptData.reportRefreshDate
+                    });
                 });
                 handleInvalidateQueries(refreshedReport.reportId);
                 setAlertType('success');

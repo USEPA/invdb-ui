@@ -91,7 +91,6 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     headers.push({
         field: 'startToEndPercent',
         headerName: `Percent Change Since ${startYr.current}`,
-        width: 66,
         sortable: false,
         disableColumnMenu: true,
         renderCell: (params: GridRenderCellParams<any, string>) => {
@@ -101,7 +100,6 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     headers.push({
         field: 'endYrAllEmissionsPercent',
         headerName: `${endYr.current} Percent of Total`,
-        width: 66,
         sortable: false,
         disableColumnMenu: true,
         renderCell: (params: GridRenderCellParams<any, string>) => {

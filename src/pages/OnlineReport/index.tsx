@@ -72,6 +72,7 @@ export default function OnlineReport() {
                         <Grid size={{ xs: 12 }} component="div">
                             <RefreshReport
                                 reportId={selectedReport.reportId}
+                                selectedReport={selectedReport}
                                 setSelectedReport={setSelectedReport}
                             />
                         </Grid>
