@@ -59,7 +59,8 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
             // set emissions value into reportRowRecord. You don't want to perform below
             // code if the emissionsMap is already populated. This to avoid unnecessary
             // re-initializing of map when moving between tabs.
-            if (emissionsMMTYrRecords.length > 0 && reportRowRecords[0].emissionsMap.size <= 0) {
+            if (emissionsMMTYrRecords.length > 0) {
+                //} && reportRowRecords[0].emissionsMap.size <= 0) {
                 startYr.current = emissionsMMTYrRecords[0].startYear + '';
                 endYr.current = emissionsMMTYrRecords[0].endYear + '';
                 emissionsMMTYrRecords.forEach((d) => {

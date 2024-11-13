@@ -43,22 +43,22 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
                 prevToEndYr.current = `${prevYear}-${endYear}`;
                 endYr.current = `${endYear}`;
 
-                if (reportRowRecords[0].emissionsChangeMap.size <= 0) {
-                    // set emissions value into reportRowRecord
-                    emissionsChangeRecords.forEach((ecr) => {
-                        const record = reportRowRecords.find(
-                            (rr) => rr.reportRowId === ecr.reportRowId
-                        );
-                        if (record) {
-                            Object.keys(ecr).forEach((key) => {
-                                record.emissionsChangeMap.set(
-                                    key as keyof IOnlineReportEmissionChangeOutput,
-                                    ecr[key]
-                                );
-                            });
-                        }
-                    });
-                }
+                // if (reportRowRecords[0].emissionsChangeMap.size <= 0) {
+                // set emissions value into reportRowRecord
+                emissionsChangeRecords.forEach((ecr) => {
+                    const record = reportRowRecords.find(
+                        (rr) => rr.reportRowId === ecr.reportRowId
+                    );
+                    if (record) {
+                        Object.keys(ecr).forEach((key) => {
+                            record.emissionsChangeMap.set(
+                                key as keyof IOnlineReportEmissionChangeOutput,
+                                ecr[key]
+                            );
+                        });
+                    }
+                });
+                // }
             } else {
                 setEcDataGenerated(false);
             }
