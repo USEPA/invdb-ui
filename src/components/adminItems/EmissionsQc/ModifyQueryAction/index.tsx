@@ -4,7 +4,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import Grid from '@mui/material/Grid';
+import Grid from '@mui/material/Grid2';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import AdminDimReport from '../../DimReport';
@@ -83,13 +83,13 @@ export default function ModifyQueryAction({
                 <DialogTitle id="alert-dialog-title">Report Row</DialogTitle>
                 <DialogContent>
                     <Grid container spacing={3} style={{ padding: 20 }}>
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <AdminDimReport
                                 reportId={selectedReportId}
                                 onChange={handleReportIdChange}
                             />
                         </Grid>
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <AdminDimReportRow
                                 reportId={selectedReportId}
                                 reportRowId={selectedReportRowId}

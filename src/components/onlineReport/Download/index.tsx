@@ -1,6 +1,7 @@
 import { FileDownload } from '@/components/common/FileDownload';
 import { ExportFormat } from '@/constants/ExportFormat';
-import { Grid, MenuItem } from '@mui/material';
+import MenuItem from '@mui/material/MenuItem';
+import Grid from '@mui/material/Grid2';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
 import './styles.scss';
@@ -41,7 +42,7 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
     return (
         <>
             <Grid container>
-                <Grid item xs={3}>
+                <Grid size={{ xs: 3 }}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
                         {Object.entries(ExportFormat).map(([key, value], index) => (
                             <MenuItem
@@ -55,12 +56,17 @@ export default function OnlineReportDownload({ selectedReport }: { selectedRepor
                         ))}
                     </Select>
                 </Grid>
-                <Grid item xs={2} lg={6}>
+                <Grid size={{ xs: 2, lg: 6 }}>
                     <FileDownload
                         fileIds={selectedReport.reportId != 0 ? [selectedReport.reportId] : []}
                         errorMessage="Please select the report you wish to download."
                         queryKeyName="dimReportDownload"
-                        filename={'EmissionsReport_' + selectedReport.reportName +'_'+ dateUtil().todayDateFormatted()}
+                        filename={
+                            'EmissionsReport_' +
+                            selectedReport.reportName +
+                            '_' +
+                            dateUtil().todayDateFormatted()
+                        }
                         queryFunction={queryFunction}
                         disabled={downloadDisabled}
                         title={title}

@@ -105,8 +105,10 @@ export default function LoginForm() {
                     onChange={(e) => handleUsername(e.target.value)}
                     error={!!usernameError}
                     helperText={usernameError}
-                    InputProps={{
-                        endAdornment: userLoading && <CircularProgress size={20} />
+                    slotProps={{
+                        input: {
+                            endAdornment: userLoading && <CircularProgress size={20} />
+                        }
                     }}
                 />
                 <FormControl sx={{ mt: 2, width: '100%' }} variant="outlined">

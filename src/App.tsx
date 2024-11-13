@@ -3,6 +3,8 @@ import theme from '@/themes';
 import { ThemeProvider } from '@mui/material/styles';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router-dom';
+import 'primereact/resources/themes/saga-blue/theme.css'; //theme
+import 'primereact/resources/primereact.min.css'; //core css
 
 // Create a client
 const queryClient = new QueryClient({

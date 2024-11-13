@@ -7,7 +7,6 @@ import { CircularProgress } from '@mui/material';
 import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { RenderRowTitle } from '../RenderRowTitle';
 import { getFormattedValue, initializeGwpComparisonRecords } from './utils';
 
 export default function GwpComparison({ ...props }: { [key: string]: any }) {
