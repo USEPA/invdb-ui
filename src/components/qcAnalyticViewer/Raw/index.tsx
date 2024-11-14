@@ -18,7 +18,7 @@ export default function QcAnalyticViewerRaw({
         if (rawVal) {
             return <span title={rawVal + ''}>{numberUtil().roundToDecimalPlace(rawVal, 5)}</span>;
         } else {
-            return <></>;
+            return <span>{rawVal}</span>;
         }
     };
     const products = [
@@ -37,11 +37,43 @@ export default function QcAnalyticViewerRaw({
             recalc_2020: 0.00271942,
             recalc_2021: 0.00303,
             outlier_2022: 0.23
+        },
+        {
+            id: 2,
+            subcategory2: '',
+            fuel1: 'Natural Gas',
+            fuel2: '',
+            geoRef: 'National',
+            ghg: 'CO2',
+            gwp: '1',
+            recalc_1990: 0,
+            recalc_2005: 0,
+            recalc_2018: 0,
+            recalc_2019: 0,
+            recalc_2020: 0,
+            recalc_2021: 0,
+            outlier_2022: 0.07
+        },
+        {
+            id: 3,
+            subcategory2: '',
+            fuel1: 'Petroleum',
+            fuel2: '',
+            geoRef: 'National',
+            ghg: 'CO2',
+            gwp: '1',
+            recalc_1990: 0,
+            recalc_2005: 0,
+            recalc_2018: 0,
+            recalc_2019: 0,
+            recalc_2020: 0,
+            recalc_2021: 0,
+            outlier_2022: 0.08
         }
     ];
     const columns: GridColDef[] = [
         { field: 'subcategory2', headerName: 'Subcategory2', width: 125 },
-        { field: 'fuel1', headerName: 'Fuel1', width: 75 },
+        { field: 'fuel1', headerName: 'Fuel1', width: 100 },
         { field: 'fuel2', headerName: 'Fuel2', width: 75 },
         { field: 'geoRef', headerName: 'GeoRef', width: 100 },
         { field: 'ghg', headerName: 'GHG', width: 75 },

@@ -40,14 +40,11 @@ export default function QcAnalyticViewer() {
         }
     };
     const numberTemplate = (field) => (node) => {
-        if (node.data[field]) {
-            return (
-                <span title={node.data[field]}>
-                    {numberUtil().roundToDecimalPlace(node.data[field], 5)}
-                </span>
-            );
+        const rawVal = node.data[field];
+        if (rawVal) {
+            return <span title={rawVal}>{numberUtil().roundToDecimalPlace(rawVal, 5)}</span>;
         } else {
-            return <></>;
+            return <span>{rawVal}</span>;
         }
     };
     const explanationTemplate = (node) => {
