@@ -10,6 +10,8 @@ export interface IQcAnyalyticData {
         recalc_2020?: number;
         recalc_2021?: number;
         recalc_2022?: number;
+        outlier_2022?: number;
+        explanation?: string;
     };
     children?: IQcAnyalyticData[];
 }

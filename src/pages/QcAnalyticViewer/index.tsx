@@ -10,6 +10,7 @@ import QcAnalyticViewerRaw from '@/components/qcAnalyticViewer/Raw';
 import { IconButton, MenuItem, Select } from '@mui/material';
 import { MdOutlineVisibility } from 'react-icons/md';
 import { GHG_CATEGORIES } from '@/constants/GhgCategory';
+import { MdAddComment } from 'react-icons/md';
 
 export default function QcAnalyticViewer() {
     const qcData = useRef<IQcAnyalyticData[]>([]);
@@ -42,12 +43,19 @@ export default function QcAnalyticViewer() {
         if (node.data[field]) {
             return (
                 <span title={node.data[field]}>
-                    {numberUtil().roundToDecimalPlace(node.data[field], 2)}
+                    {numberUtil().roundToDecimalPlace(node.data[field], 5)}
                 </span>
             );
         } else {
             return <></>;
         }
+    };
+    const explanationTemplate = (node) => {
+        return (
+            <IconButton size="small" title="Add Explanation" aria-label="view" aria-haspopup="true">
+                <MdAddComment />
+            </IconButton>
+        );
     };
     const viewTemplate = (node) => {
         if (node.data.hasRawData) {
@@ -86,7 +94,7 @@ export default function QcAnalyticViewer() {
             header: 'Row Labels',
             body: nameTemplate,
             expander: true,
-            style: { width: '25%' }
+            style: { width: '20%' }
         },
         {
             field: 'hasRawData',
@@ -98,43 +106,49 @@ export default function QcAnalyticViewer() {
             field: 'recalc_1990',
             header: 'Recalc 1990',
             body: numberTemplate('recalc_1990'),
-            style: { width: '10%' }
+            style: { width: '9%' }
         },
         {
             field: 'recalc_2005',
             header: 'Recalc 2005',
             body: numberTemplate('recalc_2005'),
-            style: { width: '10%' }
+            style: { width: '9%' }
         },
         {
             field: 'recalc_2018',
             header: 'Recalc 2018',
             body: numberTemplate('recalc_2018'),
-            style: { width: '10%' }
+            style: { width: '9%' }
         },
         {
             field: 'recalc_2019',
             header: 'Recalc 2019',
             body: numberTemplate('recalc_2019'),
-            style: { width: '10%' }
+            style: { width: '9%' }
         },
         {
             field: 'recalc_2020',
             header: 'Recalc 2020',
             body: numberTemplate('recalc_2020'),
-            style: { width: '10%' }
+            style: { width: '9%' }
         },
         {
             field: 'recalc_2021',
             header: 'Recalc 2021',
             body: numberTemplate('recalc_2021'),
-            style: { width: '10%' }
+            style: { width: '9%' }
         },
         {
-            field: 'recalc_2022',
-            header: 'Recalc 2022',
-            body: numberTemplate('recalc_2022'),
-            style: { width: '10%' }
+            field: 'outlier_2022',
+            header: 'Outlier 2022',
+            body: numberTemplate('outlier_2022'),
+            style: { width: '9%' }
+        },
+        {
+            field: 'explanation',
+            header: 'Explanation',
+            body: explanationTemplate,
+            style: { width: '12%' }
         }
     ];
     return (
