@@ -81,14 +81,14 @@ export default function QcAnalyticViewerRaw({
         {
             field: 'recalc_1990',
             headerName: 'Recalc 1990',
-            width: 125,
+            width: 115,
             renderCell: numberTemplate
         },
-        { field: 'recalc_2005', headerName: 'Recalc 2005', width: 125, renderCell: numberTemplate },
-        { field: 'recalc_2018', headerName: 'Recalc 2018', width: 125, renderCell: numberTemplate },
-        { field: 'recalc_2019', headerName: 'Recalc 2019', width: 125, renderCell: numberTemplate },
-        { field: 'recalc_2020', headerName: 'Recalc 2020', width: 125, renderCell: numberTemplate },
-        { field: 'recalc_2021', headerName: 'Recalc 2021', width: 125, renderCell: numberTemplate },
+        { field: 'recalc_2005', headerName: 'Recalc 2005', width: 115, renderCell: numberTemplate },
+        { field: 'recalc_2018', headerName: 'Recalc 2018', width: 115, renderCell: numberTemplate },
+        { field: 'recalc_2019', headerName: 'Recalc 2019', width: 115, renderCell: numberTemplate },
+        { field: 'recalc_2020', headerName: 'Recalc 2020', width: 115, renderCell: numberTemplate },
+        { field: 'recalc_2021', headerName: 'Recalc 2021', width: 115, renderCell: numberTemplate },
         {
             field: 'outlier_2022',
             headerName: 'Outlier 2022',
