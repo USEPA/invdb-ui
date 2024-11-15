@@ -15,11 +15,6 @@ export function onlineReportService() {
             reportId: reportId
         });
     };
-    const getData = async (reportId: number) => {
-        return httpService.getJSON('/onlineReport/load', {
-            reportId: reportId
-        });
-    };
 
     const download = async (dimReportId: number, format: string) => {
         return httpService.getBLOB('/onlineReport/download', {
@@ -73,7 +68,6 @@ export function onlineReportService() {
     return {
         refreshReport,
         getDataAge,
-        getData,
         getReportById,
         download,
         getReportRowsMetadata,

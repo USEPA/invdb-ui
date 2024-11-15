@@ -5,13 +5,14 @@ import { IOnlineReportOutput } from '@/models/IOnlineReportOutput';
 import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 import { IReportingYear } from '@/models/IReportingYear';
 import { onlineReportService } from '@/services/onlineReportService';
-import { CircularProgress } from '@mui/material';
+import CircularProgress from '@mui/material/CircularProgress';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { getFormattedValue } from './utils';
+import OnlineReportDownload from '../../Download';
 
 export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -112,6 +113,15 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     });
     return (
         <>
+            {/* <Grid2 container spacing={2}>
+                <Grid2
+                    style={{ display: 'flex', justifyContent: 'flex-end' }}
+                    size={{ xs: 12 }}
+                    component="div"
+                > */}
+            <OnlineReportDownload selectedReport={selectedReport} headers={headers} />
+            {/* </Grid2>
+            </Grid2> */}
             <DataTable
                 columns={headers}
                 rows={reportRowRecords}

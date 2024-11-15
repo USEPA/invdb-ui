@@ -76,9 +76,11 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
     };
     return (
         <>
-            <h4 style={{ margin: '5px' }}>Report Title: {selectedReport.reportTitle}</h4>
+            <h4 ref={tabContainerRef} style={{ margin: '5px' }}>
+                Report Title: {selectedReport.reportTitle}
+            </h4>
             <BaseTabs tabNames={tabNames} value={activeTab} onTabChange={handleTabChange} />
-            <Box ref={tabContainerRef} style={{ minHeight: '700px' }}>
+            <Box style={{ minHeight: '700px' }}>
                 {tabDefinitions.map((tab, index) => (
                     <BaseTabPanel value={activeTab} index={index} key={`${index}${reloadKey}`}>
                         {React.createElement(tab.component, tab.props)}

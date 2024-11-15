@@ -15,7 +15,8 @@ export function FileDownload({
     errorMessage = 'Please select at least one file to download',
     disabled = false,
     filename = '',
-    title = 'Download File'
+    title = 'Download File',
+    buttonLabel = 'Download Selected'
 }: {
     fileIds: number[];
     queryKeyName: string;
@@ -26,6 +27,7 @@ export function FileDownload({
     disabled?: boolean;
     filename?: string;
     title?: string;
+    buttonLabel?: string;
 }) {
     const [loading, setLoading] = useState(queryEnabled);
     const [isError, setIsError] = useState(false);
@@ -36,13 +38,12 @@ export function FileDownload({
     });
 
     const handleDownload = () => {
-        if (fileIds && fileIds.length <= 0)
-            return alert(errorMessage);
+        if (fileIds && fileIds.length <= 0) return alert(errorMessage);
         setLoading(true);
     };
 
-    if (filename.length==0){
-        filename=queryKeyName;
+    if (filename.length == 0) {
+        filename = queryKeyName;
     }
 
     useEffect(() => {
@@ -91,9 +92,10 @@ export function FileDownload({
                             variant="text"
                             onClick={handleDownload}
                             disabled={disabled}
-                            style={{ textTransform: 'none', padding: '7px'}} 
+                            style={{ textTransform: 'none', padding: '7px' }}
                         >
-                            <MdDownload />Download Selected
+                            <MdDownload />
+                            {buttonLabel}
                         </BaseButton>
                     )}
                 </>

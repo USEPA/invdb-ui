@@ -10,6 +10,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { getGridColDef } from './utils';
+import OnlineReportDownload from '../../Download';
 
 export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -157,6 +158,11 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     ];
     return (
         <>
+            <OnlineReportDownload
+                selectedReport={selectedReport}
+                headers={headers}
+                groupHeaders={columnGroupingModel}
+            />
             <DataTable
                 columns={headers}
                 rows={reportRowRecords}

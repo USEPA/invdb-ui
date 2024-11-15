@@ -44,7 +44,7 @@ export default function OnlineReport() {
     return (
         <>
             <Grid container spacing={2}>
-                <Grid style={{ display: 'flex' }} size={{ xs: 4 }} component="div">
+                <Grid style={{ display: 'flex' }} size={{ xs: 6 }} component="div">
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Select Reports</h4>
                         <OnlineReportSelect
@@ -53,7 +53,7 @@ export default function OnlineReport() {
                         />
                     </Paper>
                 </Grid>
-                <Grid style={{ display: 'flex' }} size={{ xs: 4 }} component="div">
+                <Grid style={{ display: 'flex' }} size={{ xs: 6 }} component="div">
                     <Paper style={{ flex: 1 }}>
                         <AgeOfData
                             reportRefreshDate={selectedReport.reportRefreshDate}
@@ -61,12 +61,12 @@ export default function OnlineReport() {
                         />
                     </Paper>
                 </Grid>
-                <Grid style={{ display: 'flex' }} size={{ xs: 2, lg: 4 }} component="div">
+                {/* <Grid style={{ display: 'flex' }} size={{ xs: 2, lg: 4 }} component="div">
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
                         <OnlineReportDownload selectedReport={selectedReport} />
                     </Paper>
-                </Grid>
+                </Grid> */}
                 {selectedReport.reportId > 0 && (
                     <>
                         <Grid size={{ xs: 12 }} component="div">
