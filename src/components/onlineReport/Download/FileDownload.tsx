@@ -28,7 +28,7 @@ export function FileDownload({ headers, data }) {
                         const url = window.URL.createObjectURL(new Blob([res.data]));
                         const link = document.createElement('a');
                         link.href = url;
-                        link.setAttribute('download', `sample.xlsx`);
+                        link.setAttribute('download', `sample.csv`);
                         document.body.appendChild(link);
                         link.click();
                         document.body.removeChild(link);
