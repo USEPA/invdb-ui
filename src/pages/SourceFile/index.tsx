@@ -17,7 +17,7 @@ export default function SourceFile() {
     });
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.SOURCE_NAMES(usecase.id),
-        queryFn: () => dimService().getSourceNamesByLayer(usecase.id)
+        queryFn: () => dimService().getSourceNamesByLayer(usecase.id, year)
     });
     useEffect(() => {
         if (!isLoading) {
@@ -26,7 +26,8 @@ export default function SourceFile() {
                 results.map((r) => {
                     return {
                         id: r.id,
-                        name: r.name.trim().toLowerCase()
+                        name: r.name.trim().toLowerCase(),
+                        displayName: r.name.trim()
                     };
                 })
             );

@@ -8,8 +8,11 @@ export function dimService() {
     const getAllPubYears = async () => {
         return httpService.getJSON('/dim/pubYears');
     };
-    const getSourceNamesByLayer = async (layerId: number) => {
-        return httpService.getJSON('/dim/sourceNames?layer=' + layerId);
+    const getSourceNamesByLayer = async (layerId: number, year: number) => {
+        return httpService.getJSON('/dim/sourceNames', {
+            layer: layerId,
+            year: year
+        });
     };
     const getArchiveEventType = async (layerId: number, reportingYear: number) => {
         return httpService.getJSON('/dim/archiveEventTypes', {
