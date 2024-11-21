@@ -58,7 +58,7 @@ export default function SourceFileMissing({
         if (isProcessed === 'NO') {
             missingSourceFiles.push({
                 id: sn.id,
-                name: sn.name,
+                name: sn.displayName,
                 uploaded: isUploaded,
                 processed: isProcessed
             });
