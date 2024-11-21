@@ -17,6 +17,7 @@ import OnlineReportDownload from '../../Download';
 export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
+    const recordMapField = props.recordMapField;
     const year: number = props.year;
     const startYr = useRef('');
     const endYr = useRef('');
@@ -43,7 +44,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
             disableColumnMenu: true,
             hideable: !((reportYear.year - 1990) % 15 == 0 || reportYear.year > year - 7),
             renderCell: (params: GridRenderCellParams<any, string>) => {
-                const value = params.row['emissionsMap'].get(reportYear.yearId + '');
+                const value = params.row[recordMapField].get(reportYear.yearId + '');
                 const formattedValue = getFormattedValue(value);
                 return RenderCellData(params.row, value, formattedValue);
             }
@@ -67,14 +68,14 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
                 emissionsMMTYrRecords.forEach((d) => {
                     const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
                     if (record) {
-                        record.emissionsMap.set(d.reportOutputYearId + '', d.reportOutputValue);
-                        record.emissionsMap.set(
+                        record[recordMapField].set(d.reportOutputYearId + '', d.reportOutputValue);
+                        record[recordMapField].set(
                             'startToEndPercent',
                             d.startToEndPercent === null || d.startToEndPercent === undefined
                                 ? d.startToEndPercent
                                 : d.startToEndPercent + '%'
                         );
-                        record.emissionsMap.set(
+                        record[recordMapField].set(
                             'endYrAllEmissionsPercent',
                             d.endYrAllEmissionsPercent === null ||
                                 d.endYrAllEmissionsPercent === undefined
@@ -96,7 +97,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
         sortable: false,
         disableColumnMenu: true,
         renderCell: (params: GridRenderCellParams<any, string>) => {
-            return RenderCellData(params.row, params.row['emissionsMap'].get('startToEndPercent'));
+            return RenderCellData(params.row, params.row[recordMapField].get('startToEndPercent'));
         }
     });
     headers.push({
@@ -107,7 +108,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
         renderCell: (params: GridRenderCellParams<any, string>) => {
             return RenderCellData(
                 params.row,
-                params.row['emissionsMap'].get('endYrAllEmissionsPercent')
+                params.row[recordMapField].get('endYrAllEmissionsPercent')
             );
         }
     });
@@ -119,7 +120,12 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
                     size={{ xs: 12 }}
                     component="div"
                 > */}
-            <OnlineReportDownload selectedReport={selectedReport} headers={headers} />
+            <OnlineReportDownload
+                recordMapField={recordMapField}
+                selectedReport={selectedReport}
+                reportRowRecords={reportRowRecords}
+                headers={headers}
+            />
             {/* </Grid2>
             </Grid2> */}
             <DataTable

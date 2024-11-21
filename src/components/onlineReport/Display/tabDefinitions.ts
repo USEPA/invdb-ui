@@ -8,25 +8,29 @@ export function getTabDefinitions(tabs: { tabName: string; tabLabel: string }[] 
     const tabDefinitions: {
         label: string;
         component: ({ ...props }: { [key: string]: any }) => JSX.Element;
+        recordMapField?: string;
     }[] = [];
     tabs?.forEach((t) => {
         switch (t.tabName) {
             case 'emissions_mmt_yr':
                 tabDefinitions.push({
                     label: t.tabLabel,
-                    component: EmissionsMMTYr
+                    component: EmissionsMMTYr,
+                    recordMapField: 'emissionsMap'
                 });
                 break;
             case 'emission_change':
                 tabDefinitions.push({
                     label: t.tabLabel,
-                    component: EmissionsChange
+                    component: EmissionsChange,
+                    recordMapField: 'emissionsChangeMap'
                 });
                 break;
             case 'emissions_kt_yr':
                 tabDefinitions.push({
                     label: t.tabLabel,
-                    component: EmissionsKilotonYr
+                    component: EmissionsKilotonYr,
+                    recordMapField: 'emissionsKtYrMap'
                 });
                 break;
             case 'ar5_ar6_compare':

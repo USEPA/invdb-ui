@@ -58,13 +58,15 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
 
     // Now assign your tabs and show tabs
     const tabDefinitions = getTabDefinitions(selectedReport.tabs).map((tab) => ({
-        ...tab,
+        label: tab.label,
+        component: tab.component,
         props: {
             selectedReport: selectedReport,
             reportRowRecords: reportRowRecords,
             reload: true,
             year: year,
-            yearsList: yearsList
+            yearsList: yearsList,
+            recordMapField: tab.recordMapField
         }
     }));
     const tabNames = tabDefinitions.map((tab) => tab.label);

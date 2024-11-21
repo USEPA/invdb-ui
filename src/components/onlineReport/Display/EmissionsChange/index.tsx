@@ -15,6 +15,7 @@ import OnlineReportDownload from '../../Download';
 export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
+    const recordMapField = props.recordMapField;
     const [pageLoading, setPageLoading] = useState(true);
     const [isEcDataGenerated, setEcDataGenerated] = useState(false);
     const startToEndYr = useRef('');
@@ -52,7 +53,7 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
                     );
                     if (record) {
                         Object.keys(ecr).forEach((key) => {
-                            record.emissionsChangeMap.set(
+                            record[recordMapField].set(
                                 key as keyof IOnlineReportEmissionChangeOutput,
                                 ecr[key]
                             );
@@ -159,7 +160,9 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     return (
         <>
             <OnlineReportDownload
+                recordMapField={recordMapField}
                 selectedReport={selectedReport}
+                reportRowRecords={reportRowRecords}
                 headers={headers}
                 groupHeaders={columnGroupingModel}
             />

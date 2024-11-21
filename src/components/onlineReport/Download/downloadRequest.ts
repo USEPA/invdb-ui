@@ -1,4 +1,5 @@
 import { IOnlineReportDownloadHeaders } from '@/models/IOnlineReportDownloadHeaders';
+import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 import { GridColDef, GridColumnGroupingModel, GridColumnNode, isLeaf } from '@mui/x-data-grid';
 
 export function constructHeaders(
@@ -25,7 +26,7 @@ export function constructHeaders(
             // This is a subgroup
             const children = node.children?.map(processNode).filter(Boolean) || [];
             return {
-                groupId: node.groupId,
+                field: node.groupId,
                 headerName: node.headerName ? node.headerName : node.groupId,
                 children
             };
@@ -40,10 +41,28 @@ export function constructHeaders(
         .filter((header) => headersMap.has(header.field)) // Only pick headers still in headersMap
         .map((header) => ({
             field: header.field,
-            headerName: header.headerName,
+            headerName: header.headerName ? header.headerName : header.field,
             children: [] // Standalone headers won't have children
         }));
 
     // todo - need to handle order of columns if standalone headers pop in between groupheaders??
     return [...standaloneHeaders, ...groupedHeaders];
+}
+
+export function constructData(reportRowRecords: IOnlineReportRowRecord[], mapField: string) {
+    return reportRowRecords.map((r) => {
+        const transformedObj: { [key: string]: any } = {
+            reportId: r.reportId,
+            reportRowId: r.reportRowId,
+            rowGroup: r.rowGroup,
+            rowSubgroup: r.rowSubgroup,
+            rowTitle: r.rowTitle
+        };
+        if (r[mapField] instanceof Map) {
+            r[mapField].forEach((value, key) => {
+                transformedObj[key] = value;
+            });
+        }
+        return transformedObj;
+    });
 }

@@ -16,11 +16,30 @@ export function onlineReportService() {
         });
     };
 
-    const download = async (dimReportId: number, format: string) => {
+    const download1 = async (dimReportId: number, format: string) => {
         return httpService.getBLOB('/onlineReport/download', {
             dimReportId: dimReportId,
             format: format
         });
+    };
+
+    const download = async (headers, data, format: string) => {
+        const response = await httpService.getAxiosInstance().post(
+            '/onlineReport/downloadRpt',
+            {
+                headers: headers,
+                data: data
+            },
+            {
+                params: {
+                    format: format,
+                    reportTitle: 'abc'
+                },
+                responseType: 'blob',
+                headers: { 'Content-Type': 'application/json' }
+            }
+        );
+        return response.data;
     };
 
     const getReportById = async (reportId: number) => {
