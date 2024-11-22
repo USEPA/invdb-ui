@@ -12,10 +12,12 @@ import { useEffect, useState } from 'react';
 import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { getFormattedValue } from './utils';
+import OnlineReportDownload from '../../Download';
 
 export default function EmissionsKilotonYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
     const reportRowRecords: IOnlineReportRowRecord[] = props.reportRowRecords;
+    const recordMapField = props.recordMapField;
     const year: number = props.year;
     const yearsList: IReportingYear[] = props.yearsList;
     const [pageLoading, setPageLoading] = useState(true);
@@ -35,7 +37,7 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
                 emissionsKTYrRecords.forEach((d) => {
                     const record = reportRowRecords.find((rr) => rr.reportRowId === d.reportRowId);
                     if (record) {
-                        record.emissionsKtYrMap.set(d.reportOutputYearId + '', d.reportOutputValue);
+                        record[recordMapField].set(d.reportOutputYearId + '', d.reportOutputValue);
                     }
                 });
                 // }
@@ -77,7 +79,7 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
             disableColumnMenu: true,
             hideable: !((reportYear.year - 1990) % 15 == 0 || reportYear.year > year - 7),
             renderCell: (params: GridRenderCellParams<any, string>) => {
-                const value = params.row['emissionsKtYrMap'].get(reportYear.yearId + '');
+                const value = params.row[recordMapField].get(reportYear.yearId + '');
                 const formattedValue = getFormattedValue(value);
                 return RenderCellData(params.row, value, formattedValue);
             }
@@ -85,6 +87,12 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
     });
     return (
         <>
+            <OnlineReportDownload
+                recordMapField={recordMapField}
+                reportRowRecords={reportRowRecords}
+                headers={headers}
+                downloadFileName={props.downloadFileName}
+            />
             <DataTable
                 columns={headers}
                 rows={reportRowRecords}

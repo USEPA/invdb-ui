@@ -1,40 +1,45 @@
-import { ExportFormat } from '@/constants/ExportFormat';
+import { EXPORT_FORMATS } from '@/constants/ExportFormat';
 import MenuItem from '@mui/material/MenuItem';
 import Grid from '@mui/material/Grid2';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
 import './styles.scss';
-import { IDimReport } from '@/models/IDimReport';
 import { constructData, constructHeaders } from './downloadRequest';
 import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
 import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 import { IOnlineReportDownloadHeaders } from '@/models/IOnlineReportDownloadHeaders';
 import { FileDownload } from './FileDownload';
+import { IExportFormat } from '@/models/IExportFormat';
 
 export default function OnlineReportDownload({
     recordMapField,
-    selectedReport,
     reportRowRecords,
     headers,
+    downloadFileName,
     groupHeaders
 }: {
     recordMapField: string;
-    selectedReport: IDimReport;
     reportRowRecords: IOnlineReportRowRecord[];
     headers: GridColDef[];
+    downloadFileName: string;
     groupHeaders?: GridColumnGroupingModel;
 }) {
-    const [selectedOption, setSelectedOption] = useState(ExportFormat.Json);
-    const [downloadDisabled, setDownloadDisabled] = useState(false);
-    const [title, setTitle] = useState('Download Report File');
-    const [h, setH] = useState<IOnlineReportDownloadHeaders[]>();
-    const [data, setData] = useState<{ [key: string]: any }[]>();
+    const [selectedOption, setSelectedOption] = useState('json');
+    const [exportFormat, setExportFormat] = useState<IExportFormat>(EXPORT_FORMATS[1]);
+    // const [downloadDisabled, setDownloadDisabled] = useState(false);
+    const headersWithGroups: IOnlineReportDownloadHeaders[] = constructHeaders(
+        headers,
+        groupHeaders
+    );
+    const flattenedData = constructData(reportRowRecords, recordMapField);
+    // const [h, setH] = useState<IOnlineReportDownloadHeaders[]>();
+    // const [data, setData] = useState<{ [key: string]: any }[]>();
 
-    function selectDownloadOption(exportFormat: ExportFormat) {
-        setH(constructHeaders(headers, groupHeaders));
-        setData(constructData(reportRowRecords, recordMapField));
-        console.log('h: ', h);
-        console.log('data: ', data);
+    function selectDownloadOption(expFormat: IExportFormat) {
+        setSelectedOption(expFormat.type);
+        setExportFormat(expFormat);
+        // setH(constructHeaders(headers, groupHeaders));
+        // setData(constructData(reportRowRecords, recordMapField));
     }
     // function selectDownloadOption(exportFormat: ExportFormat) {
     //     setSelectedOption(exportFormat);
@@ -65,20 +70,25 @@ export default function OnlineReportDownload({
                 <Grid size={{ xs: 10 }}></Grid>
                 <Grid size={{ xs: 1 }}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
-                        {Object.entries(ExportFormat).map(([key, value], index) => (
+                        {EXPORT_FORMATS.map((ef, index) => (
                             <MenuItem
-                                value={key}
+                                value={ef.type}
                                 key={index}
-                                aria-label={key + ''}
-                                onClick={() => selectDownloadOption(ExportFormat[key])}
+                                aria-label={ef.display}
+                                onClick={() => selectDownloadOption(ef)}
                             >
-                                {value}
+                                {ef.display}
                             </MenuItem>
                         ))}
                     </Select>
                 </Grid>
                 <Grid size={{ xs: 1 }}>
-                    <FileDownload headers={h} data={data} />
+                    <FileDownload
+                        headers={headersWithGroups}
+                        data={flattenedData}
+                        exportFormat={exportFormat}
+                        downloadFileName={downloadFileName}
+                    />
                 </Grid>
             </Grid>
         </>

@@ -1,3 +1,4 @@
+import { ExportFormat } from '@/constants/ExportFormat';
 import { HttpService } from './HttpService';
 
 export function onlineReportService() {
@@ -23,7 +24,7 @@ export function onlineReportService() {
         });
     };
 
-    const download = async (headers, data, format: string) => {
+    const download = async (headers, data, exportFormat: string) => {
         const response = await httpService.getAxiosInstance().post(
             '/onlineReport/downloadRpt',
             {
@@ -32,8 +33,7 @@ export function onlineReportService() {
             },
             {
                 params: {
-                    format: format,
-                    reportTitle: 'abc'
+                    format: exportFormat
                 },
                 responseType: 'blob',
                 headers: { 'Content-Type': 'application/json' }

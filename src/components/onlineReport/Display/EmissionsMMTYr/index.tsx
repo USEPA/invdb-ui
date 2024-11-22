@@ -122,9 +122,9 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
                 > */}
             <OnlineReportDownload
                 recordMapField={recordMapField}
-                selectedReport={selectedReport}
                 reportRowRecords={reportRowRecords}
                 headers={headers}
+                downloadFileName={props.downloadFileName}
             />
             {/* </Grid2>
             </Grid2> */}

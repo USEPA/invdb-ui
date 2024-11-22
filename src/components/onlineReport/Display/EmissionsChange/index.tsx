@@ -161,10 +161,10 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
         <>
             <OnlineReportDownload
                 recordMapField={recordMapField}
-                selectedReport={selectedReport}
                 reportRowRecords={reportRowRecords}
                 headers={headers}
                 groupHeaders={columnGroupingModel}
+                downloadFileName={props.downloadFileName}
             />
             <DataTable
                 columns={headers}

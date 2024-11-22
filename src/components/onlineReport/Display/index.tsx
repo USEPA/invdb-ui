@@ -11,6 +11,7 @@ import { Box, CircularProgress } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useRef, useState } from 'react';
 import { getTabDefinitions } from './tabDefinitions';
+import { sanitizeFileName } from '@/utils/sanitizeFileName';
 
 export default function OnlineReportDisplay({ selectedReport }: { selectedReport: IDimReport }) {
     const { year } = useYearUsecase();
@@ -66,7 +67,8 @@ export default function OnlineReportDisplay({ selectedReport }: { selectedReport
             reload: true,
             year: year,
             yearsList: yearsList,
-            recordMapField: tab.recordMapField
+            recordMapField: tab.recordMapField,
+            downloadFileName: sanitizeFileName(`${selectedReport.reportTitle}_${tab.label}`)
         }
     }));
     const tabNames = tabDefinitions.map((tab) => tab.label);
