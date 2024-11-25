@@ -1,69 +1,37 @@
-import { EXPORT_FORMATS } from '@/constants/ExportFormat';
-import MenuItem from '@mui/material/MenuItem';
-import Grid from '@mui/material/Grid2';
-import Select from '@mui/material/Select';
-import { useState } from 'react';
-import './styles.scss';
-import { constructData, constructHeaders } from './downloadRequest';
-import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
-import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
-import { IOnlineReportDownloadHeaders } from '@/models/IOnlineReportDownloadHeaders';
-import { FileDownload } from './FileDownload';
+import { EXPORT_FORMATS } from '@/constants/ExportFormatDetails';
 import { IExportFormat } from '@/models/IExportFormat';
+import { IOnlineReportDownloadHeaders } from '@/models/IOnlineReportDownloadHeaders';
+import Grid from '@mui/material/Grid2';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
+import { useState } from 'react';
+import { constructHeaders } from './downloadRequest';
+import { FileDownload } from './FileDownload';
+import './styles.scss';
 
 export default function OnlineReportDownload({
-    recordMapField,
-    reportRowRecords,
+    data,
     headers,
     downloadFileName,
     groupHeaders
 }: {
-    recordMapField: string;
-    reportRowRecords: IOnlineReportRowRecord[];
+    data: { [key: string]: any }[];
     headers: GridColDef[];
     downloadFileName: string;
     groupHeaders?: GridColumnGroupingModel;
 }) {
     const [selectedOption, setSelectedOption] = useState('json');
     const [exportFormat, setExportFormat] = useState<IExportFormat>(EXPORT_FORMATS[1]);
-    // const [downloadDisabled, setDownloadDisabled] = useState(false);
     const headersWithGroups: IOnlineReportDownloadHeaders[] = constructHeaders(
         headers,
         groupHeaders
     );
-    const flattenedData = constructData(reportRowRecords, recordMapField);
-    // const [h, setH] = useState<IOnlineReportDownloadHeaders[]>();
-    // const [data, setData] = useState<{ [key: string]: any }[]>();
-
+    //const flattenedData = constructData(reportRowRecords, recordMapField);
     function selectDownloadOption(expFormat: IExportFormat) {
         setSelectedOption(expFormat.type);
         setExportFormat(expFormat);
-        // setH(constructHeaders(headers, groupHeaders));
-        // setData(constructData(reportRowRecords, recordMapField));
     }
-    // function selectDownloadOption(exportFormat: ExportFormat) {
-    //     setSelectedOption(exportFormat);
-    //     setTitle('Download ' + exportFormat + ' report file.');
-
-    //     switch (exportFormat) {
-    //         case ExportFormat.Csv:
-    //             setDownloadDisabled(false);
-    //             break;
-    //         case ExportFormat.Excel:
-    //             setDownloadDisabled(false);
-    //             break;
-    //         case ExportFormat.Json:
-    //             setDownloadDisabled(false);
-    //             break;
-    //         // case ExportFormat.Pdf:
-    //         //     setDownloadDisabled(true);
-    //         //     setTitle(exportFormat + ' download hasn\'t been implemented yet.');
-    //         //     break;
-    //         default:
-    //             setDownloadDisabled(true);
-    //             setTitle('Select download type');
-    //     }
-    // }
     return (
         <>
             <Grid container>
@@ -85,7 +53,7 @@ export default function OnlineReportDownload({
                 <Grid size={{ xs: 1 }}>
                     <FileDownload
                         headers={headersWithGroups}
-                        data={flattenedData}
+                        data={data}
                         exportFormat={exportFormat}
                         downloadFileName={downloadFileName}
                     />

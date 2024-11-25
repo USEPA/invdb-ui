@@ -13,6 +13,7 @@ import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { getFormattedValue } from './utils';
 import OnlineReportDownload from '../../Download';
+import { constructFlattenedData } from '../util';
 
 export default function EmissionsKilotonYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -22,6 +23,7 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
     const yearsList: IReportingYear[] = props.yearsList;
     const [pageLoading, setPageLoading] = useState(true);
     const [isKtYrDataGenerated, setKtYrDataGenerated] = useState(false);
+    const [flattenedData, setFlattenedData] = useState<{ [key: string]: any }[]>([]);
 
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSKTYR(selectedReport.reportId),
@@ -44,6 +46,7 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
             } else {
                 setKtYrDataGenerated(false);
             }
+            setFlattenedData(constructFlattenedData(reportRowRecords, recordMapField));
             setPageLoading(false);
         }
     }, [data, isLoading]);
@@ -88,8 +91,7 @@ export default function EmissionsKilotonYr({ ...props }: { [key: string]: any })
     return (
         <>
             <OnlineReportDownload
-                recordMapField={recordMapField}
-                reportRowRecords={reportRowRecords}
+                data={flattenedData}
                 headers={headers}
                 downloadFileName={props.downloadFileName}
             />

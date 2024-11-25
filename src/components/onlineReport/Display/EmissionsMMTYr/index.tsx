@@ -13,6 +13,7 @@ import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { getFormattedValue } from './utils';
 import OnlineReportDownload from '../../Download';
+import { constructFlattenedData } from '../util';
 
 export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -23,6 +24,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     const endYr = useRef('');
     const yearsList: IReportingYear[] = props.yearsList;
     const [pageLoading, setPageLoading] = useState(true);
+    const [flattenedData, setFlattenedData] = useState<{ [key: string]: any }[]>([]);
     const headers: GridColDef[] = [
         {
             field: 'rowTitle',
@@ -85,6 +87,7 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
                     }
                 });
             }
+            setFlattenedData(constructFlattenedData(reportRowRecords, recordMapField));
             setPageLoading(false);
         }
     }, [data, isLoading]);
@@ -114,20 +117,11 @@ export default function EmissionsMMTYr({ ...props }: { [key: string]: any }) {
     });
     return (
         <>
-            {/* <Grid2 container spacing={2}>
-                <Grid2
-                    style={{ display: 'flex', justifyContent: 'flex-end' }}
-                    size={{ xs: 12 }}
-                    component="div"
-                > */}
             <OnlineReportDownload
-                recordMapField={recordMapField}
-                reportRowRecords={reportRowRecords}
+                data={flattenedData}
                 headers={headers}
                 downloadFileName={props.downloadFileName}
             />
-            {/* </Grid2>
-            </Grid2> */}
             <DataTable
                 columns={headers}
                 rows={reportRowRecords}

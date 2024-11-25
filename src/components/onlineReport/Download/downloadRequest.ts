@@ -1,5 +1,4 @@
 import { IOnlineReportDownloadHeaders } from '@/models/IOnlineReportDownloadHeaders';
-import { IOnlineReportRowRecord } from '@/models/IOnlineReportRowRecord';
 import { GridColDef, GridColumnGroupingModel, GridColumnNode, isLeaf } from '@mui/x-data-grid';
 
 export function constructHeaders(
@@ -47,22 +46,4 @@ export function constructHeaders(
 
     // todo - need to handle order of columns if standalone headers pop in between groupheaders??
     return [...standaloneHeaders, ...groupedHeaders];
-}
-
-export function constructData(reportRowRecords: IOnlineReportRowRecord[], mapField: string) {
-    return reportRowRecords.map((r) => {
-        const transformedObj: { [key: string]: any } = {
-            reportId: r.reportId,
-            reportRowId: r.reportRowId,
-            rowGroup: r.rowGroup,
-            rowSubgroup: r.rowSubgroup,
-            rowTitle: r.rowTitle
-        };
-        if (r[mapField] instanceof Map) {
-            r[mapField].forEach((value, key) => {
-                transformedObj[key] = value;
-            });
-        }
-        return transformedObj;
-    });
 }

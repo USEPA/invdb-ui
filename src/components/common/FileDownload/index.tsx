@@ -1,7 +1,6 @@
 import BaseButton from '@/components/base/Button';
 import Alert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
-import zIndex from '@mui/material/styles/zIndex';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { MdDownload } from 'react-icons/md';

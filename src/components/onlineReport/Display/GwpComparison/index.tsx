@@ -8,6 +8,7 @@ import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { getFormattedValue, initializeGwpComparisonRecords } from './utils';
+import OnlineReportDownload from '../../Download';
 
 export default function GwpComparison({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -125,6 +126,12 @@ export default function GwpComparison({ ...props }: { [key: string]: any }) {
     ];
     return (
         <>
+            <OnlineReportDownload
+                data={gwpComparisonRecords}
+                headers={headers}
+                groupHeaders={columnGroupingModel}
+                downloadFileName={props.downloadFileName}
+            />
             <DataTable
                 columns={headers}
                 rows={gwpComparisonRecords}

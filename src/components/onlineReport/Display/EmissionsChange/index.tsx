@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { getGridColDef } from './utils';
 import OnlineReportDownload from '../../Download';
+import { constructFlattenedData } from '../util';
 
 export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -23,6 +24,7 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     const midToEndYr = useRef('');
     const prevToEndYr = useRef('');
     const endYr = useRef('');
+    const [flattenedData, setFlattenedData] = useState<{ [key: string]: any }[]>([]);
     const { isLoading, data } = useQuery({
         queryKey: QUERY_KEY.ONLINE_REPORT_EMISSIONSCHNG(selectedReport.reportId),
         queryFn: () => onlineReportService().getEmissionsChange(selectedReport.reportId)
@@ -64,6 +66,7 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
             } else {
                 setEcDataGenerated(false);
             }
+            setFlattenedData(constructFlattenedData(reportRowRecords, recordMapField));
             setPageLoading(false);
         }
     }, [data, isLoading]);
@@ -160,8 +163,7 @@ export default function EmissionsChange({ ...props }: { [key: string]: any }) {
     return (
         <>
             <OnlineReportDownload
-                recordMapField={recordMapField}
-                reportRowRecords={reportRowRecords}
+                data={flattenedData}
                 headers={headers}
                 groupHeaders={columnGroupingModel}
                 downloadFileName={props.downloadFileName}

@@ -23,6 +23,8 @@ import { getFormattedValue } from '../EmissionsMMTYr/utils';
 import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { initializeArComparisonRecords } from './utils';
+import OnlineReportDownload from '../../Download';
+import { constructFlattenedData } from '../util';
 
 export default function ArComparisions({ ...props }: { [key: string]: any }) {
     const selectedReport: IDimReport = props.selectedReport;
@@ -34,7 +36,7 @@ export default function ArComparisions({ ...props }: { [key: string]: any }) {
     const [arComparisonRecords, setArComparisonRecords] = useState<IOnlineReportArComparison[]>(
         () => initializeArComparisonRecords(props.reportRowRecords)
     );
-
+    const [flattenedData, setFlattenedData] = useState<{ [key: string]: any }[]>([]);
     const [activeTab, setActiveTab] = useState(0);
     const [reloadKey, setReloadKey] = useState(0);
     const tabContainerRef = useRef<HTMLDivElement>(null);
@@ -55,8 +57,17 @@ export default function ArComparisions({ ...props }: { [key: string]: any }) {
         setArComparisonRecords(initializeArComparisonRecords(props.reportRowRecords));
         loadArComparisonData.refetch();
     };
+    const generateFlattenedData = (tab: number) => {
+        const fltData = constructFlattenedData(
+            arComparisonRecords,
+            tab === 2 ? 'percentMap' : tab === 1 ? 'differenceMap' : 'emissionsMap'
+        );
+        setFlattenedData([...fltData]);
+    };
     const handleTabChange = (newValue: number) => {
         setActiveTab(newValue);
+        // set data of current tab for download
+        generateFlattenedData(newValue);
         if (tabContainerRef.current) {
             tabContainerRef.current.scrollIntoView({ behavior: 'smooth' });
         }
@@ -72,6 +83,7 @@ export default function ArComparisions({ ...props }: { [key: string]: any }) {
                 }
             });
             setReloadKey((prevKey) => prevKey + 1);
+            generateFlattenedData(0); // set data to download for landing tab i.e., tab 0
             setInProgress(false);
             setHasData(true);
         }
@@ -111,7 +123,7 @@ export default function ArComparisions({ ...props }: { [key: string]: any }) {
     return (
         <>
             <FormControl component="fieldset">
-                <Box display="inline-flex" alignItems="center">
+                <Box ref={tabContainerRef} display="inline-flex" alignItems="center">
                     <FormLabel component="legend" sx={{ marginRight: 2 }}>
                         Select an Option
                     </FormLabel>
@@ -144,9 +156,14 @@ export default function ArComparisions({ ...props }: { [key: string]: any }) {
             {hasData && (
                 <>
                     <BaseTabs tabNames={tabNames} value={activeTab} onTabChange={handleTabChange} />
-                    <Box ref={tabContainerRef} style={{ minHeight: '700px' }}>
+                    <Box style={{ minHeight: '700px' }}>
                         {tabNames.map((tab, index) => (
                             <BaseTabPanel value={activeTab} index={index} key={`${index}`}>
+                                <OnlineReportDownload
+                                    data={flattenedData}
+                                    headers={headers}
+                                    downloadFileName={`${props.downloadFileName}_${tab}`}
+                                />
                                 <DataTable
                                     key={reloadKey}
                                     columns={headers}
