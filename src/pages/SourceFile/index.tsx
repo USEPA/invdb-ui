@@ -1,4 +1,5 @@
-import { Box, Card, CardContent, Grid } from '@mui/material';
+import { Box, Card, CardContent } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import SourceFileDisplay from '@/components/sourceFile/Display';
 import SourceFileUpload from '@/components/sourceFile/Upload';
 import { useQuery } from '@tanstack/react-query';
@@ -37,7 +38,7 @@ export default function SourceFile() {
     return (
         <>
             <Grid container spacing={2}>
-                <Grid item xs={6}>
+                <Grid size={{ xs: 6 }}>
                     <Box>
                         <Card>
                             <CardContent>
@@ -50,7 +51,7 @@ export default function SourceFile() {
                         </Card>
                     </Box>
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={{ xs: 6 }}>
                     <Box>
                         <Card>
                             <CardContent>
@@ -60,7 +61,7 @@ export default function SourceFile() {
                         </Card>
                     </Box>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                     <Box>
                         <Card>
                             <CardContent>

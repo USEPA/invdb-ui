@@ -11,6 +11,8 @@ import { IconButton, MenuItem, Select } from '@mui/material';
 import { MdOutlineVisibility } from 'react-icons/md';
 import { GHG_CATEGORIES } from '@/constants/GhgCategory';
 import { MdAddComment } from 'react-icons/md';
+import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
+import BaseButton from '@/components/base/Button';
 
 export default function QcAnalyticViewer() {
     const qcData = useRef<IQcAnyalyticData[]>([]);
@@ -21,6 +23,11 @@ export default function QcAnalyticViewer() {
     const { data, isLoading } = useQuery({
         queryKey: ['qcData'],
         queryFn: () => Promise.resolve(QC_DATA)
+    });
+    const { refetch } = useQuery({
+        queryKey: ['test'],
+        queryFn: () => qualityAnalyticsService().getQcData(),
+        enabled: false
     });
     useEffect(() => {
         if (!isLoading && data) {
@@ -84,6 +91,25 @@ export default function QcAnalyticViewer() {
                 setNodes([]);
             }
         }
+    };
+    const fetchDataAndUpdateState = () => {
+        refetch({ throwOnError: true })
+            .then((res) => {
+                // Create a link and trigger the download
+                const url = window.URL.createObjectURL(new Blob([res.data]));
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', `abc.json`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            })
+            .catch((error) => {
+                console.error('Error fectching data:', error);
+            });
+    };
+    const handleDownload = () => {
+        fetchDataAndUpdateState();
     };
     const columns = [
         {
@@ -150,6 +176,7 @@ export default function QcAnalyticViewer() {
     ];
     return (
         <div>
+            <BaseButton onClick={handleDownload}>download</BaseButton>
             <label>
                 <b>Ghg Category: </b>
             </label>
