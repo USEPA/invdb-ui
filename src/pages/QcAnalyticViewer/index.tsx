@@ -29,6 +29,11 @@ export default function QcAnalyticViewer() {
         queryFn: () => qualityAnalyticsService().getQcData(),
         enabled: false
     });
+    const queryS3 = useQuery({
+        queryKey: ['queryS3'],
+        queryFn: () => qualityAnalyticsService().queryS3Bucket(),
+        enabled: false
+    });
     useEffect(() => {
         if (!isLoading && data) {
             qcData.current = data;
@@ -111,6 +116,16 @@ export default function QcAnalyticViewer() {
     const handleDownload = () => {
         fetchDataAndUpdateState();
     };
+    const handleQuery = () => {
+        queryS3
+            .refetch({ throwOnError: true })
+            .then((res) => {
+                alert('success');
+            })
+            .catch((error) => {
+                console.error('Error handling query', error);
+            });
+    };
     const columns = [
         {
             field: 'name',
@@ -177,6 +192,7 @@ export default function QcAnalyticViewer() {
     return (
         <div>
             <BaseButton onClick={handleDownload}>download</BaseButton>
+            <BaseButton onClick={handleQuery}>query</BaseButton>
             <label>
                 <b>Ghg Category: </b>
             </label>
