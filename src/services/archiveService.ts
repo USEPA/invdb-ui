@@ -28,9 +28,22 @@ export function archiveService() {
             archiveAttachmentId: attachmentId
         });
     };
+    const getYearLayerCombos = async () => {
+        return httpService.getJSON('/archive/getYearLayerCombos');
+    }
+    const getQCPrefixObjects = async () => {
+        return httpService.getJSON('/archive/getQCPrefixObjects');
+    }
+    const getYearLayerCombosThatHaveData = async () => {
+        return httpService.getJSON('/archive/getYearLayerCombosThatHaveData');
+    }
+
     return {
         createArchive,
         retrieveArchive,
-        download
+        download,
+        getYearLayerCombos,
+        getQCPrefixObjects,
+        getYearLayerCombosThatHaveData
     };
 }
