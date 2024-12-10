@@ -1,11 +1,24 @@
 import Step1 from '@/components/qcAnalyticTool/Step1';
-import ArchiveObjectSelect from '@/components/qcAnalyticTool/Step1/ArchiveObjectSelect';
-import YearLayerSelect from '@/components/qcAnalyticTool/Step1/YearLayerSelect';
+import Step2 from '@/components/qcAnalyticTool/Step2';
 import NotImplemented from '@/pages/NotImplemented';
+
+export const updateLocalStorage = (key: string | undefined, value: any) => {
+    if (key) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+};
 
 const Step1Wrapper = ({ ...props }: { [key: string]: any }) => {
     return (
         <Step1
+            onSelectionsChanged={() => {}}
+        />
+    );
+};
+
+const Step2Wrapper = ({ ...props }: { [key: string]: any }) => {
+    return (
+        <Step2
             onSelectionsChanged={() => {}}
         />
     );
@@ -21,7 +34,7 @@ export const QC_ANALYTIC_TOOL_STEPS: {
     },
     {
         label: 'Select QC Metrics',
-        component: NotImplemented
+        component: Step2Wrapper
     },
     {
         label: 'Select Categories of Interest',
