@@ -4,15 +4,20 @@ import { useQuery } from '@tanstack/react-query';
 import MenuItem from '@mui/material/MenuItem';
 import { useEffect, useState } from 'react';
 import { IArchiveYearLayer } from '@/models/IArchiveYearLayer';
+import { updateLocalStorage } from '@/constants/QcAnalyticToolSteps';
 
 const ArchiveObjectSelect = ({
     onSelectArchiveObject,
     year,
-    layer
+    layer,
+    storageKey,
+    styleOverride
 }: {
     onSelectArchiveObject: (value: IArchiveYearLayer) => void;
     year: number;
     layer: number;
+    storageKey?: string;
+    styleOverride?: object;
 }) => {
     const CURRENT: IArchiveYearLayer = {
         id: -1,
@@ -22,13 +27,34 @@ const ArchiveObjectSelect = ({
         archive_name: "All"
     };
 
+    const [selectedOption, setSelectedOption] = useState<IArchiveYearLayer>(CURRENT);
+
+    useEffect(() => {
+        if (storageKey) {
+            const storedData = localStorage.getItem(storageKey);
+            if (storedData) {
+                const loadedData = JSON.parse(storedData);
+                setSelectedOption(loadedData);
+            }            
+        }
+    }, []);
+
     // reset selections back to current when year/layer changes
     useEffect(() => {
-        setSelectedOption(CURRENT);
-        onSelectArchiveObject(CURRENT);
-    }, [year, layer]);
+        if (archiveData) {
+            const optionsToShow = [CURRENT, ...(archiveData?.filter(archive => archive.year === year && archive.layer === layer) || [])];
+            const dataExists = optionsToShow.find(
+                (obj: IArchiveYearLayer) => obj.object_name === selectedOption.object_name
+            );
 
-    const [selectedOption, setSelectedOption] = useState<IArchiveYearLayer>(CURRENT);
+            if (!dataExists) {
+                setSelectedOption(CURRENT);
+                onSelectArchiveObject(CURRENT);
+                updateLocalStorage(storageKey, CURRENT);
+            }
+        }
+
+    }, [year, layer]);
 
     const filterObjects = (data: IArchiveYearLayer[]) => {
         return data;
@@ -54,6 +80,7 @@ const ArchiveObjectSelect = ({
         if (newSelectedOption) {
             setSelectedOption(newSelectedOption);
             onSelectArchiveObject(newSelectedOption);
+            updateLocalStorage(storageKey, newSelectedOption);
         }
     };
 
@@ -91,7 +118,7 @@ const ArchiveObjectSelect = ({
             onChange={handleArchiveObjectChange}
             fullWidth
             displayEmpty
-            sx={{ width: '35em' }}
+            sx={styleOverride || { width: '35em' }}
         >
             {objectsToShow.map(obj => renderArchiveData(obj))}
         </Select>

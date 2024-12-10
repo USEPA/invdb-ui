@@ -4,15 +4,20 @@ import { useQuery } from '@tanstack/react-query';
 import MenuItem from '@mui/material/MenuItem';
 import { useEffect, useState } from 'react';
 import { IDimYearLayer } from '@/models/IDimYearLayer';
+import { updateLocalStorage } from '@/constants/QcAnalyticToolSteps';
 
 const YearLayerSelect = ({
     onSelectYearLayer,
     currentYear,
-    currentLayer
+    currentLayer,
+    storageKey,
+    styleOverride
 }: {
     onSelectYearLayer: (value: IDimYearLayer) => void;
     currentYear: number;
     currentLayer: number;
+    storageKey?: string;
+    styleOverride?: object;
 }) => {
     const [selectedOption, setSelectedOption] = useState<IDimYearLayer>({ year: currentYear, layer: currentLayer });
     const filterYears = (data: IDimYearLayer[]) => {
@@ -25,8 +30,30 @@ const YearLayerSelect = ({
     });
 
     useEffect(() => {
+        if (storageKey) {
+            const storedData = localStorage.getItem(storageKey);
+            if (storedData) {
+                const loadedData = JSON.parse(storedData);
+                setSelectedOption(loadedData);
+            }            
+        }
+    }, []);
+
+    useEffect(() => {
         onSelectYearLayer(selectedOption);
     }, [selectedOption]);
+
+    useEffect(() => {
+        // check if initial passed-in year/layer combo exists in dropdown
+        if (yearLayerData && selectedOption.year === currentYear && selectedOption.layer === currentLayer) {
+            const comboExistsInDropdown = yearLayerData?.find(
+                (yearLayer: IDimYearLayer) => yearLayer.year === selectedOption.year && yearLayer.layer === selectedOption.layer
+            );
+            if (!comboExistsInDropdown) {
+                setSelectedOption(yearLayerData[0]);
+            }
+        }
+    }, [yearLayerData]);
 
     const handleYearLayerChange = (event: SelectChangeEvent) => {
         const selectedValue = event.target.value;
@@ -37,7 +64,7 @@ const YearLayerSelect = ({
         );
         if (newSelectedOption) {
             setSelectedOption(newSelectedOption);
-            onSelectYearLayer(newSelectedOption);
+            updateLocalStorage(storageKey, newSelectedOption);
         }
     };
 
@@ -45,7 +72,7 @@ const YearLayerSelect = ({
         return <div>...Loading...</div>;
     }
 
-    const currentYearLayer = yearLayerData?.find(yearLayer => yearLayer.year === currentYear && yearLayer.layer === currentLayer) || { year: 1000, layer: 1 };
+    const currentYearLayer = yearLayerData?.find(yearLayer => yearLayer.year === currentYear && yearLayer.layer === currentLayer) || yearLayerData?.[0] || { year: 1000, layer: 1 };
 
     const layerStr = {
         1: "National",
@@ -58,7 +85,7 @@ const YearLayerSelect = ({
             onChange={handleYearLayerChange}
             fullWidth
             displayEmpty
-            sx={{ width: '15em' }}
+            sx={styleOverride || { width: '15em' }}
         >
             {yearLayerData?.map((yearLayer: IDimYearLayer) => (
                 <MenuItem

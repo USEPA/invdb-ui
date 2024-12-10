@@ -4,9 +4,10 @@ import YearLayerSelect from "./YearLayerSelect"
 import { IDimYearLayer } from "@/models/IDimYearLayer";
 import { useEffect, useState } from "react";
 
-// change this to pull from site current for default or from saved step, later
+// not sure how to easily pull active year/layer from useYearUsecase that we setup in the MainPage
+// since QcAnalyticTool is not connected to it like the rest are in routing
 const defaultYearLayer = {
-    year: 2024,
+    year: new Date().getFullYear() || 2024,
     layer: 1
 };
 
@@ -33,12 +34,14 @@ const Step1 = ({
             onSelectYearLayer={yl => setSelectedYearLayer(yl)}
             currentYear={defaultYearLayer.year}
             currentLayer={defaultYearLayer.layer}
+            storageKey="step1YearLayer"
         />
         <div style={{ width: '2em' }} />
         <ArchiveObjectSelect
             onSelectArchiveObject={ao => setSelectedArchiveObject(ao)}
             year={selectedYearLayer.year}
             layer={selectedYearLayer.layer}
+            storageKey="step1Data"
         />
     </div>
 };
