@@ -1,43 +1,38 @@
-import { QC_DATA } from '@/constants/QcData';
-import { IQcAnyalyticData } from '@/models/IQcAnalyticData';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
-import { TreeTable } from 'primereact/treetable';
-import { Column } from 'primereact/column';
-import './styles.scss';
-import { numberUtil } from '@/utils/numberUtil';
 import QcAnalyticViewerRaw from '@/components/qcAnalyticViewer/Raw';
-import { IconButton, MenuItem, Select } from '@mui/material';
-import { MdOutlineVisibility } from 'react-icons/md';
-import { GHG_CATEGORIES } from '@/constants/GhgCategory';
-import { MdAddComment } from 'react-icons/md';
+import { IQcAnyalyticData } from '@/models/IQcAnalyticData';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
-import BaseButton from '@/components/base/Button';
+import { numberUtil } from '@/utils/numberUtil';
+import { IconButton } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
+import { Column } from 'primereact/column';
+import { TreeTable } from 'primereact/treetable';
+import { useEffect, useState } from 'react';
+import { MdOutlineVisibility } from 'react-icons/md';
+import './styles.scss';
 
 export default function QcAnalyticViewer() {
-    const qcData = useRef<IQcAnyalyticData[]>([]);
     const [nodes, setNodes] = useState<IQcAnyalyticData[]>([]);
+    const [node, setNode] = useState<IQcAnyalyticData>();
     const [showDialog, setShowDialog] = useState(false);
     const [nodeName, setNodeName] = useState('');
-    const [selectedOption, setSelectedOption] = useState('all');
+    const [parentKey, setParentKey] = useState('');
+    const [sessionId, setSessionId] = useState('');
     const { data, isLoading } = useQuery({
-        queryKey: ['qcData'],
-        queryFn: () => Promise.resolve(QC_DATA)
-    });
-    const { refetch } = useQuery({
-        queryKey: ['test'],
-        queryFn: () => qualityAnalyticsService().getQcData(),
-        enabled: false
-    });
-    const queryS3 = useQuery({
-        queryKey: ['queryS3'],
-        queryFn: () => qualityAnalyticsService().queryS3Bucket(),
-        enabled: false
+        queryKey: [`${sessionId}-${parentKey}`, parentKey, sessionId],
+        queryFn: ({ queryKey }) => qualityAnalyticsService().getQcData(queryKey[1], queryKey[2])
     });
     useEffect(() => {
-        if (!isLoading && data) {
-            qcData.current = data;
-            setNodes(data);
+        if (!isLoading && data && data.dataObject) {
+            setSessionId(data.sessionId);
+            if (node) {
+                // Append the new nodes as children of the node that was expanded
+                node.children = data.dataObject;
+                // Update the tree to render the changes
+                setNodes([...nodes]);
+            } else {
+                // qcDataRef.current = data;
+                setNodes([...data.dataObject]);
+            }
         }
     }, [data, isLoading]);
     const viewRawData = (node) => {
@@ -45,10 +40,10 @@ export default function QcAnalyticViewer() {
         setNodeName(node.data.name);
     };
     const nameTemplate = (node) => {
-        if (node.children) {
-            return <span style={{ fontWeight: 'bold' }}>{node.data.name}</span>;
-        } else {
+        if (node.leaf) {
             return <span>{node.data.name}</span>;
+        } else {
+            return <span style={{ fontWeight: 'bold' }}>{node.data.name}</span>;
         }
     };
     const numberTemplate = (field) => (node) => {
@@ -59,15 +54,9 @@ export default function QcAnalyticViewer() {
             return <span>{rawVal}</span>;
         }
     };
-    const explanationTemplate = (node) => {
-        return (
-            <IconButton size="small" title="Add Explanation" aria-label="view" aria-haspopup="true">
-                <MdAddComment />
-            </IconButton>
-        );
-    };
+
     const viewTemplate = (node) => {
-        if (node.data.hasRawData) {
+        if (node.leaf) {
             return (
                 <IconButton
                     size="small"
@@ -83,48 +72,11 @@ export default function QcAnalyticViewer() {
             return <></>;
         }
     };
-    const handleChange = (event) => {
-        const opt = event.target.value;
-        setSelectedOption(opt);
-        if (opt === 'all') {
-            setNodes(qcData.current);
-        } else {
-            const record = qcData.current.find((d) => d.key === opt);
-            if (record && record.children) {
-                setNodes(record.children);
-            } else {
-                setNodes([]);
-            }
-        }
-    };
-    const fetchDataAndUpdateState = () => {
-        refetch({ throwOnError: true })
-            .then((res) => {
-                // Create a link and trigger the download
-                const url = window.URL.createObjectURL(new Blob([res.data]));
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', `abc.json`);
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-            })
-            .catch((error) => {
-                console.error('Error fectching data:', error);
-            });
-    };
-    const handleDownload = () => {
-        fetchDataAndUpdateState();
-    };
-    const handleQuery = () => {
-        queryS3
-            .refetch({ throwOnError: true })
-            .then((res) => {
-                alert('success');
-            })
-            .catch((error) => {
-                console.error('Error handling query', error);
-            });
+
+    const onNodeExpand = (event) => {
+        const eventNode = event.node;
+        setNode(eventNode);
+        setParentKey(eventNode.key);
     };
     const columns = [
         {
@@ -135,7 +87,7 @@ export default function QcAnalyticViewer() {
             style: { width: '20%' }
         },
         {
-            field: 'hasRawData',
+            field: 'leaf',
             header: '',
             body: viewTemplate,
             style: { width: '5%' }
@@ -181,35 +133,18 @@ export default function QcAnalyticViewer() {
             header: 'Outlier 2022',
             body: numberTemplate('outlier_2022'),
             style: { width: '9%' }
-        },
-        {
-            field: 'explanation',
-            header: 'Explanation',
-            body: explanationTemplate,
-            style: { width: '12%' }
         }
     ];
     return (
         <div>
-            <BaseButton onClick={handleDownload}>download</BaseButton>
-            <BaseButton onClick={handleQuery}>query</BaseButton>
-            <label>
-                <b>Ghg Category: </b>
-            </label>
-            <Select size="small" value={selectedOption} label="Version" onChange={handleChange}>
-                {GHG_CATEGORIES.map((ghgCat, index) => (
-                    <MenuItem value={ghgCat.value} key={index} aria-label={ghgCat.value}>
-                        {ghgCat.label}
-                    </MenuItem>
-                ))}
-            </Select>
-            <br />
-            <br />
             <TreeTable
                 value={nodes}
                 selectionMode="single"
                 tableStyle={{ minWidth: '50rem' }}
                 emptyMessage="No data available for given selection"
+                onExpand={onNodeExpand}
+                lazy
+                loading={isLoading}
             >
                 {columns.map((col) => (
                     <Column

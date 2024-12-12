@@ -2,7 +2,6 @@ export interface IQcAnyalyticData {
     key: string;
     data: {
         name: string;
-        hasRawData?: boolean;
         recalc_1990?: number;
         recalc_2005?: number;
         recalc_2018?: number;
@@ -13,5 +12,6 @@ export interface IQcAnyalyticData {
         outlier_2022?: number;
         explanation?: string;
     };
+    leaf: boolean;
     children?: IQcAnyalyticData[];
 }
