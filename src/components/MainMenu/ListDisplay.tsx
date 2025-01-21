@@ -77,6 +77,20 @@ export function ListDisplay({ isAdmin = false }: { isAdmin?: boolean }) {
                             </ListItemButton>
                         </List>
                     </Collapse>
+                    <ListItemButton onClick={() => handleItemClick(5)}>
+                        <ListItemText primary="Quality Analytics" />
+                        {openItem === 5 ? <MdOutlineExpandLess /> : <MdOutlineExpandMore />}
+                    </ListItemButton>
+                    <Collapse in={openItem === 5} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/qcAnalytics/tool">Tool</Link>
+                            </ListItemButton>
+                            <ListItemButton sx={{ pl: 4 }}>
+                                <Link to="/qcAnalytics/viewer">Viewer</Link>
+                            </ListItemButton>
+                        </List>
+                    </Collapse>
                     {isAdmin && (
                         <ListItemButton>
                             <ListItemText>

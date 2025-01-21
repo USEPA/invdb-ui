@@ -15,8 +15,9 @@ import OnlineReport from '@/pages/OnlineReport';
 import SourceFile from '@/pages/SourceFile';
 import QcDiffReport from '@/pages/QualityControl';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
-import QcAnalyticTool from '@/pages/QcAnalyticTool';
-import QcAnalyticViewer from '@/pages/QcAnalyticViewer';
+import QcAnalyticsTool from '@/pages/QcAnalyticsTool';
+import QcAnalyticsViewer from '@/pages/QcAnalyticsViewer';
+import Testfile from '@/pages/testfile';
 
 const routes: RouteObject[] = [
     {
@@ -82,18 +83,22 @@ const routes: RouteObject[] = [
                                 ]
                             },
                             {
-                                path: '/qcAnalyticViewer',
-                                element: <QcAnalyticViewer />
+                                path: '/qcAnalytics/tool',
+                                element: <QcAnalyticsTool />
+                            },
+                            {
+                                path: '/qcAnalytics/viewer',
+                                element: <QcAnalyticsViewer />
                             },
                             {
                                 path: '/admin',
                                 element: <Admin />
+                            },
+                            {
+                                path: '/qcAnalytics/listitems',
+                                element: <Testfile />
                             }
                         ]
-                    },
-                    {
-                        path: 'qcAnalyticTool',
-                        element: <QcAnalyticTool />
                     }
                 ]
             }

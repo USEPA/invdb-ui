@@ -83,5 +83,21 @@ export const PAGE_DETAILS: IPageDetails[] = [
             refined data tables.
         </p>`
         }
+    },
+    {
+        path: '/qcAnalytics/tool',
+        details: {
+            title: 'Qc Analytics Tool',
+            description: ` `,
+            hideUsecaseLayerGrid: true
+        }
+    },
+    {
+        path: '/qcAnalytics/viewer',
+        details: {
+            title: 'Qc Analytics Viewer',
+            description: ` `,
+            hideUsecaseLayerGrid: true
+        }
     }
 ];
