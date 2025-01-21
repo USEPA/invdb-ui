@@ -11,13 +11,17 @@ export function qualityAnalyticsService() {
     //         //cross join unnest(children) as temp_table(c)'
     //     });
     // };
+    const getViewerRecords = async () => {
+        return httpService.getJSON('/qualityAnalytics/viewer/load');
+    };
     const getRecalcYears = async () => {
         return httpService.getJSON('/qualityAnalytics/viewer/recalcYears');
     };
-    const getViewerNodes = async (parentId = '', sessionId = '') => {
+    const getViewerNodes = async (parentId = '', sessionId = '', folderName) => {
         return httpService.getJSON('/qualityAnalytics/viewer/nodes', {
-            sessionId: sessionId, //'7b2562e5-0d50-44a4-b481-08b3c4d1f4e2',
-            parentId: parentId
+            sessionId: sessionId, //'7b2562e5-0d50-44a4-b481-08b3c4d1f4e2',//
+            parentId: parentId,
+            folderName: folderName
         });
     };
     const getViewerRawData = async (rawDataKey = '', sessionId = '', loadRawData = false) => {
@@ -50,6 +54,7 @@ export function qualityAnalyticsService() {
         return httpService.getJSON('/qualityAnalytics/verifyFiles');
     };
     return {
+        getViewerRecords,
         getRecalcYears,
         getViewerNodes,
         getViewerRawData,

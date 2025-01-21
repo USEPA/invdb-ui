@@ -20,7 +20,9 @@ export default function QcAnalyticMetrics({
     ) => void;
     registerCustomNextLogic: (logic, index) => void;
 }) {
-    const [metricsForm, setMetricsForm] = useState<IQcAnalyticsFormMetrics>({});
+    const [metricsForm, setMetricsForm] = useState<IQcAnalyticsFormMetrics>({
+        baselineYear: 0
+    });
     const [key, setKey] = useState(0);
     useEffect(() => {
         // if (qcAnalyticsForm.reloadMetrics) {
@@ -34,12 +36,12 @@ export default function QcAnalyticMetrics({
                 comparatorYearLayerKey = yearLayerkey;
             }
             return {
+                baselineYear: mForm.baselineYear,
                 isRecalculations: false,
                 comparatorYearLayerKey: comparatorYearLayerKey,
                 comparatorObjectId: 0, // on reload the arch object we always select is Current
                 comparatorOptions: compOpts,
                 isTimeSeriersOutliers: false,
-                tsYearOptions: mForm.tsYearOptions ? mForm.tsYearOptions : [],
                 isInternalComparison: false
             } as IQcAnalyticsFormMetrics;
         });

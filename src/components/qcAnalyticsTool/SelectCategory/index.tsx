@@ -42,7 +42,11 @@ export default function QcAnalyticSelectCategory({
         enabled: false
     });
     useEffect(() => {
-        if (qcAnalyticsForm.baselinePkgAttachmentId) loadCategory.refetch();
+        if (
+            qcAnalyticsForm.baselinePkgAttachmentId != undefined &&
+            qcAnalyticsForm.baselinePkgAttachmentId >= 0
+        )
+            loadCategory.refetch();
     }, [qcAnalyticsForm.baselineYearLayerKey, qcAnalyticsForm.baselineObjectId]);
     useEffect(() => {
         if (!loadCategory.isLoading && loadCategory.data) {

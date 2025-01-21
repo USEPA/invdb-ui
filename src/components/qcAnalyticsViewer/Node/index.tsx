@@ -18,7 +18,13 @@ interface ColumnDef {
     expander?: boolean;
 }
 
-export default function QcAnalyticsViewerNode({ recalcYears }: { recalcYears: string[] }) {
+export default function QcAnalyticsViewerNode({
+    recalcYears,
+    folderName
+}: {
+    recalcYears: string[];
+    folderName: string;
+}) {
     const [nodes, setNodes] = useState<IQcAnyalyticsData[]>([]);
     const [node, setNode] = useState<IQcAnyalyticsData>();
     const [showDialog, setShowDialog] = useState(false);
@@ -30,7 +36,7 @@ export default function QcAnalyticsViewerNode({ recalcYears }: { recalcYears: st
     const { data, isLoading } = useQuery({
         queryKey: [`${sessionId}-${parentKey}`, parentKey, sessionId],
         queryFn: ({ queryKey }) =>
-            qualityAnalyticsService().getViewerNodes(queryKey[1], queryKey[2])
+            qualityAnalyticsService().getViewerNodes(queryKey[1], queryKey[2], folderName)
     });
     useEffect(() => {
         const newYearHeaders = recalcYears.map((year) => {

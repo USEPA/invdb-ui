@@ -1,14 +1,14 @@
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { IQcAnalyticsForm } from '@/models/IQcAnalyticsForm';
 import { IQcAnalyticsFormBaseline } from '@/models/IQcAnalyticsFormBaseline';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
+import { FormControl } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
-import Grid from '@mui/material/Grid2';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { FormControl } from '@mui/material';
-import { IQcAnalyticsForm } from '@/models/IQcAnalyticsForm';
-import { useYearUsecase } from '@/context/YearUsecaseContext';
 
 export default function QcAnalyticSelectBaseline({
     // isActiveStep,
@@ -92,21 +92,18 @@ export default function QcAnalyticSelectBaseline({
                         if (comparatorOptions[selectedKey].length === 0) {
                             delete comparatorOptions[selectedKey];
                         }
+
                         return {
                             baselineYearLayerKey: selectedKey,
                             baselineObjectId: archiveObjectId,
                             baselinePkgAttachmentId: baseline.archivePkgAttachmentId,
                             baselineObjName: baseline.archiveObjName,
-                            //reloadMetrics: true,
                             metricsForm: {
                                 comparatorOptions: comparatorOptions,
                                 comparatorYearLayerKey: `PY${baseline.year - 1} - ${
                                     baseline.layer
                                 }`,
-                                tsYearOptions: Array.from(
-                                    { length: 5 },
-                                    (_, i) => baseline.year - i - 1
-                                ).sort()
+                                baselineYear: baseline.year
                             }
                         } as IQcAnalyticsForm;
                     }
@@ -115,7 +112,6 @@ export default function QcAnalyticSelectBaseline({
             });
             return true;
         };
-        //if (isActiveStep)
         registerCustomNextLogic(updateQcAnalyticsForm, stepIndex);
     }, [archiveObjectId, selectedKey]);
 

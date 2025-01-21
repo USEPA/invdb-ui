@@ -1,22 +1,21 @@
+import QcToggleButton from '@/components/qcAnalyticsTool/QcToggleButton';
+import RECALC_PARAMS from '@/constants/QcAnalyticsToolRecalcParams';
 import { IQcAnalyticsFormBaseline } from '@/models/IQcAnalyticsFormBaseline';
 import { IQcAnalyticsFormMetrics } from '@/models/IQcAnalyticsFormMetrics';
-import { Box, TextField, Typography } from '@mui/material';
+import { reportingYearUtil } from '@/utils/reportingYearUtil';
+import { Divider, ListItemText, TextField, Typography } from '@mui/material';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import Grid from '@mui/material/Grid2';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Paper from '@mui/material/Paper';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import { useEffect, useState } from 'react';
 import { MdOutlineWarningAmber } from 'react-icons/md';
-import QcToggleButton from '@/components/qcAnalyticsTool/QcToggleButton';
-
-const PARAMETERS = ['Difference', '% Difference'];
 
 export default function QcAnalyticMetricsRecalcs({
     metricsForm,
@@ -29,18 +28,32 @@ export default function QcAnalyticMetricsRecalcs({
     const [alignment, setAlignment] = useState('');
     const [parameter, setParameter] = useState('');
     const [threshold, setThreshold] = useState(0);
+    const [selectedYears, setSelectedYears] = useState<number[]>([]);
     const [selectedKey, setSelectedKey] = useState('');
     const [archiveObjectId, setArchiveObjectId] = useState(0);
     const [archiveObjList, setArchiveObjList] = useState<IQcAnalyticsFormBaseline[]>([]);
+    const [selectAll, setSelectAll] = useState(false);
+    const [compressed, setCompressed] = useState(false);
+    const [allYears, setAllYears] = useState<number[]>([]);
+    const [compressedYears, setCompressedYears] = useState<number[]>([]);
     useEffect(() => {
         const key = metricsForm.comparatorYearLayerKey ? metricsForm.comparatorYearLayerKey : '';
+        const allYrs =
+            metricsForm.baselineYear > 0
+                ? Array.from({ length: metricsForm.baselineYear - 1990 }, (_, i) => 1990 + i)
+                : [];
+        const compressedYrs = reportingYearUtil().getCompressedYears(metricsForm.baselineYear);
         setChecked(false);
-        setParameter(PARAMETERS[0]);
+        setParameter(RECALC_PARAMS[0].name);
         setThreshold(0);
         setSelectedKey(key);
         setArchiveObjectId(0); // you set 0 on intial load because we are looking for Current
         setAlignment('default');
         setArchiveObjList(metricsForm.comparatorOptions ? metricsForm.comparatorOptions[key] : []);
+        setAllYears(allYrs);
+        setCompressedYears(compressedYrs);
+        setCompressed(true);
+        setSelectedYears([...compressedYrs]);
     }, []);
     useEffect(() => {
         const archObj =
@@ -54,9 +67,10 @@ export default function QcAnalyticMetricsRecalcs({
             comparatorPkgAttachmentId: archObj?.archivePkgAttachmentId,
             comparatorObjName: archObj?.archiveObjName,
             threshold: threshold,
-            parameter: parameter
+            parameter: parameter,
+            recalcYearsSelected: [...selectedYears]
         } as IQcAnalyticsFormMetrics);
-    }, [selectedKey, archiveObjectId, checked, parameter, threshold]);
+    }, [selectedKey, archiveObjectId, checked, parameter, threshold, selectedYears]);
 
     const handleYearLayerChange = (event) => {
         const key = event.target.value;
@@ -87,6 +101,38 @@ export default function QcAnalyticMetricsRecalcs({
     const handleToggleChange = (event: React.MouseEvent<HTMLElement>, newAlignment: string) => {
         setAlignment(newAlignment);
     };
+
+    const handleChange = (event) => {
+        const value = event.target.value;
+        setSelectedYears(value);
+        setSelectAll(value.length === allYears.length);
+        setCompressed(value.every((year) => compressedYears.includes(year)) && value.length > 0);
+    };
+
+    const handleSelectAll = (event) => {
+        if (selectAll) {
+            setSelectedYears([]);
+            setSelectAll(false);
+            setCompressed(false);
+        } else {
+            setSelectedYears([...allYears]);
+            setSelectAll(true);
+            setCompressed(false);
+        }
+    };
+
+    const handleCompressed = () => {
+        if (compressed) {
+            setSelectedYears([]);
+            setCompressed(false);
+            setSelectAll(false);
+        } else {
+            setSelectedYears(compressedYears);
+            setCompressed(true);
+            setSelectAll(compressedYears.length === allYears.length);
+        }
+    };
+
     return (
         <Accordion expanded={alignment === 'specify'} elevation={0} disableGutters>
             <AccordionSummary
@@ -193,10 +239,10 @@ export default function QcAnalyticMetricsRecalcs({
                                 label="Parameter"
                                 onChange={handleParameterChange}
                             >
-                                {PARAMETERS.map((param) => {
+                                {RECALC_PARAMS.map((param) => {
                                     return (
-                                        <MenuItem key={param} value={param}>
-                                            {param}
+                                        <MenuItem key={param.name} value={param.name}>
+                                            {param.label}
                                         </MenuItem>
                                     );
                                 })}
@@ -228,6 +274,54 @@ export default function QcAnalyticMetricsRecalcs({
                             }}
                             sx={{ width: '150px' }}
                         />
+                    </div>
+                    <div
+                        style={{
+                            justifyContent: 'center',
+                            display: 'flex',
+                            verticalAlign: 'middle',
+                            alignItems: 'center',
+                            marginLeft: '3em'
+                        }}
+                    >
+                        <FormControl fullWidth>
+                            <InputLabel id="year-selector-label">Select Years</InputLabel>
+                            <Select
+                                labelId="year-selector-label"
+                                multiple
+                                value={selectedYears}
+                                onChange={handleChange}
+                                label="Select Years"
+                                renderValue={(selected) => selected.join(', ')}
+                                sx={{ width: '300px' }}
+                            >
+                                <MenuItem>
+                                    <Checkbox
+                                        checked={selectAll}
+                                        onChange={handleSelectAll}
+                                        indeterminate={
+                                            selectedYears.length > 0 &&
+                                            selectedYears.length < allYears.length
+                                        }
+                                    />
+                                    <ListItemText primary="All" />
+                                </MenuItem>
+                                <MenuItem>
+                                    <Checkbox checked={compressed} onChange={handleCompressed} />
+                                    <ListItemText primary="Compressed" />
+                                </MenuItem>
+                                <Divider />
+                                {allYears.map((year) => (
+                                    <MenuItem key={year} value={year}>
+                                        <Checkbox checked={selectedYears.indexOf(year) > -1} />
+                                        <ListItemText
+                                            id={`checkbox-label-${year}`}
+                                            primary={year}
+                                        />
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
                     </div>
                 </div>
             </AccordionDetails>

@@ -18,12 +18,18 @@ export default function QcAnalyticMetricsTimeSeriesOutlier({
 }) {
     const [checked, setChecked] = useState(false);
     const [alignment, setAlignment] = useState('');
+    const [yearOptions, setYearOptions] = useState<number[]>([]);
     const [chosenYears, setChosenYears] = useState<number[]>([]);
 
     useEffect(() => {
+        const yrOpts =
+            metricsForm.baselineYear > 0
+                ? Array.from({ length: 5 }, (_, i) => metricsForm.baselineYear - i - 2).sort()
+                : [];
         setChecked(false);
         setAlignment('default');
-        setChosenYears(metricsForm.tsYearOptions ? [...metricsForm.tsYearOptions] : []);
+        setYearOptions(yrOpts);
+        setChosenYears([...yrOpts]);
     }, []);
 
     useEffect(() => {
@@ -104,7 +110,7 @@ export default function QcAnalyticMetricsTimeSeriesOutlier({
                                 width: '20em'
                             }}
                         >
-                            {metricsForm.tsYearOptions?.map((year) => {
+                            {yearOptions.map((year) => {
                                 return (
                                     <FormControlLabel
                                         key={year}
