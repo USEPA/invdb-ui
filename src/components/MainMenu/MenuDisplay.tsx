@@ -61,6 +61,11 @@ export function MenuDisplay({
                         Archive
                     </Link>
                 </MenuItem>
+                <MenuItem>
+                    <Link to="/qcAnalytics/tool" onClick={handleClose}>
+                        Quality Analytics
+                    </Link>
+                </MenuItem>
                 {isAdmin && [
                     <Divider key="divider" />,
                     <MenuItem key="admin">

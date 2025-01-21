@@ -3,5 +3,6 @@ export interface IPageDetails {
     details: {
         title: string;
         description: string;
+        hideUsecaseLayerGrid?: boolean;
     };
 }

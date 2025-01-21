@@ -63,7 +63,9 @@ export default function MainPage() {
     };
     const handleChangeYear = (value: IPublicationYear) => {
         setOpen(false);
-        if (value.pubYear) { setYear(value.pubYear); }
+        if (value.pubYear) {
+            setYear(value.pubYear);
+        }
     };
     if (isLoading) {
         return <div>Loading...</div>;
@@ -75,77 +77,79 @@ export default function MainPage() {
                 isMenu={true}
                 pageTitle={page && page.details ? page.details.title : 'InvDB'}
             />
-            <Grid container spacing={2}>
-                <Grid size={{ xs: 6 }}>
-                    <Box
-                        sx={{
-                            backgroundColor: '#3377aa'
-                        }}
-                    >
-                        <Card>
-                            <CardContent>
-                                <h4>Year & Use Case</h4>
-                                <Grid container rowSpacing={2}>
-                                    <Grid size={{ xs: 4 }}>
-                                        <b>Year: </b>
+            {!page?.details.hideUsecaseLayerGrid === true && (
+                <Grid container spacing={2}>
+                    <Grid size={{ xs: 6 }}>
+                        <Box
+                            sx={{
+                                backgroundColor: '#3377aa'
+                            }}
+                        >
+                            <Card>
+                                <CardContent>
+                                    <h4>Year & Use Case</h4>
+                                    <Grid container rowSpacing={2}>
+                                        <Grid size={{ xs: 4 }}>
+                                            <b>Year: </b>
+                                        </Grid>
+                                        <Grid size={{ xs: 8 }}>{year}</Grid>
+                                        <Grid size={{ xs: 4 }}>
+                                            <b>Use Case: </b>
+                                        </Grid>
+                                        <Grid size={{ xs: 8 }}>
+                                            <ToggleButtonGroup
+                                                sx={{
+                                                    display: 'grid',
+                                                    gridTemplateColumns: 'auto auto auto auto',
+                                                    gridGap: '10px',
+                                                    padding: '10px'
+                                                }}
+                                                size="small"
+                                                orientation="horizontal"
+                                                value={usecase}
+                                                exclusive
+                                                onChange={handleUsecaseChange}
+                                            >
+                                                {data &&
+                                                    Array.isArray(data) &&
+                                                    data.map((layer: ILayer) => (
+                                                        <ToggleButton
+                                                            value={layer}
+                                                            key={layer.id}
+                                                            aria-label={layer.displayName}
+                                                        >
+                                                            {layer.displayName}
+                                                        </ToggleButton>
+                                                    ))}
+                                            </ToggleButtonGroup>
+                                        </Grid>
                                     </Grid>
-                                    <Grid size={{ xs: 8 }}>{year}</Grid>
-                                    <Grid size={{ xs: 4 }}>
-                                        <b>Use Case: </b>
-                                    </Grid>
-                                    <Grid size={{ xs: 8 }}>
-                                        <ToggleButtonGroup
-                                            sx={{
-                                                display: 'grid',
-                                                gridTemplateColumns: 'auto auto auto auto',
-                                                gridGap: '10px',
-                                                padding: '10px'
-                                            }}
-                                            size="small"
-                                            orientation="horizontal"
-                                            value={usecase}
-                                            exclusive
-                                            onChange={handleUsecaseChange}
-                                        >
-                                            {data &&
-                                                Array.isArray(data) &&
-                                                data.map((layer: ILayer) => (
-                                                    <ToggleButton
-                                                        value={layer}
-                                                        key={layer.id}
-                                                        aria-label={layer.displayName}
-                                                    >
-                                                        {layer.displayName}
-                                                    </ToggleButton>
-                                                ))}
-                                        </ToggleButtonGroup>
-                                    </Grid>
-                                </Grid>
-                            </CardContent>
-                            <CardActions>
-                                {defaultYear === year
-                                    ? 'You are working within the expected/default Year'
-                                    : 'You are working OUTSIDE the expected/default Year'}{' '}
-                                (
-                                <BaseButton size="small" onClick={handleClickChange}>
-                                    Change
-                                </BaseButton>
-                                )
-                            </CardActions>
-                        </Card>
-                    </Box>
+                                </CardContent>
+                                <CardActions>
+                                    {defaultYear === year
+                                        ? 'You are working within the expected/default Year'
+                                        : 'You are working OUTSIDE the expected/default Year'}{' '}
+                                    (
+                                    <BaseButton size="small" onClick={handleClickChange}>
+                                        Change
+                                    </BaseButton>
+                                    )
+                                </CardActions>
+                            </Card>
+                        </Box>
+                    </Grid>
+                    <Grid size={{ xs: 6 }}>
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html:
+                                    page && page.details
+                                        ? page.details.description
+                                        : 'Welcome to InvDB page.'
+                            }}
+                        />
+                    </Grid>
                 </Grid>
-                <Grid size={{ xs: 6 }}>
-                    <div
-                        dangerouslySetInnerHTML={{
-                            __html:
-                                page && page.details
-                                    ? page.details.description
-                                    : 'Welcome to InvDB page.'
-                        }}
-                    />
-                </Grid>
-            </Grid>
+            )}
             <YearDialog
                 year={year}
                 open={open}
@@ -154,6 +158,7 @@ export default function MainPage() {
             />
             <br />
             <br />
+
             {year && usecase && (
                 <YearUsecaseContext.Provider value={{ year: year, usecase: usecase }}>
                     <Outlet />
