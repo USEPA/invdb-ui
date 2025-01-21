@@ -30,13 +30,10 @@ export default function QcAnalyticsViewerNode({
     const [showDialog, setShowDialog] = useState(false);
     const [rawDataKey, setRawDataKey] = useState('');
     const [parentKey, setParentKey] = useState('');
-    const [sessionId, setSessionId] = useState('');
-    const [index, setIndex] = useState(0);
     const [columns, setColumns] = useState<ColumnDef[]>([]);
     const { data, isLoading } = useQuery({
-        queryKey: [`${sessionId}-${parentKey}`, parentKey, sessionId],
-        queryFn: ({ queryKey }) =>
-            qualityAnalyticsService().getViewerNodes(queryKey[1], queryKey[2], folderName)
+        queryKey: [`${folderName}-${parentKey}`, parentKey],
+        queryFn: ({ queryKey }) => qualityAnalyticsService().getViewerNodes(queryKey[1], folderName)
     });
     useEffect(() => {
         const newYearHeaders = recalcYears.map((year) => {
@@ -66,7 +63,6 @@ export default function QcAnalyticsViewerNode({
     }, [recalcYears]);
     useEffect(() => {
         if (!isLoading && data && data.dataObject) {
-            setSessionId(data.sessionId);
             if (node) {
                 // Append the new nodes as children of the node that was expanded
                 node.children = data.dataObject;
@@ -78,7 +74,6 @@ export default function QcAnalyticsViewerNode({
         }
     }, [data, isLoading]);
     const viewRawData = (node) => {
-        setIndex((currentIndex) => currentIndex + 1);
         setShowDialog(true);
         setRawDataKey(node.key);
     };
@@ -145,8 +140,7 @@ export default function QcAnalyticsViewerNode({
             </TreeTable>
             {showDialog && (
                 <QcAnalyticsViewerRaw
-                    loadRawData={index === 1 ? true : false}
-                    sessionId={sessionId}
+                    folderName={folderName}
                     open={showDialog}
                     rawDataKey={rawDataKey}
                     onClose={() => setShowDialog(false)}

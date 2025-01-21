@@ -98,7 +98,12 @@ export default function QcAnalyticsViewer() {
                             <span>Recalculations: {params.row.recalcJobStatus}</span>
                             {params.row.recalcJobStatus.toLowerCase() === 'complete' && (
                                 <BaseButton
-                                    onClick={() => handleViewSpecs(params.row.folderName)}
+                                    onClick={() =>
+                                        handleViewRecalculations(
+                                            params.row.recalcYears,
+                                            params.row.folderName
+                                        )
+                                    }
                                     style={{ textTransform: 'none' }}
                                 >
                                     View
@@ -112,7 +117,12 @@ export default function QcAnalyticsViewer() {
                             <span>Outlier: {params.row.outlierJobStatus}</span>
                             {params.row.outlierJobStatus.toLowerCase() === 'complete' && (
                                 <BaseButton
-                                    onClick={() => handleViewSpecs(params.row.folderName)}
+                                    onClick={() =>
+                                        handleViewRecalculations(
+                                            params.row.recalcYears,
+                                            params.row.folderName
+                                        )
+                                    }
                                     style={{ textTransform: 'none' }}
                                 >
                                     View
@@ -122,30 +132,30 @@ export default function QcAnalyticsViewer() {
                     )}
                 </>
             )
-        },
-        {
-            field: 'recalcJobStatus',
-            headerName: 'Test Link',
-            renderCell: (params: GridRenderCellParams<any, string>) => (
-                <>
-                    {params.row.recalcJobStatus.toLowerCase() != 'na' && (
-                        <>
-                            <BaseButton
-                                onClick={() =>
-                                    handleViewRecalculations(
-                                        params.row.recalcYears,
-                                        params.row.folderName
-                                    )
-                                }
-                                style={{ textTransform: 'none' }}
-                            >
-                                View
-                            </BaseButton>
-                        </>
-                    )}
-                </>
-            )
         }
+        // {
+        //     field: 'recalcJobStatus',
+        //     headerName: 'Test Link',
+        //     renderCell: (params: GridRenderCellParams<any, string>) => (
+        //         <>
+        //             {params.row.recalcJobStatus.toLowerCase() != 'na' && (
+        //                 <>
+        //                     <BaseButton
+        //                         onClick={() =>
+        //                             handleViewRecalculations(
+        //                                 params.row.recalcYears,
+        //                                 params.row.folderName
+        //                             )
+        //                         }
+        //                         style={{ textTransform: 'none' }}
+        //                     >
+        //                         View
+        //                     </BaseButton>
+        //                 </>
+        //             )}
+        //         </>
+        //     )
+        // }
     ];
     const handleViewSpecs = (specifications: string) => {
         setSpecs(specifications);

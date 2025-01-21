@@ -14,14 +14,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 export default function QcAnalyticsViewerRaw({
-    loadRawData,
-    sessionId,
+    folderName,
     open,
     rawDataKey,
     onClose
 }: {
-    loadRawData: boolean;
-    sessionId: string;
+    folderName: string;
     open: boolean;
     rawDataKey: string;
     onClose: () => void;
@@ -31,13 +29,9 @@ export default function QcAnalyticsViewerRaw({
     const [columns, setColumns] = useState<GridColDef[]>([]);
     const [pageLoading, setPageLoading] = useState(true);
     const { data, isLoading } = useQuery({
-        queryKey: [`${sessionId}-${rawDataKey}`, rawDataKey, sessionId, loadRawData],
+        queryKey: [`${folderName}-${rawDataKey}`, rawDataKey],
         queryFn: ({ queryKey }) =>
-            qualityAnalyticsService().getViewerRawData(
-                queryKey[1] as string,
-                queryKey[2] as string,
-                queryKey[3] as boolean
-            )
+            qualityAnalyticsService().getViewerRawData(queryKey[1] as string, folderName)
     });
     const { isCompressedYear, extractYearFromKey, isYearKey } = reportingYearUtil();
     useEffect(() => {

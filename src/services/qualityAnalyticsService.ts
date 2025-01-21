@@ -14,21 +14,17 @@ export function qualityAnalyticsService() {
     const getViewerRecords = async () => {
         return httpService.getJSON('/qualityAnalytics/viewer/load');
     };
-    const getRecalcYears = async () => {
-        return httpService.getJSON('/qualityAnalytics/viewer/recalcYears');
-    };
-    const getViewerNodes = async (parentId = '', sessionId = '', folderName) => {
+
+    const getViewerNodes = async (parentId = '', folderName) => {
         return httpService.getJSON('/qualityAnalytics/viewer/nodes', {
-            sessionId: sessionId, //'7b2562e5-0d50-44a4-b481-08b3c4d1f4e2',//
             parentId: parentId,
             folderName: folderName
         });
     };
-    const getViewerRawData = async (rawDataKey = '', sessionId = '', loadRawData = false) => {
+    const getViewerRawData = async (rawDataKey = '', folderName) => {
         return httpService.getJSON('/qualityAnalytics/viewer/rawData', {
-            sessionId: sessionId, //'fc160751-7e99-49fb-b4ba-1a3083461789',
-            key: rawDataKey,
-            loadRawData: loadRawData
+            folderName: folderName,
+            key: rawDataKey
         });
     };
     const getBaselineOptions = async () => {
@@ -55,7 +51,6 @@ export function qualityAnalyticsService() {
     };
     return {
         getViewerRecords,
-        getRecalcYears,
         getViewerNodes,
         getViewerRawData,
         getBaselineOptions,
