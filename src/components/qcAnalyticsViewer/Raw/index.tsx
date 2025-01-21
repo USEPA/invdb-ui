@@ -53,7 +53,7 @@ export default function QcAnalyticsViewerRaw({
                             headerName: stringUtil().convertToTitleCase(key),
                             renderCell: numberTemplate,
                             hideable: isHideable
-                        };
+                        } as GridColDef;
                     } else {
                         // check if the key is present in columns list to show
                         const col = QC_ANALYTICS_VIEWER_COLUMNS.find((c) => c.name === key);
@@ -64,12 +64,12 @@ export default function QcAnalyticsViewerRaw({
                                 renderCell: stringTemplate,
                                 hideable: col.hideable,
                                 hide: col.hideable
-                            };
+                            } as GridColDef;
                         }
                     }
                     return null;
                 })
-                .filter((col) => col !== null);
+                .filter((col): col is GridColDef => col !== null);
             setRecords(qcAnaylyticsData);
             setColumns(cols);
             setPageLoading(false);

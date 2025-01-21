@@ -17,7 +17,7 @@ import QcDiffReport from '@/pages/QualityControl';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
 import QcAnalyticsTool from '@/pages/QcAnalyticsTool';
 import QcAnalyticsViewer from '@/pages/QcAnalyticsViewer';
-import Testfile from '@/pages/testfile';
+import Testfile from '@/pages/Testfile';
 
 const routes: RouteObject[] = [
     {

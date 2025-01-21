@@ -139,7 +139,7 @@ export default function CreateDialog({
                 <DialogTitle id="alert-dialog-title">Data File Summary</DialogTitle>
                 <DialogContent>
                     <Grid container spacing={3} style={{ padding: 20 }}>
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 label="Archive Name (READ ONLY - Populated based on event type selected)"
@@ -149,7 +149,7 @@ export default function CreateDialog({
                                 size="small"
                             />
                         </Grid>
-                        <Grid xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <FormControl fullWidth>
                                 <InputLabel id="event-type-label">Event Type</InputLabel>
                                 <Select
@@ -172,7 +172,7 @@ export default function CreateDialog({
                             </FormControl>
                         </Grid>
                         {showOtherText && (
-                            <Grid item xs={12}>
+                            <Grid size={{ xs: 12 }}>
                                 <TextField
                                     required
                                     fullWidth
@@ -184,7 +184,7 @@ export default function CreateDialog({
                             </Grid>
                         )}
                         {/* Optional Description */}
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 label="Optional Description"
