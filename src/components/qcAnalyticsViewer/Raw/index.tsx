@@ -6,6 +6,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IQcAnyalyticsData } from '@/models/IQcAnalyticsData';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
 import { numberUtil } from '@/utils/numberUtil';
+import { reportingYearUtil } from '@/utils/reportingYearUtil';
 import { stringUtil } from '@/utils/stringUtil';
 import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
@@ -38,14 +39,15 @@ export default function QcAnalyticsViewerRaw({
                 queryKey[3] as boolean
             )
     });
+    const { isCompressedYear, extractYearFromKey, isYearKey } = reportingYearUtil();
     useEffect(() => {
         if (!isLoading && data) {
             const qcAnaylyticsData: IQcAnyalyticsData[] = [...data];
             const cols = Object.keys(qcAnaylyticsData[0])
                 .map((key) => {
-                    if (stringUtil().endsWithYear(key)) {
-                        const keyYr: number = Number(stringUtil().extractYear(key));
-                        const isHideable: boolean = !((keyYr - 1990) % 15 == 0 || keyYr > year - 7);
+                    if (isYearKey(key)) {
+                        const keyYr: number = Number(extractYearFromKey(key));
+                        const isHideable: boolean = !isCompressedYear(keyYr, year);
                         return {
                             field: key,
                             headerName: stringUtil().convertToTitleCase(key),

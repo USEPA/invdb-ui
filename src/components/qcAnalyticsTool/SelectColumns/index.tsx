@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import QcToggleButton from '../QcToggleButton';
 import { useMutation } from '@tanstack/react-query';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
+import GHG_OPTIONS from '@/constants/QcAnalyticsToolGhgOpts';
 
 export default function QcAnalyticSelectColumns({
     // isActiveStep,
@@ -47,18 +48,18 @@ export default function QcAnalyticSelectColumns({
             const selections = columns
                 .filter((column) => column.selected)
                 .map((column) => column.name);
+            const ghgOpt = GHG_OPTIONS.find((opt) => opt.label === ghgOption);
             setQcAnalyticsForm((currentForm) => {
                 const updatedForm = {
                     ...currentForm,
                     columns: [...selections],
-                    ghgOption: ghgOption
+                    ghgOption: ghgOpt ? ghgOpt.name : GHG_OPTIONS[0].name
                 };
                 generateTable.mutate(updatedForm);
                 return updatedForm;
             });
-            return false;
+            return true;
         };
-        //if (isActiveStep)
         registerCustomNextLogic(updateColumns, stepIndex);
     }, [columns, ghgOption]);
     const generateTable = useMutation({
@@ -67,11 +68,14 @@ export default function QcAnalyticSelectColumns({
                 baselineYearLayerKey: inputForm.baselineYearLayerKey,
                 baselinePkgAttachmentId: inputForm.baselinePkgAttachmentId,
                 baselineObjName: inputForm.baselineObjName,
+                isRecalculations: inputForm.metricsForm.isRecalculations,
                 comparatorYearLayerKey: inputForm.metricsForm.comparatorYearLayerKey,
                 compartorPkgAttachmentId: inputForm.metricsForm.comparatorPkgAttachmentId,
                 comparatorObjName: inputForm.metricsForm.comparatorObjName,
                 recalcParameter: inputForm.metricsForm.parameter,
                 recalcThreshold: inputForm.metricsForm.threshold,
+                recalcYears: inputForm.metricsForm.recalcYearsSelected,
+                isTimeseriesOutlier: inputForm.metricsForm.isTimeSeriersOutliers,
                 tsYearsSelected: inputForm.metricsForm.tsYearsSelected,
                 categories: inputForm.categories,
                 filterJson: inputForm.filterJson,

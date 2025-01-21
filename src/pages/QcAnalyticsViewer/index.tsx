@@ -1,23 +1,202 @@
+import BaseButton from '@/components/base/Button';
+import DataTable from '@/components/base/DataTable';
 import QcAnalyticsViewerNode from '@/components/qcAnalyticsViewer/Node';
+import { IQcAnalyticsViewer } from '@/models/IQcAnalyticsViewer';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
+import { dateUtil } from '@/utils/dateUtil';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import Dialog from '@mui/material/Dialog';
 
 export default function QcAnalyticsViewer() {
+    // const [recalcYears, setRecalcYears] = useState<string[]>([]);
+    // const { data, isLoading } = useQuery({
+    //     queryKey: ['qcViewerColumns'],
+    //     queryFn: () => qualityAnalyticsService().getRecalcYears()
+    // });
+    // useEffect(() => {
+    //     if (!isLoading && data) {
+    //         setRecalcYears([...data] as string[]);
+    //     }
+    // }, [data, isLoading]);
+    // if (isLoading) return <>Loading...</>;
+    // return (
+    //     <div>
+    //         <QcAnalyticsViewerNode recalcYears={recalcYears} />
+    //     </div>
+    // );
+    const [records, setRecords] = useState<IQcAnalyticsViewer[]>([]);
+    const [pageLoading, setPageLoading] = useState<boolean>(false);
+    const [openSpecsDialog, setOpenSpecsDialog] = useState<boolean>(false);
     const [recalcYears, setRecalcYears] = useState<string[]>([]);
+    const [showViewerNodes, setShowViewerNodes] = useState<boolean>(false);
+    const [folderName, setFolderName] = useState<string>('');
+    const [specs, setSpecs] = useState<string>('');
     const { data, isLoading } = useQuery({
-        queryKey: ['qcViewerColumns'],
-        queryFn: () => qualityAnalyticsService().getRecalcYears()
+        queryKey: ['qcViewerRecords'],
+        queryFn: () => qualityAnalyticsService().getViewerRecords()
     });
     useEffect(() => {
         if (!isLoading && data) {
-            setRecalcYears([...data] as string[]);
+            setRecords([...(data as IQcAnalyticsViewer[])]);
+            setPageLoading(false);
         }
     }, [data, isLoading]);
-    if (isLoading) return <>Loading...</>;
+    const headers: GridColDef[] = [
+        {
+            field: 'createdDate',
+            headerName: 'Date Run',
+            flex: 0.5,
+            renderCell: (params: GridRenderCellParams<any, string>) => {
+                if (params.value == null) {
+                    return '';
+                }
+                return `${dateUtil().formatDate(params.value)}`;
+            }
+        },
+        {
+            field: 'createdBy',
+            headerName: 'User',
+            flex: 0.25
+        },
+        {
+            field: 'baselineYrLayer',
+            headerName: 'Baseline Data Set',
+            flex: 0.75,
+            renderCell: (params: GridRenderCellParams<any, string>) => {
+                return `${params.value} ${params.row.baselineObject}`;
+            }
+        },
+        {
+            field: 'descAnalysis',
+            headerName: 'Description of Analysis',
+            flex: 1.15,
+            renderCell: (params: GridRenderCellParams<any, string>) => (
+                <>
+                    <span>{params.value}</span>
+                    <BaseButton
+                        onClick={() => handleViewSpecs(params.row.specifications)}
+                        style={{ textTransform: 'none' }}
+                    >
+                        ...
+                    </BaseButton>
+                </>
+            )
+        },
+        {
+            field: '',
+            headerName: 'Status of Analysis',
+            flex: 1,
+            renderCell: (params: GridRenderCellParams<any, string>) => (
+                <>
+                    {params.row.recalcJobStatus.toLowerCase() != 'na' && (
+                        <>
+                            <span>Recalculations: {params.row.recalcJobStatus}</span>
+                            {params.row.recalcJobStatus.toLowerCase() === 'complete' && (
+                                <BaseButton
+                                    onClick={() => handleViewSpecs(params.row.folderName)}
+                                    style={{ textTransform: 'none' }}
+                                >
+                                    View
+                                </BaseButton>
+                            )}
+                            <br />
+                        </>
+                    )}
+                    {params.row.outlierJobStatus.toLowerCase() != 'na' && (
+                        <>
+                            <span>Outlier: {params.row.outlierJobStatus}</span>
+                            {params.row.outlierJobStatus.toLowerCase() === 'complete' && (
+                                <BaseButton
+                                    onClick={() => handleViewSpecs(params.row.folderName)}
+                                    style={{ textTransform: 'none' }}
+                                >
+                                    View
+                                </BaseButton>
+                            )}
+                        </>
+                    )}
+                </>
+            )
+        },
+        {
+            field: 'recalcJobStatus',
+            headerName: 'Test Link',
+            renderCell: (params: GridRenderCellParams<any, string>) => (
+                <>
+                    {params.row.recalcJobStatus.toLowerCase() != 'na' && (
+                        <>
+                            <BaseButton
+                                onClick={() =>
+                                    handleViewRecalculations(
+                                        params.row.recalcYears,
+                                        params.row.folderName
+                                    )
+                                }
+                                style={{ textTransform: 'none' }}
+                            >
+                                View
+                            </BaseButton>
+                        </>
+                    )}
+                </>
+            )
+        }
+    ];
+    const handleViewSpecs = (specifications: string) => {
+        setSpecs(specifications);
+        setOpenSpecsDialog(true);
+    };
+    const handleViewRecalculations = (years: string[], folderName: string) => {
+        setRecalcYears(years);
+        setFolderName(folderName);
+        setShowViewerNodes(true);
+    };
+    if (pageLoading) return <>Loading...</>;
     return (
-        <div>
-            <QcAnalyticsViewerNode recalcYears={recalcYears} />
-        </div>
+        <>
+            <DataTable
+                loading={pageLoading}
+                columns={headers}
+                rows={records}
+                rowIdColumn="viewerId"
+            />
+            <Dialog
+                open={openSpecsDialog}
+                onClose={() => setOpenSpecsDialog(false)}
+                scroll="paper"
+                aria-labelledby="alert-dialog-title"
+                maxWidth="lg"
+                fullWidth
+            >
+                <DialogTitle id="alert-dialog-title">Specifications.json</DialogTitle>
+                <DialogContent>{specs}</DialogContent>
+                <DialogActions>
+                    <BaseButton onClick={() => setOpenSpecsDialog(false)}>Close</BaseButton>
+                </DialogActions>
+            </Dialog>
+            {showViewerNodes && (
+                <Dialog
+                    open={showViewerNodes}
+                    onClose={() => setShowViewerNodes(false)}
+                    scroll="paper"
+                    aria-labelledby="alert-dialog-title"
+                    maxWidth="lg"
+                    fullScreen
+                >
+                    <DialogTitle id="alert-dialog-title">Recalculations Viewer</DialogTitle>
+                    <DialogContent>
+                        <QcAnalyticsViewerNode recalcYears={recalcYears} folderName={folderName} />
+                    </DialogContent>
+                    <DialogActions>
+                        <BaseButton onClick={() => setShowViewerNodes(false)}>Close</BaseButton>
+                    </DialogActions>
+                </Dialog>
+            )}
+        </>
     );
 }

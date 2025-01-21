@@ -1,22 +1,24 @@
 import { QC_ANALYTICS_TOOL_STEPS } from '@/constants/QcAnalyticsToolSteps';
 import { IQcAnalyticsForm } from '@/models/IQcAnalyticsForm';
-import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import Stepper from '@mui/material/Stepper';
 import Typography from '@mui/material/Typography';
-import { useMutation } from '@tanstack/react-query';
 import React, { useCallback, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 type CustomNextLogicFunction = () => void;
 
 export default function QcAnalyticsTool() {
+    const navigate = useNavigate();
     const steps = QC_ANALYTICS_TOOL_STEPS;
     const [activeStep, setActiveStep] = useState(0);
     const [qcAnalyticsForm, setQcAnalyticsForm] = useState<IQcAnalyticsForm>({
-        metricsForm: {}
+        metricsForm: {
+            baselineYear: 0
+        }
     });
     // Initialize an array to hold custom logic functions for each step
     const [customNextLogics, setCustomNextLogics] = useState<CustomNextLogicFunction[]>([]);
@@ -26,6 +28,12 @@ export default function QcAnalyticsTool() {
         // Execute custom logic for the current step, if it exists
         if (customNextLogics[activeStep]) {
             isValid = customNextLogics[activeStep]();
+        }
+        if (activeStep === steps.length - 1) {
+            alert(
+                'Generate table process is initiated. You are going to be directed to Qc Analytics Viewer page where you can check status. On status Complete you will be provided link to view the results.'
+            );
+            navigate('/qcAnalytics/viewer');
         }
         // Proceed to the next step
         if (isValid) setActiveStep((prevActiveStep) => prevActiveStep + 1);
