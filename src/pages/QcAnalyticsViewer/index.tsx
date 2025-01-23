@@ -1,34 +1,25 @@
 import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
 import QcAnalyticsViewerNode from '@/components/qcAnalyticsViewer/Node';
+import QcAnalyticsS3FilesDownload from '@/components/qcAnalyticsViewer/S3FilesDownload';
+import { useAuth } from '@/context/AuthContext';
 import { IQcAnalyticsViewer } from '@/models/IQcAnalyticsViewer';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
 import { dateUtil } from '@/utils/dateUtil';
-import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import Dialog from '@mui/material/Dialog';
+import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 
 export default function QcAnalyticsViewer() {
-    // const [recalcYears, setRecalcYears] = useState<string[]>([]);
-    // const { data, isLoading } = useQuery({
-    //     queryKey: ['qcViewerColumns'],
-    //     queryFn: () => qualityAnalyticsService().getRecalcYears()
-    // });
-    // useEffect(() => {
-    //     if (!isLoading && data) {
-    //         setRecalcYears([...data] as string[]);
-    //     }
-    // }, [data, isLoading]);
-    // if (isLoading) return <>Loading...</>;
-    // return (
-    //     <div>
-    //         <QcAnalyticsViewerNode recalcYears={recalcYears} />
-    //     </div>
-    // );
+    const { user } = useAuth();
+    let isAdmin = false;
+    if (user && user.specialRoles) {
+        isAdmin = user.specialRoles.includes('admin');
+    }
     const [records, setRecords] = useState<IQcAnalyticsViewer[]>([]);
     const [pageLoading, setPageLoading] = useState<boolean>(false);
     const [openSpecsDialog, setOpenSpecsDialog] = useState<boolean>(false);
@@ -133,30 +124,17 @@ export default function QcAnalyticsViewer() {
                 </>
             )
         }
-        // {
-        //     field: 'recalcJobStatus',
-        //     headerName: 'Test Link',
-        //     renderCell: (params: GridRenderCellParams<any, string>) => (
-        //         <>
-        //             {params.row.recalcJobStatus.toLowerCase() != 'na' && (
-        //                 <>
-        //                     <BaseButton
-        //                         onClick={() =>
-        //                             handleViewRecalculations(
-        //                                 params.row.recalcYears,
-        //                                 params.row.folderName
-        //                             )
-        //                         }
-        //                         style={{ textTransform: 'none' }}
-        //                     >
-        //                         View
-        //                     </BaseButton>
-        //                 </>
-        //             )}
-        //         </>
-        //     )
-        // }
     ];
+    if (isAdmin) {
+        headers.push({
+            field: 'folderName',
+            headerName: '',
+            width: 3,
+            renderCell: (params: GridRenderCellParams<any, string>) => (
+                <QcAnalyticsS3FilesDownload folderName={params.row.folderName} key={params.value} />
+            )
+        });
+    }
     const handleViewSpecs = (specifications: string) => {
         setSpecs(specifications);
         setOpenSpecsDialog(true);

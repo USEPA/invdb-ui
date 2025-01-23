@@ -2,7 +2,7 @@ import QcAnalyticsViewerRaw from '@/components/qcAnalyticsViewer/Raw';
 import { IQcAnyalyticsData } from '@/models/IQcAnalyticsData';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
 import { numberUtil } from '@/utils/numberUtil';
-import { IconButton } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
 import { useQuery } from '@tanstack/react-query';
 import { Column } from 'primereact/column';
 import { TreeTable } from 'primereact/treetable';

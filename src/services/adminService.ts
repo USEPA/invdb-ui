@@ -26,10 +26,16 @@ export function adminService() {
             reportRowId: reportRowId
         });
     };
+    const getS3FilesForQcAnalytics = async (folderName: string) => {
+        return httpService.getBLOB('/admin/s3FilesForQcAnalytics', {
+            folderName: folderName
+        });
+    };
     return {
         deleteItem,
         modifyExcelReport,
         getEmissionsQcLoadTarget,
-        updateQueryEmissionsQcLoadTarget
+        updateQueryEmissionsQcLoadTarget,
+        getS3FilesForQcAnalytics
     };
 }
