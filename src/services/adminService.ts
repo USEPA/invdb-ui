@@ -26,9 +26,15 @@ export function adminService() {
             reportRowId: reportRowId
         });
     };
-    const getS3FilesForQcAnalytics = async (folderName: string) => {
+    const getS3FilesForQcAnalytics = async (
+        folderName: string,
+        recalcJobStatus: string,
+        outlierJobStatus: string
+    ) => {
         return httpService.getBLOB('/admin/s3FilesForQcAnalytics', {
-            folderName: folderName
+            folderName: folderName,
+            recalcJobStatus: recalcJobStatus,
+            outlierJobStatus: outlierJobStatus
         });
     };
     return {

@@ -10,22 +10,28 @@ import QcToggleButton from '../QcToggleButton';
 import { useMutation } from '@tanstack/react-query';
 import { qualityAnalyticsService } from '@/services/qualityAnalyticsService';
 import GHG_OPTIONS from '@/constants/QcAnalyticsToolGhgOpts';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { useNavigate } from 'react-router-dom';
+import BaseButton from '@/components/base/Button';
 
 export default function QcAnalyticSelectColumns({
-    // isActiveStep,
     stepIndex,
     setQcAnalyticsForm,
     registerCustomNextLogic
 }: {
-    // isActiveStep: boolean;
     stepIndex: number;
     setQcAnalyticsForm: (
         form: IQcAnalyticsForm | ((form: IQcAnalyticsForm) => IQcAnalyticsForm)
     ) => void;
     registerCustomNextLogic: (logic, index) => void;
 }) {
+    const navigate = useNavigate();
     const [columns, setColumns] = useState(QC_ANALYTICS_TOOL_COLUMNS);
     const [ghgOption, setGhgOption] = useState('GHG Category');
+    const [isGenerateTableDialog, setGenerateTableDialog] = useState(false);
     const handleToggle = (value) => (event) => {
         const isSelected = event.target.checked;
         setColumns(
@@ -56,9 +62,10 @@ export default function QcAnalyticSelectColumns({
                     ghgOption: ghgOpt ? ghgOpt.name : GHG_OPTIONS[0].name
                 };
                 generateTable.mutate(updatedForm);
+                setGenerateTableDialog(true);
                 return updatedForm;
             });
-            return true;
+            return false;
         };
         registerCustomNextLogic(updateColumns, stepIndex);
     }, [columns, ghgOption]);
@@ -86,6 +93,7 @@ export default function QcAnalyticSelectColumns({
         },
         onSuccess: () => {
             console.log('success');
+            // setGenerateTableDialog(true);
         },
         onError: (error) => {
             console.log(error);
@@ -94,6 +102,9 @@ export default function QcAnalyticSelectColumns({
             // setDisabled(false);
         }
     });
+    const navigateToViewer = () => {
+        navigate('/qcAnalytics/viewer');
+    };
     return (
         <>
             <Grid container spacing={2}>
@@ -145,6 +156,22 @@ export default function QcAnalyticSelectColumns({
                     />
                 </Grid>
             </Grid>
+            <Dialog
+                open={isGenerateTableDialog}
+                onClose={navigateToViewer}
+                scroll="paper"
+                aria-labelledby="alert-dialog-title"
+            >
+                <DialogTitle id="alert-dialog-title">Message</DialogTitle>
+                <DialogContent>
+                    Generate table process is initiated. You are going to be directed to Qc
+                    Analytics Viewer page where you can check status. On status Complete you will be
+                    provided link to view the results.
+                </DialogContent>
+                <DialogActions>
+                    <BaseButton onClick={navigateToViewer}>Ok</BaseButton>
+                </DialogActions>
+            </Dialog>
         </>
     );
 }

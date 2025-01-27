@@ -7,12 +7,10 @@ import StepLabel from '@mui/material/StepLabel';
 import Stepper from '@mui/material/Stepper';
 import Typography from '@mui/material/Typography';
 import React, { useCallback, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 type CustomNextLogicFunction = () => void;
 
 export default function QcAnalyticsTool() {
-    const navigate = useNavigate();
     const steps = QC_ANALYTICS_TOOL_STEPS;
     const [activeStep, setActiveStep] = useState(0);
     const [qcAnalyticsForm, setQcAnalyticsForm] = useState<IQcAnalyticsForm>({
@@ -28,12 +26,6 @@ export default function QcAnalyticsTool() {
         // Execute custom logic for the current step, if it exists
         if (customNextLogics[activeStep]) {
             isValid = customNextLogics[activeStep]();
-        }
-        if (activeStep === steps.length - 1) {
-            alert(
-                'Generate table process is initiated. You are going to be directed to Qc Analytics Viewer page where you can check status. On status Complete you will be provided link to view the results.'
-            );
-            navigate('/qcAnalytics/viewer');
         }
         // Proceed to the next step
         if (isValid) setActiveStep((prevActiveStep) => prevActiveStep + 1);

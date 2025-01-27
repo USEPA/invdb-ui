@@ -128,10 +128,15 @@ export default function QcAnalyticsViewer() {
     if (isAdmin) {
         headers.push({
             field: 'folderName',
-            headerName: '',
-            width: 3,
+            headerName: 'JSONs',
+            flex: 0.25,
             renderCell: (params: GridRenderCellParams<any, string>) => (
-                <QcAnalyticsS3FilesDownload folderName={params.row.folderName} key={params.value} />
+                <QcAnalyticsS3FilesDownload
+                    folderName={params.row.folderName}
+                    recalcJobStatus={params.row.recalcJobStatus}
+                    outlierJobStatus={params.row.outlierJobStatus}
+                    key={params.value}
+                />
             )
         });
     }
