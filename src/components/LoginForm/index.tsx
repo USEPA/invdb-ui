@@ -1,11 +1,7 @@
 import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import InputLabel from '@mui/material/InputLabel';
-import OutlinedInput from '@mui/material/OutlinedInput';
 import TextField from '@mui/material/TextField';
-import { MdVisibility, MdVisibilityOff } from 'react-icons/md';
 
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useAuth } from '@/context/AuthContext';
@@ -14,16 +10,16 @@ import { loginService } from '@/services/loginService';
 import { userService } from '@/services/userService';
 import { CircularProgress } from '@mui/material';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import BaseButton from '../base/Button';
 import './styles.scss';
 
 export default function LoginForm() {
     const { login } = useAuth();
     const [loginErr, setLoginErr] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
+    //const [showPassword, setShowPassword] = useState(false);
     const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
+    // const [password, setPassword] = useState('');
     const [usernameError, setUsernameError] = useState('');
     const [userLoading, setUserLoading] = useState(false);
     const [tknLoading, setTknLoading] = useState(false);
@@ -34,7 +30,7 @@ export default function LoginForm() {
         enabled: false
     });
     const loginMsMutation = useMutation({
-        mutationFn: async () => loginService().loginAuth(username, password),
+        mutationFn: async () => loginService().loginAuth(username), //, password),
         onSuccess: (response) => {
             if (userObj) login(response.result.token, userObj);
             // const tkn = response.result.token;
@@ -49,7 +45,7 @@ export default function LoginForm() {
             // }
         },
         onError: () => {
-            setLoginErr('Invalid username or password. Please try again.');
+            setLoginErr('Invalid username. Please try again.');
             setTknLoading(false);
         }
     });
@@ -82,10 +78,10 @@ export default function LoginForm() {
     const handleUsername = (name: string) => {
         setUsername(name);
     };
-    const handleClickShowPassword = () => setShowPassword((show) => !show);
-    const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-        event.preventDefault();
-    };
+    // const handleClickShowPassword = () => setShowPassword((show) => !show);
+    // const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
+    //     event.preventDefault();
+    // };
     const onLogin = (e: any) => {
         e.preventDefault();
         setTknLoading(true);
@@ -111,7 +107,7 @@ export default function LoginForm() {
                         }
                     }}
                 />
-                <FormControl sx={{ mt: 2, width: '100%' }} variant="outlined">
+                {/* <FormControl sx={{ mt: 2, width: '100%' }} variant="outlined">
                     <InputLabel htmlFor="outlined-adornment-password">Password</InputLabel>
                     <OutlinedInput
                         id="password"
@@ -132,13 +128,13 @@ export default function LoginForm() {
                         }
                         label="Password"
                     />
-                </FormControl>
+                </FormControl> */}
                 <div className="err">{loginErr}</div>
                 <BaseButton
                     sx={{ mt: 2, width: '100%' }}
                     variant="contained"
                     type="submit"
-                    disabled={!!usernameError || username === '' || password === '' || tknLoading}
+                    disabled={!!usernameError || username === '' || tknLoading} // || password === ''}
                 >
                     Login {tknLoading && <CircularProgress size={20} />}
                 </BaseButton>
