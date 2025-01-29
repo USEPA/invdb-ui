@@ -12,7 +12,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function QcAnalyticsViewer() {
     const { user } = useAuth();
@@ -27,16 +27,60 @@ export default function QcAnalyticsViewer() {
     const [showViewerNodes, setShowViewerNodes] = useState<boolean>(false);
     const [folderName, setFolderName] = useState<string>('');
     const [specs, setSpecs] = useState<string>('');
+    const [isJobRunning, setJobRunning] = useState(false);
+    const intervalId = useRef<NodeJS.Timeout>();
+    const viewerRefresh = useQuery({
+        queryKey: ['qcViewerRefresh'],
+        queryFn: () => qualityAnalyticsService().refreshViewer()
+    });
     const { data, isLoading } = useQuery({
         queryKey: ['qcViewerRecords'],
         queryFn: () => qualityAnalyticsService().getViewerRecords()
     });
     useEffect(() => {
         if (!isLoading && data) {
-            setRecords([...(data as IQcAnalyticsViewer[])]);
+            setJobRunning(data.isJobRunning);
+            setRecords([...((data.viewerRecords as IQcAnalyticsViewer[]) || [])]);
             setPageLoading(false);
         }
     }, [data, isLoading]);
+    useEffect(() => {
+        // Set up an interval to fetch data every 15sec
+        if (isJobRunning) {
+            intervalId.current = setInterval(() => {
+                viewerRefresh
+                    .refetch()
+                    .then((newData) => {
+                        console.log('inside refetch');
+                        setJobRunning(newData.data.isJobRunning);
+                        const viewerRecords = newData.data.viewerRecords;
+                        setRecords(() => {
+                            const newRecords = records.map((rec) => {
+                                const newRec = viewerRecords.find(
+                                    (r) => r.viewerId === rec.viewerId
+                                );
+                                if (newRec) {
+                                    return {
+                                        ...rec,
+                                        recalcJobStatus: newRec.recalcJobStatus,
+                                        outlierJobStatus: newRec.outlierJobStatus
+                                    };
+                                } else {
+                                    return rec;
+                                }
+                            });
+                            return newRecords;
+                        });
+                    })
+                    .catch((error) => {
+                        // Handle any errors from refetching data
+                        console.error(error);
+                    });
+            }, 15000);
+        }
+        // Clean up the interval when the component is unmounted or when the condition changes
+        return () => clearInterval(intervalId.current);
+    }, [isJobRunning]);
     const headers: GridColDef[] = [
         {
             field: 'createdDate',
@@ -183,10 +227,17 @@ export default function QcAnalyticsViewer() {
                 >
                     <DialogTitle id="alert-dialog-title">Recalculations Viewer</DialogTitle>
                     <DialogContent>
+                        <BaseButton variant="text" onClick={() => setShowViewerNodes(false)}>
+                            Return to Viewer Page
+                        </BaseButton>
+                        <br />
+                        <br />
                         <QcAnalyticsViewerNode recalcYears={recalcYears} folderName={folderName} />
                     </DialogContent>
-                    <DialogActions>
-                        <BaseButton onClick={() => setShowViewerNodes(false)}>Close</BaseButton>
+                    <DialogActions sx={{ justifyContent: 'flex-start' }}>
+                        <BaseButton onClick={() => setShowViewerNodes(false)}>
+                            Return to Viewer Page
+                        </BaseButton>
                     </DialogActions>
                 </Dialog>
             )}

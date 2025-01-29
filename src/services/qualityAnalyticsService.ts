@@ -14,7 +14,9 @@ export function qualityAnalyticsService() {
     const getViewerRecords = async () => {
         return httpService.getJSON('/qualityAnalytics/viewer/load');
     };
-
+    const refreshViewer = async () => {
+        return httpService.getJSON('/qualityAnalytics/viewer/refresh');
+    };
     const getViewerNodes = async (parentId = '', folderName) => {
         return httpService.getJSON('/qualityAnalytics/viewer/nodes', {
             parentId: parentId,
@@ -57,6 +59,7 @@ export function qualityAnalyticsService() {
         getCategories,
         generateTable,
         listitems,
-        verifys3files
+        verifys3files,
+        refreshViewer
     };
 }
