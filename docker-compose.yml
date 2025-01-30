@@ -13,9 +13,9 @@ services:
         window: 5m
       mode: replicated
       replicas: 1
-      placement:
-        constraints:
-          - node.hostname == ghg-test
+      # placement:
+      #   constraints:
+      #     - node.hostname == ghg-test
       update_config:
         order: start-first
         parallelism: 1

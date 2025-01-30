@@ -92,9 +92,11 @@ node {
 			sh 'npm run build'
 		} 
 		stage('docker-build-deploy') {
-			try {
-				sh 'aws ecr get-login-password | docker login --username AWS --password-stdin 015137877991.dkr.ecr.us-east-1.amazonaws.com'
-			} catch (e) {
+			retry(5){
+				try {
+					sh 'aws ecr get-login-password | docker login --username AWS --password-stdin 015137877991.dkr.ecr.us-east-1.amazonaws.com'
+				} catch (e) {
+				}
 			}
 			sh 'docker build -t 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER} --pull .'
 			sh 'docker tag 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER} 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:latest'
