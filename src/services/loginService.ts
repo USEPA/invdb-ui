@@ -3,13 +3,12 @@ import { AxiosHeaders } from 'axios';
 
 export function loginService() {
     const httpService = new HttpService(false);
-    const loginAuth = async (userName: string) => {
-        //, password: string) => {
+    const loginAuth = async (userName: string, password: string) => {
         return httpService.post(
             '/login',
             JSON.stringify({
-                username: userName
-                // password: password
+                username: userName,
+                password: password
             }),
             new AxiosHeaders({
                 'Content-Type': 'application/json'
