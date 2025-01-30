@@ -82,7 +82,7 @@ node {
 		stage('checkout') {
 			git poll: true,
 					url: 'https://ghg-gitlab-r8.corp.saic.com/gitlab/inventory/invdb-ui.git',
-					credentialsId: 'bd578b37-6743-445e-9f25-7865f910e847',
+					credentialsId: 'gitlab-checkout',
 					branch: 'develop'
 		}
 		stage('minify') {
