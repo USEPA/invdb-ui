@@ -15,7 +15,7 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.hostname == ghg-test-r8
+          - node.hostname == ghg-test-r8.corp.saic.com
       update_config:
         order: start-first
         parallelism: 1
