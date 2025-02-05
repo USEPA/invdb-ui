@@ -2,6 +2,7 @@ import { Divider, IconButton, Menu, MenuItem } from '@mui/material';
 import { useState } from 'react';
 import { MdReorder } from 'react-icons/md';
 import { Link } from 'react-router-dom';
+import { MenuItems } from './items';
 
 export function MenuDisplay({
     pageTitle,
@@ -30,12 +31,15 @@ export function MenuDisplay({
                     <Link to="/">Home</Link>
                 </MenuItem>
                 <Divider />
-                <MenuItem>
+                <MenuItem sx={{ paddingLeft: '0px' }}>
+                    <MenuItems isAdmin={isAdmin} handleClose={handleClose} />
+                </MenuItem>
+                {/* <MenuItem>
                     <Link to="/dataFile" onClick={handleClose}>
                         Data Files
                     </Link>
                 </MenuItem>
-                <MenuItem>
+                 <MenuItem>
                     <Link to="/report" onClick={handleClose}>
                         Excel Reports
                     </Link>
@@ -73,7 +77,7 @@ export function MenuDisplay({
                             Administration
                         </Link>
                     </MenuItem>
-                ]}
+                ]} */}
             </Menu>
         </>
     );
