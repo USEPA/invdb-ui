@@ -1,5 +1,5 @@
 # FROM nginx:alpine
-FROM nginx
+FROM nginx:1.17.10
 
 #WORKDIR /usr/share/nginx/html
 
