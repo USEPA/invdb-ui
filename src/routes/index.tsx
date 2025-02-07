@@ -18,6 +18,7 @@ import { RouteObject, createBrowserRouter } from 'react-router-dom';
 import QcAnalyticsTool from '@/pages/QcAnalyticsTool';
 import QcAnalyticsViewer from '@/pages/QcAnalyticsViewer';
 import Testfile from '@/pages/Testfile';
+import Dashboard from '@/pages/Dashboard';
 
 const routes: RouteObject[] = [
     {
@@ -97,6 +98,10 @@ const routes: RouteObject[] = [
                             {
                                 path: '/qcAnalytics/listitems',
                                 element: <Testfile />
+                            },
+                            {
+                                path: '/dashboard/overview',
+                                element: <Dashboard />
                             }
                         ]
                     }

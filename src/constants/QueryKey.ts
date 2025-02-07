@@ -76,5 +76,10 @@ export const QUERY_KEY = {
     QC_COMP_REPORT_DATA: (reportId: number) => ['qcCompReportId', reportId],
     // QC Analytics
     QC_ANALYTICS_BASELINE: () => ['qcAnalyticsBaseline'],
-    QC_ANALYTICS_CATEGORY: () => ['qcAnalyticsCategory']
+    QC_ANALYTICS_CATEGORY: () => ['qcAnalyticsCategory'],
+    DASHBOARD_COMPONENTS: (pubyearId: number, usecaseId: number) => [
+        'dasboardComponents',
+        pubyearId,
+        usecaseId
+    ]
 };

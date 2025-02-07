@@ -24,7 +24,9 @@ export default function MainPage() {
     const page = PAGE_DETAILS.find((p) => p.path === location.pathname);
     const [usecase, setUsecase] = useState({} as ILayer);
     const [defaultYear, setDefaultYear] = useState<number>(0);
+    const [defaultYearId, setDefaultYearId] = useState<number>(0);
     const [year, setYear] = useState<number>(0);
+    const [yearId, setYearId] = useState<number>(0);
     const [open, setOpen] = useState(false);
     const { getAllUsecases } = dimService();
 
@@ -36,7 +38,9 @@ export default function MainPage() {
     const setYearUsecase = (usecase: ILayer) => {
         setUsecase(usecase);
         setDefaultYear(usecase.defaultYear);
+        setDefaultYearId(usecase.defaultYearId);
         setYear(year === 0 ? usecase.defaultYear : year); // don't reset to default year every time layer changes
+        setYearId(yearId === 0 ? usecase.defaultYearId : yearId);
     };
     const handleUsecaseChange = (_e: React.MouseEvent, newUsecase: ILayer) => {
         if (newUsecase) {
@@ -59,12 +63,14 @@ export default function MainPage() {
             setOpen(true);
         } else {
             setYear(defaultYear);
+            setYearId(defaultYearId);
         }
     };
     const handleChangeYear = (value: IPublicationYear) => {
         setOpen(false);
         if (value.pubYear) {
             setYear(value.pubYear);
+            setYearId(value.pubYearId);
         }
     };
     if (isLoading) {
@@ -160,7 +166,9 @@ export default function MainPage() {
             <br />
 
             {year && usecase && (
-                <YearUsecaseContext.Provider value={{ year: year, usecase: usecase }}>
+                <YearUsecaseContext.Provider
+                    value={{ year: year, usecase: usecase, yearId: yearId }}
+                >
                     <Outlet />
                 </YearUsecaseContext.Provider>
             )}

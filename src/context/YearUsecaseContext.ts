@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react';
 export const YearUsecaseContext = createContext(
     {} as {
         year: number;
+        yearId: number;
         usecase: ILayer;
     }
 );

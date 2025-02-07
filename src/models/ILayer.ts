@@ -3,4 +3,5 @@ export interface ILayer {
     name: string;
     displayName: string;
     defaultYear: number;
+    defaultYearId: number;
 }
