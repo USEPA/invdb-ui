@@ -1,5 +1,4 @@
-# FROM nginx:alpine
-FROM nginx:1.17.10
+FROM 015137877991.dkr.ecr.us-east-1.amazonaws.com/nginx:alpine
 
 #WORKDIR /usr/share/nginx/html
 
