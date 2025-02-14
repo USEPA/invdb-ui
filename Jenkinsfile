@@ -102,8 +102,8 @@ node("ghg-test-r8") {
 			// sh 'docker push 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:latest'}
 			sh 'docker stop invdb-ui'
 			sh 'docker rm invdb-ui'
-			// sh 'docker run -itd -p 6680:80 --name invdb-ui 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}'
-			sh 'BUILD_NUMBER=${BUILD_NUMBER} docker stack deploy --with-registry-auth -c docker-compose.yml --prune invdb-ui'
+			sh 'docker run -itd -p 6680:80 --name invdb-ui 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}'
+			//sh 'BUILD_NUMBER=${BUILD_NUMBER} docker stack deploy --with-registry-auth -c docker-compose.yml --prune invdb-ui'
 		}
 		stage('notify') {
 			def buildColor = currentBuild.result == 'SUCCESS' ? 'good' : 'warning'
