@@ -37,11 +37,19 @@ export function adminService() {
             outlierJobStatus: outlierJobStatus
         });
     };
+
+    const invokeTargetYearInit = async (targetYear: number, sourceYear: number) => {
+        return httpService.post('/admin/invokeTargetYearInitialization', {
+            targetYear: targetYear,
+            sourceYear: sourceYear
+        });
+    };
     return {
         deleteItem,
         modifyExcelReport,
         getEmissionsQcLoadTarget,
         updateQueryEmissionsQcLoadTarget,
-        getS3FilesForQcAnalytics
+        getS3FilesForQcAnalytics,
+        invokeTargetYearInit
     };
 }

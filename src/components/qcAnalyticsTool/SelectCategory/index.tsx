@@ -147,7 +147,7 @@ export default function QcAnalyticSelectCategory({
             >
                 Clear All Selections
             </BaseButton>
-            <Grid container spacing={2}>
+            <Grid spacing={2}>
                 <Grid size={{ xs: 4 }}>
                     <Box style={{ maxHeight: 300, overflowY: 'auto', maxWidth: '90%' }}>
                         <List

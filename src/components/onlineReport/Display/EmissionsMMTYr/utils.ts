@@ -5,7 +5,7 @@ export function getFormattedValue(value: number) {
     if (!value || value == 0) {
         formattedValue = '-';
     } else {
-        if (Math.abs(numberUtil().roundToDecimalPlace(value, 2)) <= 5) {
+        if (Math.abs(numberUtil().roundToDecimalPlace(value, 2)) < 0.05) {
             formattedValue = '+';
         } else {
             formattedValue = numberUtil().roundToDecimalPlace(value, 1);

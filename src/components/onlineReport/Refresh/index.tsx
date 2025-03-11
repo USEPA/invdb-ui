@@ -39,7 +39,11 @@ export default function OnlineRefreshReport({
     });
     useEffect(() => {
         if (!isLoading && data) {
-            if (data.refreshStatus === 'Ready' || data.refreshStatus === 'Error') {
+            if (
+                data.refreshStatus === 'Ready' ||
+                data.refreshStatus === 'Error' ||
+                data.refreshStatus === null
+            ) {
                 setInProgress(false);
             } else {
                 setInProgress(true);

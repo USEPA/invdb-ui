@@ -7,7 +7,7 @@ import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IPublicationVersion } from '@/models/IPublicationVersion';
 import { publicationService } from '@/services/publicationService';
-import Grid from '@mui/material/Grid';
+import Grid from '@mui/material/Grid2';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 
@@ -102,14 +102,14 @@ export default function Publication() {
         <>
             {isDisabled && <Loading />}
             <Grid container spacing={2}>
-                <Grid item xs={6}>
+                <Grid size={{ xs: 6 }}>
                     <PublicationVersion
                         versions={versions}
                         selectedOption={versionName}
                         handleChange={handleVersionChange}
                     />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                     {versionName && <PublicationData versionId={versionId} />}
                 </Grid>
             </Grid>

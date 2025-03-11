@@ -8,5 +8,9 @@ export const ADMIN_ITEMS: IAdminItem[] = [
     {
         title: 'Modify Emissions QC Load Target',
         component: 'EmissionsQc'
+    },
+    {
+        title: 'Initialize Target Year',
+        component: 'TargetYearInit'
     }
 ];

@@ -4,7 +4,8 @@ import QcFilter from '@/components/qualityControl/Filter';
 import QcDiffReportSelect from '@/components/qualityControl/Select';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReport } from '@/models/IDimReport';
-import { Box, Card, CardContent, Grid, Paper } from '@mui/material';
+import { Box, Card, CardContent, Paper } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import { useEffect, useState } from 'react';
 
 export default function QcDiffReport() {
@@ -50,7 +51,7 @@ export default function QcDiffReport() {
     return (
         <>
             <Grid container spacing={2}>
-                <Grid item xs={4} style={{ display: 'flex' }}>
+                <Grid size={{ xs: 4 }} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Select Reports</h4>
                         <QcDiffReportSelect
@@ -59,7 +60,7 @@ export default function QcDiffReport() {
                         />
                     </Paper>
                 </Grid>
-                <Grid item xs={4} style={{ display: 'flex' }}>
+                <Grid size={{ xs: 4 }} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Table Filter</h4>
                         <QcFilter
@@ -70,14 +71,14 @@ export default function QcDiffReport() {
                         />
                     </Paper>
                 </Grid>
-                <Grid item xs={4} style={{ display: 'flex' }}>
+                <Grid size={{ xs: 4 }} style={{ display: 'flex' }}>
                     <Paper style={{ flex: 1 }}>
                         <h4>&nbsp;Download Report</h4>
                         <QcDiffReportDownload selectedReport={selectedReport} />
                     </Paper>
                 </Grid>
                 {selectedReport.reportId > 0 && (
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                         <Box>
                             <Card>
                                 <CardContent>

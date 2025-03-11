@@ -11,7 +11,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import Grid from '@mui/material/Grid';
+import Grid from '@mui/material/Grid2';
 import { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -202,7 +202,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
                 <DialogTitle id="alert-dialog-title">Modify Excel Report</DialogTitle>
                 <DialogContent>
                     <Grid container spacing={3} style={{ padding: 20 }}>
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 label="Report Name"
@@ -212,7 +212,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
                                 onChange={(event) => setReportname(event.target.value)}
                             />
                         </Grid>
-                        <Grid item xs={8}>
+                        <Grid size={{ xs: 8 }}>
                             <TextField
                                 fullWidth
                                 label="Filename"
@@ -222,7 +222,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
                                 onChange={(event) => setFilename(event.target.value)}
                             />
                         </Grid>
-                        <Grid item xs={3}>
+                        <Grid size={{ xs: 3 }}>
                             <input
                                 accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                                 style={{ display: 'none' }}

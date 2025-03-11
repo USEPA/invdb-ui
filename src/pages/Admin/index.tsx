@@ -6,6 +6,7 @@ import { SyntheticEvent, useState } from 'react';
 import UnauthorizedAccessPage from '../UnauthorizedAccessPage';
 import AdminEmissionsQc from '@/components/adminItems/EmissionsQc';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import AdminTargetYearInit from '@/components/adminItems/TargetYearInit';
 
 export default function Admin() {
     const { user } = useAuth();
@@ -32,6 +33,8 @@ export default function Admin() {
                         queryEnabled={expanded === componentName}
                     />
                 );
+            case 'TargetYearInit':
+                return <AdminTargetYearInit />;
             default:
                 return null;
         }

@@ -1,7 +1,8 @@
 import { FileDownload } from '@/components/common/FileDownload';
 import { ExportFormat } from '@/constants/ExportFormat';
 import { publicationService } from '@/services/publicationService';
-import { Grid, MenuItem } from '@mui/material';
+import { MenuItem } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import Select from '@mui/material/Select';
 import { useState } from 'react';
 import './styles.scss';
@@ -13,14 +14,14 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
     const [downloadDisabled, setDownloadDisabled] = useState(false);
     const [title, setTitle] = useState('Download Report');
 
-    function selectDownloadOption(exportFormat: ExportFormat){
+    function selectDownloadOption(exportFormat: ExportFormat) {
         setSelectedOption(exportFormat);
         setTitle('Download ' + exportFormat + ' Report');
 
-        switch(exportFormat){
-            case ExportFormat.Csv: 
+        switch (exportFormat) {
+            case ExportFormat.Csv:
                 setDownloadDisabled(true);
-                setTitle(exportFormat + ' download hasn\'t been implemented yet.');
+                setTitle(exportFormat + " download hasn't been implemented yet.");
                 break;
             case ExportFormat.Excel:
                 setDownloadDisabled(false);
@@ -42,8 +43,8 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
     return (
         <>
             <Grid container>
-                <Grid item xs={10} lg={10}></Grid>
-                <Grid item xs={1}>
+                <Grid size={{ xs: 10, lg: 10 }}></Grid>
+                <Grid size={{ xs: 1 }}>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
                         {Object.entries(ExportFormat).map(([key, value], index) => (
                             <MenuItem
@@ -57,7 +58,7 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
                         ))}
                     </Select>
                 </Grid>
-                <Grid item xs={1} >
+                <Grid size={{ xs: 1 }}>
                     <FileDownload
                         fileIds={ids}
                         queryKeyName="pubDownloads"
