@@ -99,7 +99,7 @@ node("ghg-test-r8") {
 			sh 'docker build -t 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER} .'
 			// sh 'docker tag 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER} 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:latest'
 			// sh 'docker push 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}'
-			// sh 'docker push 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:latest'}
+			// sh 'docker push 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:latest'
 			sh 'docker stop invdb-ui'
 			sh 'docker rm invdb-ui'
 			sh 'docker run -itd -p 6680:80 --name invdb-ui 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}'

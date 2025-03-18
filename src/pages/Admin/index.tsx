@@ -7,6 +7,7 @@ import UnauthorizedAccessPage from '../UnauthorizedAccessPage';
 import AdminEmissionsQc from '@/components/adminItems/EmissionsQc';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import AdminTargetYearInit from '@/components/adminItems/TargetYearInit';
+import AdminUpdateTable from '@/components/adminItems/UpdateTable';
 
 export default function Admin() {
     const { user } = useAuth();
@@ -35,6 +36,8 @@ export default function Admin() {
                 );
             case 'TargetYearInit':
                 return <AdminTargetYearInit />;
+            case 'ModifyTable':
+                return <AdminUpdateTable />;
             default:
                 return null;
         }

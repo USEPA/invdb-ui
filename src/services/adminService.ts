@@ -44,12 +44,19 @@ export function adminService() {
             sourceYear: sourceYear
         });
     };
+
+    const queryTable = async (tablename: string) => {
+        return httpService.getJSON('/admin/queryTable', {
+            tablename: tablename
+        });
+    };
     return {
         deleteItem,
         modifyExcelReport,
         getEmissionsQcLoadTarget,
         updateQueryEmissionsQcLoadTarget,
         getS3FilesForQcAnalytics,
-        invokeTargetYearInit
+        invokeTargetYearInit,
+        queryTable
     };
 }

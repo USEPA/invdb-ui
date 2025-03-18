@@ -12,5 +12,9 @@ export const ADMIN_ITEMS: IAdminItem[] = [
     {
         title: 'Initialize Target Year',
         component: 'TargetYearInit'
+    },
+    {
+        title: 'Modify Table(s)',
+        component: 'ModifyTable'
     }
 ];

@@ -81,5 +81,10 @@ export const QUERY_KEY = {
         'dasboardComponents',
         pubyearId,
         usecaseId
-    ]
+    ],
+    // Dim Tables
+    DIM_SECTOR: () => ['dimSector'],
+    DIM_SUBSECTOR: () => ['dimSubsector'],
+    DIM_CATEGORY: () => ['dimCategory'],
+    DIM_FUEL_TYPE: () => ['dimFuelType']
 };

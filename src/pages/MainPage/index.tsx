@@ -84,7 +84,7 @@ export default function MainPage() {
                 pageTitle={page && page.details ? page.details.title : 'InvDB'}
             />
             {!page?.details.hideUsecaseLayerGrid === true && (
-                <Grid spacing={2}>
+                <Grid container spacing={2}>
                     <Grid size={{ xs: 6 }}>
                         <Box
                             sx={{
