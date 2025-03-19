@@ -113,6 +113,7 @@ export default function TableRecords({
         setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
     };
     const processRowUpdate = (newRow: GridRowModel) => {
+        alert('inside processRowUpdate');
         const updatedRow = { ...newRow, isNew: false };
         setRows(rows.map((row) => (row[rowIdColumn] === newRow[rowIdColumn] ? updatedRow : row)));
         setAddNewRow(true);

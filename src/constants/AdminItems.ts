@@ -10,11 +10,11 @@ export const ADMIN_ITEMS: IAdminItem[] = [
         component: 'EmissionsQc'
     },
     {
-        title: 'Initialize Target Year',
+        title: 'Initialize New Year',
         component: 'TargetYearInit'
     },
     {
-        title: 'Modify Table(s)',
+        title: 'Update Dim Table(s)',
         component: 'ModifyTable'
     }
 ];
