@@ -34,7 +34,6 @@ export default function DimSector() {
         }
     ];
     const newRowTemplate = { id: nextId, sectorId: nextId, sectorCode: '', sectorName: '' };
-    const fieldToFocus = 'sectorCode';
     return (
         <TableRecords
             rows={rows}
@@ -43,7 +42,6 @@ export default function DimSector() {
             isLoading={isLoading}
             rowIdColumn="sectorId"
             newRowTemplate={newRowTemplate}
-            fieldToFocus={fieldToFocus}
         />
     );
 }

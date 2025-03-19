@@ -67,7 +67,6 @@ export default function DimSubsector() {
         subsectorCode: '',
         subsectorName: ''
     };
-    const fieldToFocus = 'subsectorCode';
     return (
         <TableRecords
             rows={rows}
@@ -76,7 +75,6 @@ export default function DimSubsector() {
             isLoading={pageLoading}
             rowIdColumn="subsectorId"
             newRowTemplate={newRowTemplate}
-            fieldToFocus={fieldToFocus}
         />
     );
 }

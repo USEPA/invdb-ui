@@ -1,3 +1,4 @@
+import ConfirmationDialog from '@/components/ConfirmationDialog';
 import { Box } from '@mui/material';
 import {
     DataGrid,
@@ -12,9 +13,9 @@ import {
     GridRowsProp,
     useGridApiRef
 } from '@mui/x-data-grid';
-import { useEffect, useState } from 'react';
-import EditToolbar from './EditToolbar';
+import { useState } from 'react';
 import { MdCancel, MdDelete, MdEdit, MdOutlineSave } from 'react-icons/md';
+import EditToolbar from './EditToolbar';
 
 export default function TableRecords({
     rows,
@@ -31,7 +32,10 @@ export default function TableRecords({
     const rowIdColumn = props.rowIdColumn != undefined ? props.rowIdColumn : 'id';
     const isLoading = props.loading != undefined ? props.loading : false;
     const newRowTemplate = props.newRowTemplate != undefined ? props.newRowTemplate : { id: 0 };
-    const fieldToFocus = props.fieldToFocus != undefined ? props.fieldToFocus : headers[0].field;
+    const [addNewRow, setAddNewRow] = useState(true);
+    const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
+    const [confirmDeleteDialogOpen, setConfirmDeleteDialogOpen] = useState(false);
+    const [currentRowId, setCurrentRowId] = useState<GridRowId>();
     // add actions to headers
     headers = [
         ...headers,
@@ -83,11 +87,21 @@ export default function TableRecords({
     ];
     const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
     const handleSaveClick = (id: GridRowId) => () => {
-        alert('handle save click');
-        setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.View } });
+        setCurrentRowId(id);
+        setConfirmDialogOpen(true);
+    };
+    const handleConfirmSave = () => {
+        if (currentRowId)
+            setRowModesModel({ ...rowModesModel, [currentRowId]: { mode: GridRowModes.View } });
+        setConfirmDialogOpen(false); // Close confirmation dialog
     };
     const handleDeleteClick = (id: GridRowId) => () => {
-        setRows(rows.filter((row) => row[rowIdColumn] !== id));
+        setCurrentRowId(id);
+        setConfirmDeleteDialogOpen(true);
+    };
+    const handleConfirmDelete = () => {
+        if (currentRowId) setRows(rows.filter((row) => row[rowIdColumn] !== currentRowId));
+        setConfirmDeleteDialogOpen(false);
     };
     const handleCancelClick = (id: GridRowId) => () => {
         setRowModesModel({
@@ -99,9 +113,9 @@ export default function TableRecords({
         setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
     };
     const processRowUpdate = (newRow: GridRowModel) => {
-        alert('inside processRowUpdate');
         const updatedRow = { ...newRow, isNew: false };
         setRows(rows.map((row) => (row[rowIdColumn] === newRow[rowIdColumn] ? updatedRow : row)));
+        setAddNewRow(true);
         return updatedRow;
     };
 
@@ -146,7 +160,8 @@ export default function TableRecords({
                             setRows,
                             setRowModesModel,
                             newRowTemplate,
-                            fieldToFocus
+                            addNewRow,
+                            setAddNewRow
                         }
                     }}
                     pageSizeOptions={[10, 25, 50, 100]}
@@ -169,6 +184,18 @@ export default function TableRecords({
                     }}
                 />
             </Box>
+            <ConfirmationDialog
+                open={confirmDialogOpen}
+                onClose={() => setConfirmDialogOpen(false)}
+                onConfirm={handleConfirmSave}
+                dialogTxt="Are you sure you want to save these changes?"
+            />
+            <ConfirmationDialog
+                open={confirmDeleteDialogOpen}
+                onClose={() => setConfirmDeleteDialogOpen(false)}
+                onConfirm={handleConfirmDelete}
+                dialogTxt="Are you sure you want to delete this record?"
+            />
         </div>
     );
 }

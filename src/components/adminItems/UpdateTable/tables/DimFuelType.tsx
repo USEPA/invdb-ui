@@ -34,7 +34,6 @@ export default function DimFuelType() {
         }
     ];
     const newRowTemplate = { id: nextId, fuelTypeId: nextId, fuelTypeCode: '', fuelTypeName: '' };
-    const fieldToFocus = 'fuelTypeCode';
     return (
         <TableRecords
             rows={rows}
@@ -43,7 +42,6 @@ export default function DimFuelType() {
             isLoading={isLoading}
             rowIdColumn="fuelTypeId"
             newRowTemplate={newRowTemplate}
-            fieldToFocus={fieldToFocus}
         />
     );
 }

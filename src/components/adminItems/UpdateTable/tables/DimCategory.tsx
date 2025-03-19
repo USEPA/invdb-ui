@@ -67,7 +67,6 @@ export default function DimCategory() {
         categoryName: '',
         subsectorId: ''
     };
-    const fieldToFocus = 'categoryCode';
     return (
         <TableRecords
             rows={rows}
@@ -76,7 +75,6 @@ export default function DimCategory() {
             isLoading={pageLoading}
             rowIdColumn="categoryId"
             newRowTemplate={newRowTemplate}
-            fieldToFocus={fieldToFocus}
         />
     );
 }
