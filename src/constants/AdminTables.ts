@@ -1,5 +1,7 @@
 import DimCategory from '@/components/adminItems/UpdateTable/tables/DimCategory';
 import DimFuelType from '@/components/adminItems/UpdateTable/tables/DimFuelType';
+import DimGhg from '@/components/adminItems/UpdateTable/tables/DimGhg';
+import DimGhgCategory from '@/components/adminItems/UpdateTable/tables/DimGhgCategory';
 import DimSector from '@/components/adminItems/UpdateTable/tables/DimSector';
 import DimSubsector from '@/components/adminItems/UpdateTable/tables/DimSubsector';
 export type AdminTableCompType = () => JSX.Element;
@@ -23,15 +25,16 @@ export const ADMIN_TABLES: {
     {
         tablename: 'DIM_FUEL_TYPE',
         component: DimFuelType
+    },
+    {
+        tablename: 'DIM_GHG_CATEGORY',
+        component: DimGhgCategory
+    },
+    {
+        tablename: 'DIM_GHG',
+        component: DimGhg
     }
-    // {
-    //     tablename: 'DIM_GHG',
-    //     component: DimSubsector
-    // },
-    // {
-    //     tablename: 'DIM_GHG_CATEGORY',
-    //     component: DimSubsector
-    // },
+
     // {
     //     tablename: 'DIM_SOURCE_NAME',
     //     component: DimSubsector
