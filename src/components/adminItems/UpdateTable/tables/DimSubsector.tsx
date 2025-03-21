@@ -1,19 +1,20 @@
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { adminService } from '@/services/adminService';
-import { CircularProgress, MenuItem, Select } from '@mui/material';
+import { CircularProgress } from '@mui/material';
 import { GridColDef, GridRowsProp } from '@mui/x-data-grid';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import TableRecords from '../TableRecords';
 import CustomSelectCell from '../CustomSelectCell';
+import TableRecords from '../TableRecords';
 
 export default function DimSubsector() {
+    const tablename = 'DIM_SUBSECTOR';
     const [rows, setRows] = useState<GridRowsProp>([]);
     const [pageLoading, setPageLoading] = useState(true);
     const [nextId, setNextId] = useState(0);
     const { data: subsectorData, isLoading: isSubsectorLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_SUBSECTOR(),
-        queryFn: () => adminService().queryTable('DIM_SUBSECTOR')
+        queryFn: () => adminService().queryTable(tablename)
     });
     const { data: sectorData, isLoading: isSectorLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_SECTOR(),
@@ -75,6 +76,7 @@ export default function DimSubsector() {
             isLoading={pageLoading}
             rowIdColumn="subsectorId"
             newRowTemplate={newRowTemplate}
+            tablename={tablename}
         />
     );
 }

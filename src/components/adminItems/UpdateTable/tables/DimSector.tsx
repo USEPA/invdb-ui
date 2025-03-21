@@ -6,11 +6,12 @@ import { useEffect, useState } from 'react';
 import TableRecords from '../TableRecords';
 
 export default function DimSector() {
+    const tablename = 'DIM_SECTOR';
     const [rows, setRows] = useState<GridRowsProp>([]);
     const [nextId, setNextId] = useState(0);
     const { data, isLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_SECTOR(),
-        queryFn: () => adminService().queryTable('DIM_SECTOR')
+        queryFn: () => adminService().queryTable(tablename)
     });
     useEffect(() => {
         if (data) {
@@ -42,6 +43,7 @@ export default function DimSector() {
             isLoading={isLoading}
             rowIdColumn="sectorId"
             newRowTemplate={newRowTemplate}
+            tablename={tablename}
         />
     );
 }

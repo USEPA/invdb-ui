@@ -36,8 +36,8 @@ export default function Admin() {
                 );
             case 'TargetYearInit':
                 return <AdminTargetYearInit />;
-            // case 'ModifyTable':
-            //     return <AdminUpdateTable />;
+            case 'ModifyTable':
+                return <AdminUpdateTable />;
             default:
                 return null;
         }

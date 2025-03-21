@@ -8,12 +8,13 @@ import CustomSelectCell from '../CustomSelectCell';
 import TableRecords from '../TableRecords';
 
 export default function DimCategory() {
+    const tablename = 'DIM_CATEGORY';
     const [rows, setRows] = useState<GridRowsProp>([]);
     const [pageLoading, setPageLoading] = useState(true);
     const [nextId, setNextId] = useState(0);
     const { data: categoryData, isLoading: isCategoryLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_CATEGORY(),
-        queryFn: () => adminService().queryTable('DIM_CATEGORY')
+        queryFn: () => adminService().queryTable(tablename)
     });
     const { data: subsectorData, isLoading: isSubsectorLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_SUBSECTOR(),
@@ -75,6 +76,7 @@ export default function DimCategory() {
             isLoading={pageLoading}
             rowIdColumn="categoryId"
             newRowTemplate={newRowTemplate}
+            tablename={tablename}
         />
     );
 }

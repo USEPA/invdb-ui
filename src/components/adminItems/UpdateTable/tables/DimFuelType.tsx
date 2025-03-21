@@ -6,11 +6,12 @@ import { useEffect, useState } from 'react';
 import TableRecords from '../TableRecords';
 
 export default function DimFuelType() {
+    const tablename = 'DIM_FUEL_TYPE';
     const [rows, setRows] = useState<GridRowsProp>([]);
     const [nextId, setNextId] = useState(0);
     const { data, isLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_FUEL_TYPE(),
-        queryFn: () => adminService().queryTable('DIM_FUEL_TYPE')
+        queryFn: () => adminService().queryTable(tablename)
     });
     useEffect(() => {
         if (data) {
@@ -42,6 +43,7 @@ export default function DimFuelType() {
             isLoading={isLoading}
             rowIdColumn="fuelTypeId"
             newRowTemplate={newRowTemplate}
+            tablename={tablename}
         />
     );
 }

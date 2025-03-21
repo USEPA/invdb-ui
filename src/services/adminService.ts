@@ -50,6 +50,16 @@ export function adminService() {
             tablename: tablename
         });
     };
+
+    const updateTable = async (tablename: string, record: any, action: string) => {
+        return httpService.getAxiosInstance().post('/admin/updateTable', record, {
+            params: {
+                tablename: tablename,
+                action: action
+            },
+            headers: { 'Content-Type': 'application/json' }
+        });
+    };
     return {
         deleteItem,
         modifyExcelReport,
@@ -57,6 +67,7 @@ export function adminService() {
         updateQueryEmissionsQcLoadTarget,
         getS3FilesForQcAnalytics,
         invokeTargetYearInit,
-        queryTable
+        queryTable,
+        updateTable
     };
 }

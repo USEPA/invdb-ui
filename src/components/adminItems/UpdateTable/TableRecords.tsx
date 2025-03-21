@@ -1,5 +1,5 @@
 import ConfirmationDialog from '@/components/ConfirmationDialog';
-import { Box } from '@mui/material';
+import { Alert, AlertProps, Box } from '@mui/material';
 import {
     DataGrid,
     GridActionsCellItem,
@@ -16,6 +16,9 @@ import {
 import { useState } from 'react';
 import { MdCancel, MdDelete, MdEdit, MdOutlineSave } from 'react-icons/md';
 import EditToolbar from './EditToolbar';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { adminService } from '@/services/adminService';
+import Snackbar from '@mui/material/Snackbar';
 
 export default function TableRecords({
     rows,
@@ -29,13 +32,18 @@ export default function TableRecords({
     [key: string]: any;
 }) {
     const apiRef = useGridApiRef();
+    const queryClient = useQueryClient();
     const rowIdColumn = props.rowIdColumn != undefined ? props.rowIdColumn : 'id';
     const isLoading = props.loading != undefined ? props.loading : false;
     const newRowTemplate = props.newRowTemplate != undefined ? props.newRowTemplate : { id: 0 };
+    const tablename = props.tablename;
     const [addNewRow, setAddNewRow] = useState(true);
     const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
     const [confirmDeleteDialogOpen, setConfirmDeleteDialogOpen] = useState(false);
     const [currentRowId, setCurrentRowId] = useState<GridRowId>();
+    const [snackbar, setSnackbar] = useState<Pick<AlertProps, 'children' | 'severity'> | null>(
+        null
+    );
     // add actions to headers
     headers = [
         ...headers,
@@ -86,6 +94,18 @@ export default function TableRecords({
         }
     ];
     const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
+    const updateTable = useMutation({
+        mutationFn: async ({ record, action }: { record: any; action: string }) =>
+            adminService().updateTable(tablename, record, action),
+        onSuccess: (data) => {
+            setSnackbar({ children: data.data + '', severity: 'success' });
+            queryClient.invalidateQueries({ queryKey: [tablename] });
+        },
+        onError: (error) => {
+            console.log(error);
+            setSnackbar({ children: error + '', severity: 'error' });
+        }
+    });
     const handleSaveClick = (id: GridRowId) => () => {
         setCurrentRowId(id);
         setConfirmDialogOpen(true);
@@ -100,7 +120,13 @@ export default function TableRecords({
         setConfirmDeleteDialogOpen(true);
     };
     const handleConfirmDelete = () => {
-        if (currentRowId) setRows(rows.filter((row) => row[rowIdColumn] !== currentRowId));
+        if (currentRowId) {
+            const deleteRow = rows.find((row) => row[rowIdColumn] === currentRowId);
+            if (deleteRow) {
+                updateTable.mutate({ record: deleteRow, action: 'delete' });
+                setRows(rows.filter((row) => row[rowIdColumn] !== currentRowId));
+            }
+        }
         setConfirmDeleteDialogOpen(false);
     };
     const handleCancelClick = (id: GridRowId) => () => {
@@ -113,10 +139,10 @@ export default function TableRecords({
         setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
     };
     const processRowUpdate = (newRow: GridRowModel) => {
-        alert('inside processRowUpdate');
         const updatedRow = { ...newRow, isNew: false };
         setRows(rows.map((row) => (row[rowIdColumn] === newRow[rowIdColumn] ? updatedRow : row)));
         setAddNewRow(true);
+        updateTable.mutate({ record: newRow, action: 'update' });
         return updatedRow;
     };
 
@@ -128,6 +154,7 @@ export default function TableRecords({
             event.defaultMuiPrevented = true;
         }
     };
+    const handleCloseSnackbar = () => setSnackbar(null);
     return (
         <div>
             <Box
@@ -197,6 +224,16 @@ export default function TableRecords({
                 onConfirm={handleConfirmDelete}
                 dialogTxt="Are you sure you want to delete this record?"
             />
+            {!!snackbar && (
+                <Snackbar
+                    open
+                    anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                    onClose={handleCloseSnackbar}
+                    autoHideDuration={6000}
+                >
+                    <Alert {...snackbar} onClose={handleCloseSnackbar} />
+                </Snackbar>
+            )}
         </div>
     );
 }
