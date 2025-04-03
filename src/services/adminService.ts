@@ -1,5 +1,7 @@
 import { AdminItemType } from '@/constants/AdminItemType';
 import { HttpService } from './HttpService';
+import { IUser } from '@/models/IUser';
+import { AxiosHeaders } from 'axios';
 
 export function adminService() {
     const httpService = new HttpService();
@@ -60,6 +62,35 @@ export function adminService() {
             headers: { 'Content-Type': 'application/json' }
         });
     };
+    const getUsers = async () => {
+        return httpService.getJSON('/admin/user/loadAll');
+    };
+    const updateUser = async (user: IUser, action: string) => {
+        return httpService.getAxiosInstance().post('/admin/user/updateProfile', user, {
+            params: {
+                action: action
+            },
+            headers: { 'Content-Type': 'application/json' }
+        });
+    };
+    const changePassword = async (userName: string, password: string) => {
+        return httpService.post(
+            '/admin/user/changePassword',
+            JSON.stringify({
+                username: userName,
+                password: password
+            }),
+            new AxiosHeaders({
+                'Content-Type': 'application/json'
+            })
+        );
+    };
+    const updateUserStatus = async (username: string, deactivate: boolean) => {
+        return httpService.post('/admin/user/status', {
+            username: username,
+            deactivate: deactivate
+        });
+    };
     return {
         deleteItem,
         modifyExcelReport,
@@ -68,6 +99,10 @@ export function adminService() {
         getS3FilesForQcAnalytics,
         invokeTargetYearInit,
         queryTable,
-        updateTable
+        updateTable,
+        getUsers,
+        updateUser,
+        changePassword,
+        updateUserStatus
     };
 }

@@ -6,7 +6,7 @@ export const AuthContext = createContext(
     {} as {
         token: IToken | undefined;
         login: (token: IToken, user: IUser) => void;
-        logout: () => void;
+        logout: (sessionTimedout?: boolean) => void;
         user: IUser | undefined;
         setUser: (user: IUser) => void;
         isTokenExpired: (number) => boolean;

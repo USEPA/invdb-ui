@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import BaseButton from '../base/Button';
 import './styles.scss';
 import { MdVisibility, MdVisibilityOff } from 'react-icons/md';
+import { AxiosError } from 'axios';
 
 export default function LoginForm() {
     const { login } = useAuth();
@@ -45,8 +46,16 @@ export default function LoginForm() {
             //     setLoginErr('Error loading token.');
             // }
         },
-        onError: () => {
-            setLoginErr('Invalid username. Please try again.');
+        onError: (error: AxiosError) => {
+            if (
+                error.response &&
+                error.response.data &&
+                error.response.data['responseMessageText']
+            ) {
+                setLoginErr(error.response?.data['responseMessageText']);
+            } else {
+                setLoginErr('An error occurred during login.');
+            }
             setTknLoading(false);
         }
     });

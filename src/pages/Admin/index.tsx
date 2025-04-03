@@ -8,6 +8,7 @@ import AdminEmissionsQc from '@/components/adminItems/EmissionsQc';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import AdminTargetYearInit from '@/components/adminItems/TargetYearInit';
 import AdminUpdateTable from '@/components/adminItems/UpdateTable';
+import AdminUserProfile from '@/components/adminItems/UserProfile';
 
 export default function Admin() {
     const { user } = useAuth();
@@ -38,6 +39,8 @@ export default function Admin() {
                 return <AdminTargetYearInit />;
             case 'ModifyTable':
                 return <AdminUpdateTable />;
+            case 'UserProfile':
+                return <AdminUserProfile queryEnabled={expanded === componentName} />;
             default:
                 return null;
         }

@@ -48,10 +48,14 @@ export const AuthProvider = ({ children }) => {
         navigate('/');
     };
 
-    const logout = () => {
-        setOpenLogoutDialog(true);
+    const logout = (sessionTimedout = false) => {
         LocalStorage.removeToken();
         LocalStorage.removeUser();
+        if (sessionTimedout) {
+            setOpenLogoutDialog(true);
+        } else {
+            navigate('/login', { replace: true });
+        }
     };
     const isTokenExpired = (expiresAt = 0) => {
         return Date.now() > expiresAt;

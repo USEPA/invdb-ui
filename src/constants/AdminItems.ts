@@ -16,5 +16,9 @@ export const ADMIN_ITEMS: IAdminItem[] = [
     {
         title: 'Update Dim Table(s)',
         component: 'ModifyTable'
+    },
+    {
+        title: 'Add / Edit User Profile',
+        component: 'UserProfile'
     }
 ];

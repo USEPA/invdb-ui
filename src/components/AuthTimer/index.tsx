@@ -26,7 +26,7 @@ export default function AuthTimer() {
         }
         if (logoutDelay > 0) {
             logoutTimer = setTimeout(() => {
-                logout();
+                logout(true);
             }, logoutDelay);
         }
         return () => {

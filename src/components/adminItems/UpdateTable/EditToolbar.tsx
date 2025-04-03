@@ -1,6 +1,5 @@
 import { Button } from '@mui/material';
 import { GridRowModes, GridSlotProps, GridToolbarContainer } from '@mui/x-data-grid';
-import { useState } from 'react';
 import { MdAdd } from 'react-icons/md';
 
 export default function EditToolbar(props: GridSlotProps['toolbar']) {
