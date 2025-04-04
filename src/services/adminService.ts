@@ -67,9 +67,11 @@ export function adminService() {
     };
     const updateUser = async (user: IUser, action: string) => {
         return httpService.getAxiosInstance().post('/admin/user/updateProfile', user, {
-            params: {
-                action: action
-            },
+            headers: { 'Content-Type': 'application/json' }
+        });
+    };
+    const registerUser = async (user: IUser) => {
+        return httpService.getAxiosInstance().post('/admin/user/register', user, {
             headers: { 'Content-Type': 'application/json' }
         });
     };
@@ -103,6 +105,7 @@ export function adminService() {
         getUsers,
         updateUser,
         changePassword,
-        updateUserStatus
+        updateUserStatus,
+        registerUser
     };
 }

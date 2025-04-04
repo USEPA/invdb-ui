@@ -10,6 +10,8 @@ import EditUser from './EditUser';
 import ChangePassword from './ChangePassword';
 import UserStatus from './UserStatus';
 import ActionItems from './ActionItems';
+import BaseButton from '@/components/base/Button';
+import AddUser from './AddUser';
 
 export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boolean }) {
     const { refetch, isLoading } = useQuery({
@@ -24,6 +26,7 @@ export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boole
     const [changePasswordDialog, setChangePasswordDialog] = useState(false);
     const [selectedUser, setSelectedUser] = useState<IUser | null>(null);
     const [userDeactivationAlert, setUserDeactivationAlert] = useState(false);
+    const [addUserDialog, setAddUserDialog] = useState(false);
     const [refreshUsers, setRefreshUsers] = useState(false);
     useEffect(() => {
         if (queryEnabled || refreshUsers) {
@@ -83,6 +86,7 @@ export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boole
         setEditUserDialog(false);
         setChangePasswordDialog(false);
         setUserDeactivationAlert(false);
+        setAddUserDialog(false);
     };
     const handleRefreshUsers = () => {
         setRefreshUsers(true);
@@ -91,6 +95,10 @@ export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boole
     return (
         <>
             <DataTable columns={headers} rows={users} rowIdColumn="userName" />
+            <br />
+            <BaseButton onClick={() => setAddUserDialog(true)} variant="contained" color="primary">
+                Add User
+            </BaseButton>
             {message && (
                 <DisappearingAlert message={message} severity={alertType} duration={6000} />
             )}
@@ -115,6 +123,13 @@ export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boole
                     username={selectedUser.userName}
                     deactivate={!selectedUser.deactivated}
                     isOpen={userDeactivationAlert}
+                    onClose={handleQueryUpdate}
+                    refreshUsers={handleRefreshUsers}
+                />
+            )}
+            {addUserDialog && (
+                <AddUser
+                    isOpen={addUserDialog}
                     onClose={handleQueryUpdate}
                     refreshUsers={handleRefreshUsers}
                 />

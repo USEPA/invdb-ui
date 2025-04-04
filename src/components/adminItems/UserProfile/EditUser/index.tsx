@@ -53,6 +53,7 @@ export default function EditUser({
     const handleSave = () => {
         setDisabled(true);
         updateQuery.mutate({
+            userId: user.userId,
             userName: user.userName,
             firstName: firstName,
             lastName: lastName,
