@@ -3,12 +3,12 @@
   }
 
 .MuiDataGrid-columnHeader{
-	background-color: #3275a7 !important;
-	color: white;
+	background-color: $epa-darkest-aqua !important;
+	color: $epa-white;
 	font-family: 'PT Sans Narrow';
 	font-size: 18px;
 	font-weight: bold !important; 
 }
 .MuiDataGrid-columnHeaders.MuiDataGrid-withBorderColor svg{
- color: white !important;
+	color: $epa-white !important;
 }

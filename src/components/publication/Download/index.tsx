@@ -43,8 +43,7 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
     return (
         <>
             <Grid container>
-                <Grid size={{ xs: 10, lg: 10 }}></Grid>
-                <Grid size={{ xs: 1 }}>
+                <Grid>
                     <Select size="small" value={selectedOption} label="Version" fullWidth>
                         {Object.entries(ExportFormat).map(([key, value], index) => (
                             <MenuItem
@@ -58,7 +57,7 @@ export default function PublicationDownload({ ids }: { ids: number[] }) {
                         ))}
                     </Select>
                 </Grid>
-                <Grid size={{ xs: 1 }}>
+                <Grid>
                     <FileDownload
                         fileIds={ids}
                         queryKeyName="pubDownloads"

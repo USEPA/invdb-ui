@@ -20,5 +20,14 @@ export default defineConfig({
                 main: path.resolve(__dirname, 'index.html')
             }
         }
+    },
+    css: {
+        preprocessorOptions: {
+            scss: {
+                additionalData: `
+                @use "./src/assets/styles/variables.scss" as *;
+                `
+            }
+        }
     }
 });

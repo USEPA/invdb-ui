@@ -1,4 +1,5 @@
 import BaseButton from '@/components/base/Button';
+import BaseJsonTree from '@/components/base/JsonTree';
 import { CircularProgress } from '@mui/material';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -31,6 +32,11 @@ export default function JsonView({
             aria-labelledby="alert-dialog-title"
             maxWidth="lg"
             fullWidth
+            sx={{
+                '& .MuiDialog-paper': {
+                    height: '90vh' // Set full height
+                }
+            }}
         >
             <DialogTitle id="alert-dialog-title">{filename}</DialogTitle>
             <DialogContent>
@@ -39,7 +45,7 @@ export default function JsonView({
                 ) : isError ? (
                     <div>Error: {(error as Error).message}</div>
                 ) : (
-                    <pre>{JSON.stringify(data, null, 2)}</pre>
+                    <BaseJsonTree data={data} />
                 )}
             </DialogContent>
             <DialogActions>
