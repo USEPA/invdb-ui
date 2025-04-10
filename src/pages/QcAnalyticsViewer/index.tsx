@@ -1,5 +1,6 @@
 import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
+import BaseJsonTree from '@/components/base/JsonTree';
 import QcAnalyticsViewerNode from '@/components/qcAnalyticsViewer/Node';
 import QcAnalyticsS3FilesDownload from '@/components/qcAnalyticsViewer/S3FilesDownload';
 import { useAuth } from '@/context/AuthContext';
@@ -211,7 +212,9 @@ export default function QcAnalyticsViewer() {
                 fullWidth
             >
                 <DialogTitle id="alert-dialog-title">Specifications.json</DialogTitle>
-                <DialogContent>{specs}</DialogContent>
+                <DialogContent>
+                    <BaseJsonTree data={specs ? JSON.parse(specs) : null} hideRoot={true} />
+                </DialogContent>
                 <DialogActions>
                     <BaseButton onClick={() => setOpenSpecsDialog(false)}>Close</BaseButton>
                 </DialogActions>

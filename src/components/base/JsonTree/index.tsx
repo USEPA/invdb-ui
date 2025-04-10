@@ -22,7 +22,7 @@ const customTheme = {
     //     fontStyle: 'italic'
     // }
 };
-export default function BaseJsonTree({ data }: { data: any }) {
+export default function BaseJsonTree({ data, ...props }: { data: any; [key: string]: any }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [filteredData, setFilteredData] = useState(data);
     const [isLoading, setIsLoading] = useState(false);
@@ -40,7 +40,7 @@ export default function BaseJsonTree({ data }: { data: any }) {
             clearTimeout(delayDebounceFn);
             setIsLoading(false); // Ensure isLoading is set to false when component unmounts
         };
-    }, [searchTerm, data]);
+    }, [searchTerm]);
     const handleSearch = (e) => {
         setSearchTerm(e.target.value);
     };
@@ -112,6 +112,7 @@ export default function BaseJsonTree({ data }: { data: any }) {
                     valueRenderer={valueRenderer}
                     theme={customTheme}
                     invertTheme={false}
+                    {...props}
                 />
             </Box>
         </Box>
