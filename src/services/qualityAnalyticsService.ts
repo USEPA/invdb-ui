@@ -51,6 +51,11 @@ export function qualityAnalyticsService() {
     const verifys3files = async () => {
         return httpService.getJSON('/qualityAnalytics/verifyFiles');
     };
+    const downloadExcel = async (folderName) => {
+        return httpService.getBLOB('/qualityAnalytics/viewer/downloadExcel', {
+            folderName: folderName
+        });
+    };
     return {
         getViewerRecords,
         getViewerNodes,
@@ -60,6 +65,7 @@ export function qualityAnalyticsService() {
         generateTable,
         listitems,
         verifys3files,
-        refreshViewer
+        refreshViewer,
+        downloadExcel
     };
 }

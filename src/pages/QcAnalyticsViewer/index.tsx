@@ -1,6 +1,7 @@
 import BaseButton from '@/components/base/Button';
 import DataTable from '@/components/base/DataTable';
 import BaseJsonTree from '@/components/base/JsonTree';
+import { ExcelDownload } from '@/components/qcAnalyticsViewer/ExcelDownload';
 import QcAnalyticsViewerNode from '@/components/qcAnalyticsViewer/Node';
 import QcAnalyticsS3FilesDownload from '@/components/qcAnalyticsViewer/S3FilesDownload';
 import { useAuth } from '@/context/AuthContext';
@@ -172,7 +173,7 @@ export default function QcAnalyticsViewer() {
     ];
     if (isAdmin) {
         headers.push({
-            field: 'folderName',
+            field: 'folderNameJson',
             headerName: 'JSONs',
             flex: 0.25,
             renderCell: (params: GridRenderCellParams<any, string>) => (
@@ -182,6 +183,14 @@ export default function QcAnalyticsViewer() {
                     outlierJobStatus={params.row.outlierJobStatus}
                     key={params.value}
                 />
+            )
+        });
+        headers.push({
+            field: 'folderNameExcel',
+            headerName: 'Excels',
+            flex: 0.25,
+            renderCell: (params: GridRenderCellParams<any, string>) => (
+                <ExcelDownload folderName={params.row.folderName} key={params.value} />
             )
         });
     }
@@ -227,6 +236,11 @@ export default function QcAnalyticsViewer() {
                     aria-labelledby="alert-dialog-title"
                     maxWidth="lg"
                     fullScreen
+                    sx={{
+                        '& .MuiDialog-paper': {
+                            height: '90vh' // Set full height
+                        }
+                    }}
                 >
                     <DialogTitle id="alert-dialog-title">Recalculations Viewer</DialogTitle>
                     <DialogContent>
