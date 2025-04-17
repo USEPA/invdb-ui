@@ -1,0 +1,38 @@
+import Loading from '@/components/Loading';
+import { QUERY_KEY } from '@/constants/QueryKey';
+import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { sourceFileService } from '@/services/sourceFileService';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
+
+export default function SourceFileRevert({
+    attachmentId,
+    sourceFileId,
+    onRevertComplete
+}: {
+    attachmentId: number;
+    sourceFileId: number;
+    onRevertComplete: (sDate: string) => void;
+}) {
+    const queryClient = useQueryClient();
+    const { usecase, year } = useYearUsecase();
+    const revertAttachment = useMutation({
+        mutationFn: async () => {
+            const data = await sourceFileService().revertAttachment(attachmentId);
+            return data;
+        },
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.SOURCE_FILE_ATTACHMENTS(sourceFileId)
+            });
+            queryClient.invalidateQueries({
+                queryKey: QUERY_KEY.SOURCE_FILES(usecase.id, year)
+            });
+            onRevertComplete(data);
+        }
+    });
+    useEffect(() => {
+        revertAttachment.mutate();
+    }, []);
+    return <Loading />;
+}

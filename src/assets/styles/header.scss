@@ -1,0 +1,76 @@
+.logoBox {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	background: #3275a7;
+	align-items: center;
+	grid-gap: 20px;
+	padding: 0px 15px;
+}
+.logoBox > img {
+	max-width: 100%;
+	max-height: 82px;
+}
+.scndLogo {
+	justify-self: end;
+}
+#tabbar {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	background-color: #054e80;
+	vertical-align: middle;
+	text-transform: uppercase;
+	font-size: 12px;
+	margin: 0 auto 0 auto;
+	padding: 0px;
+	ul {
+		margin: 0;
+		padding: 0px;
+		list-style: none;
+		position: relative;
+		vertical-align: middle;
+	}
+	li {
+		margin: 0;
+		float: left;
+		vertical-align: middle;
+		padding: 4px 12px 4px 12px;
+	}
+	a {
+		text-decoration: none;
+		color: #88AAAA;
+	}
+	#current {
+		background: url('../img/tabbar_bg_on.gif') repeat-x left center;
+		font-weight: bold;
+		a {
+			font-weight: bold;
+			&:hover {
+				cursor: default;
+			}
+		}
+	}
+	#not {
+		a {
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+}
+#welcome {
+	font-size: 0.9em;
+	color: #FFFFFF;
+	float: right;
+	padding: 5px 10px 5px 10px;
+	display: block;
+	bottom: 0px;
+	text-transform: none;
+	width: 500px;
+	a {
+		color: #FFFFFF;
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}

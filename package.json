@@ -1,0 +1,51 @@
+{
+  "name": "invdb-ui",
+  "private": true,
+  "version": "1.57",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build --mode test",
+    "build:uat": "tsc && vite build --mode uat",
+    "build:production": "tsc && vite build --mode prod",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@fontsource/roboto": "^5.0.8",
+    "@mui/material": "^6.1.2",
+    "@mui/styles": "^6.1.1",
+    "@mui/x-data-grid": "^7.18.0",
+    "@tanstack/react-query": "^4.36.1",
+    "@tanstack/react-query-devtools": "^4.36.1",
+    "axios": "^1.4.0",
+    "luxon": "^3.4.4",
+    "primereact": "^10.8.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-icons": "^4.10.1",
+    "react-json-tree": "^0.20.0",
+    "react-router-dom": "^6.16.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-plugin-query": "^4.36.1",
+    "@types/luxon": "^3.3.5",
+    "@types/node": "^20.6.1",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitejs/plugin-react-swc": "^3.3.2",
+    "eslint": "^8.45.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "sass": "^1.67.0",
+    "typescript": "^5.0.2",
+    "vite": "^5.0.5"
+  }
+}

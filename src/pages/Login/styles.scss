@@ -1,0 +1,75 @@
+.lrg {
+    display: none;
+}
+.sml {
+    display: block;
+}
+.bkgrnd {
+    background-color: #3377aa;
+    // background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) ), url('https://blog.ucsusa.org/wp-content/uploads/2020/07/epa-building.jpg');
+    background-position:center top;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+.mainBox{
+    padding: 0px 5vw;
+    margin-top: 70px;
+    padding-top: 100px;
+}
+.logoBox {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    background: #3174a6;
+    align-items: center;
+    grid-gap: 20px;
+}
+    .logoBox > img {
+        max-width: 100%;
+    }
+.ttl {
+    font-size: 20px;
+    font-weight: 400;
+}
+.smlTtl{
+    font-size: 16px;
+    font-weight: 400;
+}
+.p {
+    text-align: justify;
+}
+.smlP{
+    font-size: 11px;
+    text-align: justify;
+}
+.loginBox {
+    background-color: #f0f2f5;
+    padding: 10px 31px 30px;
+}
+.hlpIcn {
+    font-size: 24px;
+    vertical-align: middle;
+}
+
+@media only screen and (min-width: 768px) { /*768px and more*/
+    .lrg {
+        display: block;
+    }
+    .sml {
+        display: none;
+    }
+    .mainBox{
+        background-color: white;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-gap: 70px;
+        padding: 30px;
+        margin: 0px;
+        width: 70%;
+    }  
+    .loginBox {
+        background-color: inherit;
+        padding: 0px;
+    }                    
+}

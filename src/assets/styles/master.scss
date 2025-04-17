@@ -1,0 +1,59 @@
+@charset "utf-8";
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh; /* Set minimum height to 100% of the viewport height */
+	display: flex;
+	flex-direction: column;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+		'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+code {
+	font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+.app-container {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+  }
+main {
+	flex: 1; /* Allow main content to take up remaining space */
+}
+  
+footer {
+	background-color: #3275a7; /* Adjust background color as needed */
+	color: white; /* Adjust text color as needed */
+	text-align: center;
+	position: relative;
+	bottom: 5px;
+	width: 100%;
+}
+.footer-text {
+	font-size: 0.9em;
+	color: #FFFFFF;
+	float: right;
+	padding: 5px 10px 5px 10px;
+	display: block;
+	bottom: 0px;
+	text-transform: none;
+}
+
+.rg-font-bold {
+	font-weight: bold;
+}
+
+.rg-cell-border {
+	border-bottom: 10px solid #000000;
+}
+
+.rg-cell-right-justify {
+	text-align: right;
+}
+
+.rg-chevron-bold {
+	font-weight: bold;
+}

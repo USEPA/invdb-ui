@@ -1,0 +1,110 @@
+import Loading from '@/components/Loading';
+import BaseButton from '@/components/base/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRef, useState } from 'react';
+
+export default function FileUploadButton({
+    buttonName,
+    queryFunction,
+    invalidateQueryKey,
+    formDataAdditionalParams,
+    fileValidateFn
+}: {
+    buttonName: string;
+    queryFunction: (formData: FormData) => Promise<any>;
+    invalidateQueryKey: QueryKey;
+    formDataAdditionalParams?: { paramName: string; paramValue: string }[];
+    fileValidateFn?: (file: File) => Promise<any>;
+}) {
+    const queryClient = useQueryClient();
+    const [errors, setErrors] = useState<string[]>([]);
+    const [openErrDialog, setOpenErrDialog] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [isDisabled, setDisabled] = useState(false);
+    const handleButtonClick = () => {
+        // Trigger file input click event
+        fileInputRef.current?.click();
+    };
+    const handleFileChange = async (event) => {
+        setDisabled(true);
+        addFiles.reset();
+        const file: File = event.target.files[0];
+        const formData = new FormData();
+        let errs = [];
+        if (fileValidateFn) {
+            errs = await fileValidateFn(file);
+        }
+        if (errs.length > 0) {
+            setErrors(errs);
+            setOpenErrDialog(true);
+            setDisabled(false);
+        } else {
+            formData.append('file', file);
+            formDataAdditionalParams?.forEach((param) => {
+                formData.append(param.paramName, param.paramValue);
+            });
+            addFiles.mutate(formData);
+        }
+    };
+    const addFiles = useMutation({
+        mutationFn: async (formData: FormData) => {
+            const resp = await queryFunction(formData);
+            setDisabled(false);
+            return resp;
+        },
+        onError: (error) => {
+            console.log(error);
+            setDisabled(false);
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({
+                queryKey: invalidateQueryKey
+            });
+        }
+    });
+    const handleClose = () => {
+        setOpenErrDialog(false);
+    };
+    return (
+        <>
+            {isDisabled && <Loading />}
+            <div>
+                <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleFileChange}
+                    style={{ display: 'none' }}
+                    accept=".xlsx" // Specify accepted file types if needed
+                    multiple={false} // Allow only one file to be selected
+                />
+                <BaseButton variant="contained" onClick={handleButtonClick}>
+                    {buttonName}
+                </BaseButton>
+            </div>
+            <Dialog
+                open={openErrDialog}
+                onClose={handleClose}
+                scroll="paper"
+                aria-labelledby="alert-dialog-title"
+                maxWidth="md"
+                fullWidth
+            >
+                <DialogTitle id="alert-dialog-title">File Errors</DialogTitle>
+                <DialogContent>
+                    <ul>
+                        {errors.map((error, index1) => (
+                            <li key={`${index1}loc`}>{error}</li>
+                        ))}
+                    </ul>
+                </DialogContent>
+                <DialogActions>
+                    <BaseButton onClick={handleClose}>OK</BaseButton>
+                </DialogActions>
+            </Dialog>
+        </>
+    );
+}

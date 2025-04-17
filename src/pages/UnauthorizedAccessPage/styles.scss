@@ -1,0 +1,15 @@
+.container {
+    display: 'flex';
+    flex-direction: 'column';
+    justify-content: 'center';
+    align-items: 'center';
+    height: '100vh';
+    background-color: '#f5f5f5'
+}
+.header {
+    color: 'red'; // Red color for the 'Unauthorized Access' message
+    font-size: '2rem';
+}
+.message {
+    font-size: '1rem';
+}

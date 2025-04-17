@@ -1,0 +1,20 @@
+.p-treetable .p-treetable-tbody > tr > td {
+    padding: 0 !important;
+}
+
+.p-treetable .p-treetable-thead > tr > th {
+    background-color: #3275a7 !important;
+    padding: 0.5rem 0.5rem;
+	color: white;
+	font-family: 'PT Sans Narrow';
+	font-size: 18px;
+	font-weight: bold !important;
+}
+
+.p-treetable .p-treetable-emptymessage {
+    font-size: 1.2rem;    
+    color: #888888;      
+    font-style: italic;   
+    text-align: center;  
+    padding: 20px;        
+}

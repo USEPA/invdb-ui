@@ -1,0 +1,36 @@
+version: "3.8"
+services:
+  invdb-ui:
+    image: 015137877991.dkr.ecr.us-east-1.amazonaws.com/invdb-ui:${BUILD_NUMBER}
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2g
+      restart_policy:
+        condition: any
+        max_attempts: 3
+        window: 5m
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == ghg-test-r8.corp.saic.com
+      update_config:
+        order: start-first
+        parallelism: 1
+        delay: 5m
+#      labels:
+#        - traefik.enable=true
+#        - traefik.docker.network=eggrt
+#        - traefik.port=80
+#        - traefik.frontend.rule=PathPrefix:/invdb-ui
+#        - traefik.backend.healthcheck.path=/invdb-ui
+#        - traefik.backend.healthcheck.interval=3s
+    ports:
+      - "6680:80"
+#        networks:
+#            - eggrt
+#networks:
+#    eggrt:
+#        external: true
