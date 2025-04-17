@@ -15,9 +15,14 @@ body {
 code {
 	font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
+.app-container {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+  }
 main {
 	flex: 1; /* Allow main content to take up remaining space */
-  }
+}
   
 footer {
 	background-color: #3275a7; /* Adjust background color as needed */
@@ -26,6 +31,15 @@ footer {
 	position: relative;
 	bottom: 5px;
 	width: 100%;
+}
+.footer-text {
+	font-size: 0.9em;
+	color: #FFFFFF;
+	float: right;
+	padding: 5px 10px 5px 10px;
+	display: block;
+	bottom: 0px;
+	text-transform: none;
 }
 
 .rg-font-bold {

@@ -1,8 +1,11 @@
-export default function Footer(){
+export default function Footer() {
     return (
         <footer>
-            <a href="">Paperwork Reduction Act Burden Statement</a> |
-            <a href="http://www.ccdsupport.com/confluence/display/help/Contact+Us" target="_blank"> Contact Us</a>
+            <span className="footer-text">
+                <i>
+                    <b>© invdb-a</b>&nbsp;&nbsp;Version number: r.{__APP_VERSION__}
+                </i>
+            </span>
         </footer>
-    )
+    );
 }

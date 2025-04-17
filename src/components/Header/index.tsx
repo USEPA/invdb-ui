@@ -29,7 +29,7 @@ export default function Header() {
         <>
             <div className="logoBox">
                 <img src={epaLogo} alt="US Environmental Protection Agency logo" />
-                <h3 className="scndLogo"> GHG Inventory Data Application </h3>
+                <h3 className="scndLogo"> inventory database and analysis application </h3>
             </div>
             <div id="tabbar">
                 <div>

@@ -1,4 +1,5 @@
 import AuthTimer from '@/components/AuthTimer';
+import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { useAuth } from '@/context/AuthContext';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -15,9 +16,12 @@ export const PageLayout = () => {
     }
     return (
         <>
-            <Container>
+            <Container className="app-container">
                 <Header />
-                <Outlet />
+                <main>
+                    <Outlet />
+                </main>
+                <Footer />
             </Container>
             <AuthTimer />
         </>

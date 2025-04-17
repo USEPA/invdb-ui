@@ -1,7 +1,6 @@
 import { MainMenu } from '@/components/MainMenu';
 import YearDialog from '@/components/YearDialog';
 import BaseButton from '@/components/base/Button';
-import { PAGE_DETAILS } from '@/constants/PageDetails';
 import { YearUsecaseContext } from '@/context/YearUsecaseContext';
 import { ILayer } from '@/models/ILayer';
 import { IPublicationYear } from '@/models/IPublicationYear';
@@ -18,10 +17,11 @@ import Grid from '@mui/material/Grid2';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import findMatchingPage from './findMatchingPage';
 
 export default function MainPage() {
     const location = useLocation();
-    const page = PAGE_DETAILS.find((p) => p.path === location.pathname);
+    const page = findMatchingPage(location);
     const [usecase, setUsecase] = useState({} as ILayer);
     const [defaultYear, setDefaultYear] = useState<number>(0);
     const [defaultYearId, setDefaultYearId] = useState<number>(0);
@@ -150,7 +150,7 @@ export default function MainPage() {
                                 __html:
                                     page && page.details
                                         ? page.details.description
-                                        : 'Welcome to InvDB page.'
+                                        : 'Welcome to the Inventory Data application page.'
                             }}
                         />
                     </Grid>

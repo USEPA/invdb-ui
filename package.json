@@ -1,7 +1,7 @@
 {
-  "name": "invdb-react",
+  "name": "invdb-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.57",
   "type": "module",
   "scripts": {
     "dev": "vite",

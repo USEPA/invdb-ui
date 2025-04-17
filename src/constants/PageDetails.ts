@@ -6,7 +6,7 @@ export const PAGE_DETAILS: IPageDetails[] = [
         details: {
             title: 'Home',
             description: `<p>
-        Welcome to the GHG Inventory Data Application. Select from the Main Menu
+        Welcome to inventory database and analysis application. Select from the Main Menu
         below. <br />
         <br />
         Note, the Year & Use Case box to the left will always show which year and
@@ -98,6 +98,20 @@ export const PAGE_DETAILS: IPageDetails[] = [
             title: 'Qc Analytics Viewer',
             description: ` `,
             hideUsecaseLayerGrid: true
+        }
+    },
+    {
+        path: '/admin',
+        details: {
+            title: 'Administration',
+            description: `Welcome to inventory database and analysis application administrative module page. `
+        }
+    },
+    {
+        path: '/archive',
+        details: {
+            title: 'Archive',
+            description: `Welcome to inventory database and analysis application archive module page. `
         }
     }
 ];

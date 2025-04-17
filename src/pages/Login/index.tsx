@@ -20,9 +20,11 @@ export default function Login() {
                 <div>
                     <div className="logoBox">
                         <img src={epaLogo} alt="US Environmental Protection Agency logo" />
-                        <h3 className="scndLogo"> GHG Inventory Data Application </h3>
+                        <h3 className="scndLogo"> inventory database and analysis application </h3>
                     </div>
-                    <h1 className={'fnt-pt ttl'}>Welcome to EPA's Inventory Data Application</h1>
+                    <h1 className={'fnt-pt ttl'}>
+                        Welcome to EPA's inventory database and analysis application
+                    </h1>
                 </div>
                 <div className="loginBox">
                     <LoginForm />
