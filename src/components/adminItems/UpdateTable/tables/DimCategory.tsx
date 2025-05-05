@@ -44,7 +44,7 @@ export default function DimCategory() {
         },
         {
             field: 'subsectorId',
-            headerName: 'Sector',
+            headerName: 'Subsector',
             flex: 1,
             editable: true,
             renderCell: (params) => {

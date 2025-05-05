@@ -53,14 +53,21 @@ export function adminService() {
         });
     };
 
-    const updateTable = async (tablename: string, record: any, action: string) => {
-        return httpService.getAxiosInstance().post('/admin/updateTable', record, {
-            params: {
-                tablename: tablename,
-                action: action
+    const updateTable = async (tablename: string, record: any, action: string, oldRecord: any) => {
+        return httpService.getAxiosInstance().post(
+            '/admin/updateTable',
+            {
+                record: record,
+                oldRecord: oldRecord
             },
-            headers: { 'Content-Type': 'application/json' }
-        });
+            {
+                params: {
+                    tablename: tablename,
+                    action: action
+                },
+                headers: { 'Content-Type': 'application/json' }
+            }
+        );
     };
     const getUsers = async () => {
         return httpService.getJSON('/admin/user/loadAll');

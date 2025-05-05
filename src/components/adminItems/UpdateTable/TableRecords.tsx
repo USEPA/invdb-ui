@@ -95,8 +95,15 @@ export default function TableRecords({
     ];
     const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
     const updateTable = useMutation({
-        mutationFn: async ({ record, action }: { record: any; action: string }) =>
-            adminService().updateTable(tablename, record, action),
+        mutationFn: async ({
+            record,
+            action,
+            oldRecord = {}
+        }: {
+            record: any;
+            action: string;
+            oldRecord?: any;
+        }) => adminService().updateTable(tablename, record, action, oldRecord),
         onSuccess: (data) => {
             setSnackbar({ children: data.data + '', severity: 'success' });
             queryClient.invalidateQueries({ queryKey: [tablename] });
@@ -140,9 +147,10 @@ export default function TableRecords({
     };
     const processRowUpdate = (newRow: GridRowModel) => {
         const updatedRow = { ...newRow, isNew: false };
+        const oldRow = rows.find((row) => row[rowIdColumn] === newRow[rowIdColumn]);
         setRows(rows.map((row) => (row[rowIdColumn] === newRow[rowIdColumn] ? updatedRow : row)));
         setAddNewRow(true);
-        updateTable.mutate({ record: newRow, action: 'update' });
+        updateTable.mutate({ record: newRow, action: 'update', oldRecord: oldRow });
         return updatedRow;
     };
 
