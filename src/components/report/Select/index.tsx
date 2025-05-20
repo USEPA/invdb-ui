@@ -1,5 +1,6 @@
 import DisappearingAlert from '@/components/DisappearingAlert';
 import BaseButton from '@/components/base/Button';
+import { AlertType } from '@/constants/AlertType';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IExcelReport } from '@/models/IExcelReport';
@@ -14,7 +15,7 @@ export default function ReportSelect() {
     const queryClient = useQueryClient();
     const [isDisabled, setDisabled] = useState(true);
     const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
     const [excelReport, setExcelReport] = useState<IExcelReport>({
         filename: '',
         id: 0,
@@ -44,7 +45,7 @@ export default function ReportSelect() {
         }
     });
 
-    const {isLoading: isCreatingReport} = createReport;
+    const { isLoading: isCreatingReport } = createReport;
 
     if (isLoading) return <>Loading...</>;
     const excelReports: IExcelReport[] = data ? (data as IExcelReport[]) : [];
@@ -61,11 +62,16 @@ export default function ReportSelect() {
         <>
             <FormControl fullWidth>
                 <InputLabel id="event-type-label">Event Type</InputLabel>
-                <Select labelId="event-type-label" value={excelReport.id} label="Event Type *"
-                onChange={(e) => {const selectedReport = excelReports.find(et => et.id === e.target.value);
-                                  setExcelReport(selectedReport || { filename: '', id: 0, reportName: '' });
-                                   setDisabled(!selectedReport); 
-                                   }} >
+                <Select
+                    labelId="event-type-label"
+                    value={excelReport.id}
+                    label="Event Type *"
+                    onChange={(e) => {
+                        const selectedReport = excelReports.find((et) => et.id === e.target.value);
+                        setExcelReport(selectedReport || { filename: '', id: 0, reportName: '' });
+                        setDisabled(!selectedReport);
+                    }}
+                >
                     <MenuItem value="0">-- Select --</MenuItem>
                     {excelReports.map((et, index) => (
                         <MenuItem
@@ -81,7 +87,11 @@ export default function ReportSelect() {
             </FormControl>
             <br />
             <br />
-            <BaseButton size="small" disabled={isDisabled || isCreatingReport} onClick={handleClick}>
+            <BaseButton
+                size="small"
+                disabled={isDisabled || isCreatingReport}
+                onClick={handleClick}
+            >
                 Upload
                 {isCreatingReport && <CircularProgress size={24} color="inherit" />}
             </BaseButton>

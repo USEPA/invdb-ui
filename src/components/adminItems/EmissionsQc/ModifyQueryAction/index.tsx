@@ -13,6 +13,7 @@ import Loading from '@/components/Loading';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
 import { IDimReportRow } from '@/models/IDimReportRow';
+import { AlertType } from '@/constants/AlertType';
 
 export default function ModifyQueryAction({
     isOpen,
@@ -25,7 +26,7 @@ export default function ModifyQueryAction({
     emissionsQcId: number;
     reportId: number;
     reportRowId: number;
-    onClose: (messageg: string, alertType: string) => void;
+    onClose: (messageg: string, alertType: AlertType) => void;
 }) {
     const { usecase, year } = useYearUsecase();
     const queryClient = useQueryClient();

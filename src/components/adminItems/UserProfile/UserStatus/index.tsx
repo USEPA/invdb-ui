@@ -1,5 +1,6 @@
 import ConfirmationDialog from '@/components/ConfirmationDialog';
 import Loading from '@/components/Loading';
+import { AlertType } from '@/constants/AlertType';
 import { adminService } from '@/services/adminService';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -14,7 +15,7 @@ export default function UserStatus({
     isOpen: boolean;
     username: string;
     deactivate: boolean;
-    onClose: (message: string, alertType: string) => void;
+    onClose: (message: string, alertType: AlertType) => void;
     refreshUsers: (refresh: boolean) => void;
 }) {
     const [isDisabled, setDisabled] = useState<boolean>(false);

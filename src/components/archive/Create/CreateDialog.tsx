@@ -23,6 +23,7 @@ import TextField from '@mui/material/TextField';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { IArchivePackageCreate } from '@/models/IArchivePackageCreate';
+import { AlertType } from '@/constants/AlertType';
 
 export default function CreateDialog({
     open,
@@ -45,7 +46,7 @@ export default function CreateDialog({
     const [archiveDesc, setArchiveDesc] = useState('');
     const [isDisabled, setDisabled] = useState(false);
     const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
     const archivePkg = useRef<IArchivePackageCreate>();
     const [packageExists, setPackageExists] = useState(false);
     const [archivePkgId, setArchivePkgId] = useState<number | null>();

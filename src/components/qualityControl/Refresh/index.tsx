@@ -1,5 +1,6 @@
 import DisappearingAlert from '@/components/DisappearingAlert';
 import BaseButton from '@/components/base/Button';
+import { AlertType } from '@/constants/AlertType';
 import { useAuth } from '@/context/AuthContext';
 import { IDimReport } from '@/models/IDimReport';
 import { qcReportService } from '@/services/qcReportService';
@@ -7,19 +8,25 @@ import { CircularProgress } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 
-export default function QcRefreshReport( { selectedReport, setSelectedReport }: { selectedReport: IDimReport; setSelectedReport: Dispatch<SetStateAction<IDimReport>>; } ) {
+export default function QcRefreshReport({
+    selectedReport,
+    setSelectedReport
+}: {
+    selectedReport: IDimReport;
+    setSelectedReport: Dispatch<SetStateAction<IDimReport>>;
+}) {
     const intervalId = useRef<NodeJS.Timeout>();
     const { user } = useAuth();
     const [inProgress, setInProgress] = useState(false);
     const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
 
     const refreshReport = useMutation({
         mutationFn: async () => {
-            var reportTitle = selectedReport.reportTitle;
+            const reportTitle = selectedReport.reportTitle;
             setInProgress(true);
             selectedReport.refreshStatus = 'Processing..';
-            var refreshedReport = await qcReportService().getRefreshQcReport(
+            const refreshedReport = await qcReportService().getRefreshQcReport(
                 selectedReport.reportId,
                 user ? user.userId : 0
             );
@@ -31,7 +38,7 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                 setMessage('Error refreshing report: "' + reportTitle + '"');
             }
 
-            // setSelectedReport(refreshedReport); I tried updating report status as soon as this is complete, 
+            // setSelectedReport(refreshedReport); I tried updating report status as soon as this is complete,
             // but this creates a conflict with the getReportById() mutation resulting in a brief incorrect status displayed after processing completes,
             // so instead we'll have to settle for a brief delay until next iteration of getReportById();
         },
@@ -75,12 +82,16 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                 getReportById.mutate();
                 if (!!getReportById.data) {
                     if (selectedReport.reportId == getReportById.data.reportId) {
-                        const isRefreshStatusValid = ['Ready', 'Error', ''].includes(getReportById.data.refreshStatus);
+                        const isRefreshStatusValid = ['Ready', 'Error', ''].includes(
+                            getReportById.data.refreshStatus
+                        );
                         if (!isRefreshStatusValid || !refreshReport.isLoading) {
                             setSelectedReport(getReportById.data); //refresh relevant components by re-setting selected report
                         }
                     } else {
-                        console.log("Stale data: request and response report_id didn't match. Ignoring until next iteration.");
+                        console.log(
+                            "Stale data: request and response report_id didn't match. Ignoring until next iteration."
+                        );
                     }
                 }
             }, 2000);
@@ -124,7 +135,12 @@ export default function QcRefreshReport( { selectedReport, setSelectedReport }: 
                 </>
             )}
             {message && (
-                <DisappearingAlert message={message} severity={alertType} duration={6000} onClose={() => setMessage('')} />
+                <DisappearingAlert
+                    message={message}
+                    severity={alertType}
+                    duration={6000}
+                    onClose={() => setMessage('')}
+                />
             )}
         </>
     );

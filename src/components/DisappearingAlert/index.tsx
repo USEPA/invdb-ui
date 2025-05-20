@@ -4,6 +4,7 @@ import Alert from '@mui/material/Alert';
 import ErrorDisplay from '../common/ErrorDisplay';
 import { IApiErrorResponse } from '@/models/IApiErrorResponse';
 import BaseButton from '../base/Button';
+import { AlertType } from '@/constants/AlertType';
 
 const DisappearingAlert = ({
     message,
@@ -13,7 +14,7 @@ const DisappearingAlert = ({
     onClose = () => {}
 }: {
     message: string;
-    severity: 'success' | 'info' | 'warning' | 'error';
+    severity: AlertType;
     duration: number | null;
     error?: IApiErrorResponse | null;
     onClose?: () => void;
@@ -36,7 +37,7 @@ const DisappearingAlert = ({
             autoHideDuration={duration}
         >
             <Alert
-                severity={severity}
+                severity={severity ? severity : undefined}
                 sx={{ width: '100%' }}
                 action={
                     <BaseButton color="error" size="small" onClick={handleClose}>
