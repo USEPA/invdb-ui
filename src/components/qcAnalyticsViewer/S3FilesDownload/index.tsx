@@ -1,4 +1,5 @@
 import BaseButton from '@/components/base/Button';
+import ErrorDisplay from '@/components/common/ErrorDisplay';
 import { adminService } from '@/services/adminService';
 import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -18,6 +19,7 @@ export default function QcAnalyticsS3FilesDownload({
 }) {
     const [isLoading, setLoading] = useState(false);
     const [isError, setIsError] = useState(false);
+    const [error, setError] = useState(null);
     const { refetch } = useQuery({
         queryKey: [`s3Files-${folderName}`],
         queryFn: () =>
@@ -42,7 +44,7 @@ export default function QcAnalyticsS3FilesDownload({
             .catch((error) => {
                 setIsError(true);
                 setLoading(false);
-                console.error('Error fectching data:', error);
+                setError(error);
             });
     };
     const downloadFiles = () => {
@@ -68,6 +70,7 @@ export default function QcAnalyticsS3FilesDownload({
             >
                 <Alert onClose={() => setIsError(false)} severity="error" sx={{ width: '100%' }}>
                     Error downloading attachments
+                    <ErrorDisplay error={error} />
                 </Alert>
             </Snackbar>
         </>

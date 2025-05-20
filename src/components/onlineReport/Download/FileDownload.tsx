@@ -1,4 +1,5 @@
 import BaseButton from '@/components/base/Button';
+import ErrorDisplay from '@/components/common/ErrorDisplay';
 import { IExportFormat } from '@/models/IExportFormat';
 import { onlineReportService } from '@/services/onlineReportService';
 import Alert from '@mui/material/Alert';
@@ -20,6 +21,7 @@ export function FileDownload({
 }) {
     const [loading, setLoading] = useState(false);
     const [isError, setIsError] = useState(false);
+    const [error, setError] = useState(null);
     const { refetch } = useQuery({
         queryKey: ['reporttabdownloads'],
         queryFn: () => onlineReportService().download(headers, data, exportFormat.type),
@@ -45,7 +47,7 @@ export function FileDownload({
             .catch((error) => {
                 setIsError(true);
                 setLoading(false);
-                console.error('Error fectching data:', error);
+                setError(error);
             });
     };
 
@@ -85,6 +87,7 @@ export function FileDownload({
             >
                 <Alert onClose={() => setIsError(false)} severity="error" sx={{ width: '100%' }}>
                     Error downloading
+                    <ErrorDisplay error={error} />
                 </Alert>
             </Snackbar>
         </div>

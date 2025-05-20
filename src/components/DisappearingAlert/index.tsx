@@ -1,8 +1,23 @@
 import React, { useState } from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import Alert from '@mui/material/Alert';
+import ErrorDisplay from '../common/ErrorDisplay';
+import { IApiErrorResponse } from '@/models/IApiErrorResponse';
+import BaseButton from '../base/Button';
 
-const DisappearingAlert = ({ message, severity, duration, onClose = () => {} }) => {
+const DisappearingAlert = ({
+    message,
+    severity,
+    duration,
+    error = null,
+    onClose = () => {}
+}: {
+    message: string;
+    severity: 'success' | 'info' | 'warning' | 'error';
+    duration: number | null;
+    error?: IApiErrorResponse | null;
+    onClose?: () => void;
+}) => {
     const [open, setOpen] = useState(true);
 
     const handleClose = (event, reason) => {
@@ -19,10 +34,18 @@ const DisappearingAlert = ({ message, severity, duration, onClose = () => {} }) 
             anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
             open={open}
             autoHideDuration={duration}
-            onClose={handleClose}
         >
-            <Alert severity={severity} sx={{ width: '100%' }}>
+            <Alert
+                severity={severity}
+                sx={{ width: '100%' }}
+                action={
+                    <BaseButton color="error" size="small" onClick={handleClose}>
+                        <b>CLOSE</b>
+                    </BaseButton>
+                }
+            >
                 {message}
+                <ErrorDisplay error={error} />
             </Alert>
         </Snackbar>
     );
