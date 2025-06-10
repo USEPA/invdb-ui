@@ -34,7 +34,8 @@ const DisappearingAlert = ({
         <Snackbar
             anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
             open={open}
-            autoHideDuration={duration}
+            autoHideDuration={error ? null : duration}
+            onClose={handleClose}
         >
             <Alert
                 severity={severity ? severity : undefined}
