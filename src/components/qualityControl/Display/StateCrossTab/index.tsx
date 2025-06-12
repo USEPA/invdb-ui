@@ -1,17 +1,18 @@
 import { IDimQCReportRow } from '@/models/IDimQCReportRow';
 import { IDimQCReportRowByState } from '@/models/IDimQCReportRowByState';
-import { Column } from 'primereact/column';
-import { TreeTable } from 'primereact/treetable';
+
 import { useEffect, useState } from 'react';
 import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { reportRowUtil } from '../reportRowUtil';
 import ManageColumns from './ManageColumns';
+import StateCrossTabViewer from './Viewer';
 
 export default function StateCrossTabDisplay(props) {
     const data = props.data;
     const headers = props.headers;
-    const { setDisplayRows } = reportRowUtil(props.filterValue);
+    const filterValue = props.filterValue;
+    const { setDisplayRows } = reportRowUtil(filterValue);
     const [isLoading, setIsLoading] = useState(true);
     const [nodes, setNodes] = useState<IDimQCReportRowByState[]>([]);
     const flaggedKeys: Set<string> = new Set<string>();
@@ -25,7 +26,7 @@ export default function StateCrossTabDisplay(props) {
                 setDisplayRows(reportRow, displayRows, flaggedKeys);
                 // if the year is in in flaggedKeys mark as bad else good
                 props.years?.forEach((rptYear) => {
-                    if (flaggedKeys.has(rptYear.year)) {
+                    if (flaggedKeys.has(rptYear.year + '')) {
                         emissionStatusState[rptYear.year] = 'bad';
                     } else {
                         emissionStatusState[rptYear.year] = 'good';
@@ -44,7 +45,7 @@ export default function StateCrossTabDisplay(props) {
         });
         setNodes(displayRowsByState);
         setIsLoading(false);
-    }, [data]);
+    }, [data, props.filterValue]);
 
     const renderColumnHeaderWithMenu = (headerName) => (
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
