@@ -6,7 +6,8 @@ import { RenderCellData } from '../RenderCellData';
 import { RenderRowTitle } from '../RenderRowTitle';
 import { reportRowUtil } from '../reportRowUtil';
 import ManageColumns from './ManageColumns';
-import StateCrossTabViewer from './Viewer';
+import { TreeTable } from 'primereact/treetable';
+import { Column } from 'primereact/column';
 
 export default function StateCrossTabDisplay(props) {
     const data = props.data;
