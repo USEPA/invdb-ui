@@ -14,7 +14,10 @@ export function reportRowUtil(filterValue: string) {
                     reportRow[key] &&
                     Number.parseFloat(reportRow[key]) >= Number.parseFloat(filterValue)
                 ) {
-                    if (flaggedKeys) {
+                    if (
+                        flaggedKeys &&
+                        Number.parseFloat(reportRow[key]) > Number.parseFloat(filterValue)
+                    ) {
                         if (!flaggedKeys.has(key)) {
                             flaggedKeys.add(key);
                         }
