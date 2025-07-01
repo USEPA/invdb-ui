@@ -20,5 +20,9 @@ export const ADMIN_ITEMS: IAdminItem[] = [
     {
         title: 'Add / Edit User Profile',
         component: 'UserProfile'
+    },
+    {
+        title: 'Restart Python Container',
+        component: 'RestartPython'
     }
 ];

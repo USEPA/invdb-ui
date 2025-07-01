@@ -9,6 +9,7 @@ import { useYearUsecase } from '@/context/YearUsecaseContext';
 import AdminTargetYearInit from '@/components/adminItems/TargetYearInit';
 import AdminUpdateTable from '@/components/adminItems/UpdateTable';
 import AdminUserProfile from '@/components/adminItems/UserProfile';
+import RestartPythonContainer from '@/components/adminItems/RestartPython';
 
 export default function Admin() {
     const { user } = useAuth();
@@ -41,6 +42,8 @@ export default function Admin() {
                 return <AdminUpdateTable />;
             case 'UserProfile':
                 return <AdminUserProfile queryEnabled={expanded === componentName} />;
+            case 'RestartPython':
+                return <RestartPythonContainer />;
             default:
                 return null;
         }
