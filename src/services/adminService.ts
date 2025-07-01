@@ -47,6 +47,10 @@ export function adminService() {
         });
     };
 
+    const restartPythonService = async () => {
+        return httpService.post('/admin/invokePythonContainerRestart',{});
+    };    
+
     const queryTable = async (tablename: string) => {
         return httpService.getJSON('/admin/queryTable', {
             tablename: tablename
@@ -113,6 +117,7 @@ export function adminService() {
         updateUser,
         changePassword,
         updateUserStatus,
-        registerUser
+        registerUser,
+        restartPythonService
     };
 }

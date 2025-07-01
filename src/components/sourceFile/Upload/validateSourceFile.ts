@@ -34,14 +34,20 @@ const validateExcel = async (data, sourceNames: ISourceName[], year: number, lay
         }
         if (template === 3) {
             // check sector, subsector, category combo for source name
-            const sector = readExcelCell(worksheet, 'b2')?.trim() + '';
-            const subsector = readExcelCell(worksheet, 'c2')?.trim() + '';
+            //const sector = readExcelCell(worksheet, 'b2')?.trim() + '';
+            //const subsector = readExcelCell(worksheet, 'c2')?.trim() + '';
             const category = readExcelCell(worksheet, 'd2')?.trim() + '';
             const subcategory1 = readExcelCell(worksheet, 'e2')?.trim() + '';
-
-            const exists = await dimService().checkTemplate3DimSourceNameExists(layerId, year, sector, subsector, category, subcategory1);
-            if (exists === false) {
-                errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_SOURCENAME(sector, subsector, category, subcategory1));
+                
+            const result = await dimService().checkDimSourceNameExists(layerId, year, category, subcategory1);
+            if(result.length > 0) {
+                if(result[0].foundcategory == true && result[0].foundsubcategory == false) {
+                    errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_SUB_CATEGORY(subcategory1))
+                } else {
+                    errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_CATEGORY(subcategory1))
+                }
+            } else {
+                errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_CATEGORY(subcategory1))
             }
         }
         // validate column headers
