@@ -45,8 +45,6 @@ const validateExcel = async (data, sourceNames: ISourceName[], year: number, lay
                     errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_SUB_CATEGORY(subcategory1))
                 } else if (result[0].foundcategory == false) {
                     errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_CATEGORY(subcategory1))
-                } else if (result[0].foundcategory == true && result[0].foundsubcategory == true){
-                    return true;
                 }
             } else {
                 errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_CATEGORY(subcategory1))
