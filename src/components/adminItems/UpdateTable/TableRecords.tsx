@@ -19,6 +19,7 @@ import EditToolbar from './EditToolbar';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/services/adminService';
 import Snackbar from '@mui/material/Snackbar';
+import axios from 'axios';
 
 export default function TableRecords({
     rows,
@@ -109,8 +110,11 @@ export default function TableRecords({
             queryClient.invalidateQueries({ queryKey: [tablename] });
         },
         onError: (error) => {
-            console.log(error);
-            setSnackbar({ children: error + '', severity: 'error' });
+            if (axios.isAxiosError(error)) {
+                setSnackbar({ children: error.response?.data + '', severity: 'error' });
+            } else {
+                setSnackbar({ children: error + '', severity: 'error' });
+            }
         }
     });
     const handleSaveClick = (id: GridRowId) => () => {

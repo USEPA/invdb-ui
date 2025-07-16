@@ -49,12 +49,16 @@ export function adminService() {
 
     const restartPythonService = async () => {
         return httpService.post('/admin/invokePythonContainerRestart',{});
-    };    
+    };
 
     const queryTable = async (tablename: string) => {
         return httpService.getJSON('/admin/queryTable', {
             tablename: tablename
         });
+    };
+
+    const filterDimSourceTable = async (dimLayer: number, dimYearId: number) => {
+        return httpService.getJSON(`/admin/filterDimSourceTable/${dimLayer}/${dimYearId}`);      
     };
 
     const updateTable = async (tablename: string, record: any, action: string, oldRecord: any) => {
@@ -73,6 +77,11 @@ export function adminService() {
             }
         );
     };
+
+    const getDimSourceNameMaxId = async () => {
+        return httpService.getJSON('/admin/dimSourceName/getMaxId');
+    };
+
     const getUsers = async () => {
         return httpService.getJSON('/admin/user/loadAll');
     };
@@ -118,6 +127,8 @@ export function adminService() {
         changePassword,
         updateUserStatus,
         registerUser,
-        restartPythonService
+        restartPythonService,
+        filterDimSourceTable,
+        getDimSourceNameMaxId
     };
 }

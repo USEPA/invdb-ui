@@ -40,10 +40,13 @@ const validateExcel = async (data, sourceNames: ISourceName[], year: number, lay
             const subcategory1 = readExcelCell(worksheet, 'e2')?.trim() + '';
                 
             const result = await dimService().checkDimSourceNameExists(layerId, year, category, subcategory1);
-            if(result.length > 0) {
-                if (result[0].foundcategory == true && result[0].foundsubcategory == false) {
+            console.log("got the result back")
+            console.log("foundcategory" + result.foundcategory );
+            console.log("foundsubcategory" + result.foundsubcategory);
+            if(result) {
+                if (result.foundcategory > 1 && result.foundsubcategory == 0) {
                     errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_SUB_CATEGORY(subcategory1))
-                } else if (result[0].foundcategory == false) {
+                } else if (result.foundcategory == 0) {
                     errors.push(ERROR_MESSAGE.MISSING_TEMPLATE_3_CATEGORY(subcategory1))
                 }
             } else {

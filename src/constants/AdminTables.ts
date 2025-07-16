@@ -3,6 +3,7 @@ import DimFuelType from '@/components/adminItems/UpdateTable/tables/DimFuelType'
 import DimGhg from '@/components/adminItems/UpdateTable/tables/DimGhg';
 import DimGhgCategory from '@/components/adminItems/UpdateTable/tables/DimGhgCategory';
 import DimSector from '@/components/adminItems/UpdateTable/tables/DimSector';
+import DimSourceName from '@/components/adminItems/UpdateTable/tables/DimSourceName';
 import DimSubsector from '@/components/adminItems/UpdateTable/tables/DimSubsector';
 export type AdminTableCompType = () => JSX.Element;
 
@@ -33,10 +34,9 @@ export const ADMIN_TABLES: {
     {
         tablename: 'DIM_GHG',
         component: DimGhg
-    }
-
-    // {
-    //     tablename: 'DIM_SOURCE_NAME',
-    //     component: DimSubsector
-    // }
+    },
+    {
+        tablename: 'DIM_SOURCE_NAME',
+        component: DimSourceName
+    },
 ];
