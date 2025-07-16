@@ -43,6 +43,12 @@ export default function DimCategory() {
             editable: true
         },
         {
+            field: 'categoryId',
+            headerName: 'Category Id',
+            flex: 1,
+            editable: false
+        },        
+        {
             field: 'subsectorId',
             headerName: 'Subsector',
             flex: 1,
