@@ -27,7 +27,7 @@ export default function DimSourceName() {
 
     const { data: categoryData, isLoading: isCategoryLoading } = useQuery({
         queryKey: QUERY_KEY.DIM_CATEGORY(),
-        queryFn: () => adminService().queryTable('DIM_CATEGORY')       
+        queryFn: () => adminService().queryTable('DIM_CATEGORY')
     });
 
     const {data: newDimSourceNameId, isLoading: isDimSourceNameMaxIdLoading} = useQuery({
@@ -36,7 +36,11 @@ export default function DimSourceName() {
 
     useEffect(() => {
         refetch();
-    }, [usecase.id]);
+    }, [refetch, usecase.id]);
+
+    useEffect(() => {
+        refetch();
+    }, [refetch, yearId]);
     
     useEffect(() => {
         if (!isDimSourceNameLoading && !isSectorLoading && !isCategoryLoading && dimSourceData && !isDimSourceNameMaxIdLoading) {
@@ -46,9 +50,9 @@ export default function DimSourceName() {
            // const maxId = Math.max(...dimSourceData.map((row) => row.id));
            // const maxId = newDimSourceNameId;
             setNextId(newDimSourceNameId + 1);
-            setPageLoading(false);                       
+            setPageLoading(false);
         }
-    }, [isDimSourceNameLoading, isSectorLoading, isCategoryLoading, dimSourceData, isDimSourceNameMaxIdLoading]);
+    }, [isDimSourceNameLoading, isSectorLoading, isCategoryLoading, dimSourceData, isDimSourceNameMaxIdLoading, newDimSourceNameId]);
     if (isDimSourceNameLoading || isSectorLoading || isCategoryLoading) return <CircularProgress />;
     const headers: GridColDef[] = [
         {
@@ -123,9 +127,9 @@ export default function DimSourceName() {
         categoryId:'',
         subCategory1:'',
         pubYearId: yearId,
-        layerId: usecase.id,
+        layerId: usecase.id
     };
-    return (
+    return ( 
         <TableRecords
             rows={rows}
             headers={headers}

@@ -6,7 +6,7 @@ export const ADMIN_ITEMS: IAdminItem[] = [
         component: 'ExcelReport'
     },
     {
-        title: 'Modify Emissions QC Load Target',
+        title: 'Modify Emissions QC Load Target (under development)',
         component: 'EmissionsQc'
     },
     {
@@ -22,7 +22,7 @@ export const ADMIN_ITEMS: IAdminItem[] = [
         component: 'UserProfile'
     },
     {
-        title: 'Restart Python Container',
+        title: 'Restart Python Container (under development)',
         component: 'RestartPython'
     }
 ];

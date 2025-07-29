@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import CustomSelectCell from '../CustomSelectCell';
 import TableRecords from '../TableRecords';
 
+
 export default function DimCategory() {
     const tablename = 'DIM_CATEGORY';
     const [rows, setRows] = useState<GridRowsProp>([]);
@@ -55,7 +56,7 @@ export default function DimCategory() {
             editable: true,
             renderCell: (params) => {
                 const subsector = subsectorData.find((s) => s.subsectorId === params.value);
-                return subsector ? subsector.subsectorName : '';
+                return subsector ? subsector.subsectorName : params.row.subsectorName + " *";
             },
             renderEditCell: (params) => (
                 <CustomSelectCell
@@ -75,14 +76,17 @@ export default function DimCategory() {
         subsectorId: ''
     };
     return (
-        <TableRecords
-            rows={rows}
-            headers={headers}
-            setRows={setRows}
-            isLoading={pageLoading}
-            rowIdColumn="categoryId"
-            newRowTemplate={newRowTemplate}
-            tablename={tablename}
-        />
+        <div>
+            <TableRecords
+                rows={rows}
+                headers={headers}
+                setRows={setRows}
+                isLoading={pageLoading}
+                rowIdColumn="categoryId"
+                newRowTemplate={newRowTemplate}
+                tablename={tablename}
+            />
+            <div>* indicates a more recent subsector id with the same name is available </div>
+        </div>
     );
 }

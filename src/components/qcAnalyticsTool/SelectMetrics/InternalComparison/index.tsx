@@ -67,7 +67,7 @@ export default function QcAnalyticMetricsInternalComp({
                 <FormControlLabel
                     sx={{ width: 'fit-content' }}
                     control={<Checkbox checked={checked} onClick={handleCheckbox} />}
-                    label="Internal Comparison with Source"
+                    label="Internal Comparison with Source (under development)"
                 />
             </AccordionSummary>
             <AccordionDetails></AccordionDetails>

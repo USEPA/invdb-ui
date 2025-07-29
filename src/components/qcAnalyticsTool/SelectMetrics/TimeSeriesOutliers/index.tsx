@@ -89,7 +89,7 @@ export default function QcAnalyticMetricsTimeSeriesOutlier({
                 <FormControlLabel
                     sx={{ width: 'fit-content' }}
                     control={<Checkbox checked={checked} onClick={handleCheckbox} />}
-                    label="Time Series Outliers"
+                    label="Time Series Outliers (under development)"
                 />
             </AccordionSummary>
             <AccordionDetails>
