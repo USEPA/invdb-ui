@@ -17,6 +17,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import TextField from '@mui/material/TextField';
 import { useYearUsecase } from '@/context/YearUsecaseContext';
+import { AlertType } from '@/constants/AlertType';
 
 export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boolean }) {
     const { usecase, year } = useYearUsecase();
@@ -32,7 +33,7 @@ export default function AdminExcelReport({ queryEnabled }: { queryEnabled: boole
     const [selectedFile, setSelectedFile] = useState<File | null>();
     const [excelReports, setExcelReports] = useState<IExcelReport[]>([]);
     const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
     const [open, setOpen] = useState(false);
     const queryClient = useQueryClient();
     const deleteItem = useMutation({

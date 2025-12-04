@@ -4,6 +4,7 @@ import Snackbar from '@mui/material/Snackbar';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { MdDownload } from 'react-icons/md';
+import ErrorDisplay from '../ErrorDisplay';
 
 export function FileDownload({
     fileIds,
@@ -30,6 +31,7 @@ export function FileDownload({
 }) {
     const [loading, setLoading] = useState(queryEnabled);
     const [isError, setIsError] = useState(false);
+    const [error, setError] = useState(null);
     const { refetch } = useQuery({
         queryKey: [queryKeyName, fileIds],
         queryFn: () => queryFunction(fileIds),
@@ -66,7 +68,7 @@ export function FileDownload({
                     .catch((error) => {
                         setIsError(true);
                         setLoading(false);
-                        console.error('Error fectching data:', error);
+                        setError(error);
                     });
             };
             fetchDataAndUpdateState();
@@ -107,6 +109,7 @@ export function FileDownload({
             >
                 <Alert onClose={() => setIsError(false)} severity="error" sx={{ width: '100%' }}>
                     Error downloading {queryKeyName}.zip
+                    <ErrorDisplay error={error} />
                 </Alert>
             </Snackbar>
         </div>

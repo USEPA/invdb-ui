@@ -4,6 +4,7 @@ import { Accordion, AccordionDetails, AccordionSummary } from '@/components/base
 import BaseButton from '@/components/base/Button';
 import { FileDropzone } from '@/components/common/FileDropzone';
 import { FileError } from '@/models/FileError';
+import { IApiErrorResponse } from '@/models/IApiErrorResponse';
 import { checkFileSize } from '@/utils/checkFileSize';
 import { Snackbar } from '@mui/material';
 import Alert from '@mui/material/Alert';
@@ -34,6 +35,7 @@ export default function FileUpload({
     const [isDisabled, setDisabled] = useState(false);
     const [fileUpload, setFileUpload] = useState(false);
     const [expanded, setExpanded] = useState<string | false>(false);
+    const [error, setError] = useState<IApiErrorResponse | null>(null);
     const queryClient = useQueryClient();
     const addFiles = useMutation({
         mutationFn: async (formData: FormData) => {
@@ -41,9 +43,9 @@ export default function FileUpload({
             setDisabled(false);
             return resp;
         },
-        onError: (error) => {
-            console.log(error);
+        onError: (err: any) => {
             setDisabled(false);
+            setError(err.response && err.response.data ? err.response.data : null);
         },
         onSettled: () => {
             queryClient.invalidateQueries({
@@ -67,12 +69,12 @@ export default function FileUpload({
         for (let index = 0; index < files.length; index++) {
             // Process the uploaded files.
             const file: File = files[index];
-            let errors = [];
+            let fErrors = [];
             if (fileValidateFn) {
-                errors = await fileValidateFn(file);
+                fErrors = await fileValidateFn(file);
             }
-            if (errors.length > 0) {
-                flErrs.push(new FileError(file.name, errors));
+            if (fErrors.length > 0) {
+                flErrs.push(new FileError(file.name, fErrors));
             } else {
                 setFileUpload(true);
                 formData.append('files', file);
@@ -132,7 +134,8 @@ export default function FileUpload({
                                 <DisappearingAlert
                                     message="Error uploading one or more Data Files"
                                     severity="error"
-                                    duration={6000}
+                                    error={error}
+                                    duration={null}
                                 />
                             ) : null}
                             {addFiles.isSuccess ? (

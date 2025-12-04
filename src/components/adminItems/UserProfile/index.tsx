@@ -12,6 +12,7 @@ import UserStatus from './UserStatus';
 import ActionItems from './ActionItems';
 import BaseButton from '@/components/base/Button';
 import AddUser from './AddUser';
+import { AlertType } from '@/constants/AlertType';
 
 export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boolean }) {
     const { refetch, isLoading } = useQuery({
@@ -21,7 +22,7 @@ export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boole
     });
     const [users, setUsers] = useState<IUser[]>([]);
     const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
     const [editUserDialog, setEditUserDialog] = useState(false);
     const [changePasswordDialog, setChangePasswordDialog] = useState(false);
     const [selectedUser, setSelectedUser] = useState<IUser | null>(null);
@@ -74,14 +75,14 @@ export default function AdminUserProfile({ queryEnabled }: { queryEnabled: boole
             )
         }
     ];
-    const handleCloseMenuItem = (message = '', alertType = '') => {
+    const handleCloseMenuItem = (message = '', alertType: AlertType = '') => {
         setMessage(message);
         setAlertType(alertType);
         if (alertType === 'error') {
             return;
         }
     };
-    const handleQueryUpdate = (message: string, alertType: string) => {
+    const handleQueryUpdate = (message: string, alertType: AlertType) => {
         handleCloseMenuItem(message, alertType);
         setEditUserDialog(false);
         setChangePasswordDialog(false);

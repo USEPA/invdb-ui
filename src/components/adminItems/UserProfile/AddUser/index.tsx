@@ -1,6 +1,7 @@
 import BaseButton from '@/components/base/Button';
 import PasswordChange from '@/components/common/PasswordChange';
 import Loading from '@/components/Loading';
+import { AlertType } from '@/constants/AlertType';
 import { IUser } from '@/models/IUser';
 import { adminService } from '@/services/adminService';
 import {
@@ -24,7 +25,7 @@ export default function AddUser({
     refreshUsers
 }: {
     isOpen: boolean;
-    onClose: (message: string, alertType: string) => void;
+    onClose: (message: string, alertType: AlertType) => void;
     refreshUsers: (refresh: boolean) => void;
 }) {
     const [username, setUsername] = useState('');

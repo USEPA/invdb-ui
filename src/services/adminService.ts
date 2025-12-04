@@ -47,21 +47,41 @@ export function adminService() {
         });
     };
 
+    const restartPythonService = async () => {
+        return httpService.post('/admin/invokePythonContainerRestart',{});
+    };
+
     const queryTable = async (tablename: string) => {
         return httpService.getJSON('/admin/queryTable', {
             tablename: tablename
         });
     };
 
-    const updateTable = async (tablename: string, record: any, action: string) => {
-        return httpService.getAxiosInstance().post('/admin/updateTable', record, {
-            params: {
-                tablename: tablename,
-                action: action
-            },
-            headers: { 'Content-Type': 'application/json' }
-        });
+    const filterDimSourceTable = async (dimLayer: number, dimYearId: number) => {
+        return httpService.getJSON(`/admin/filterDimSourceTable/${dimLayer}/${dimYearId}`);      
     };
+
+    const updateTable = async (tablename: string, record: any, action: string, oldRecord: any) => {
+        return httpService.getAxiosInstance().post(
+            '/admin/updateTable',
+            {
+                record: record,
+                oldRecord: oldRecord
+            },
+            {
+                params: {
+                    tablename: tablename,
+                    action: action
+                },
+                headers: { 'Content-Type': 'application/json' }
+            }
+        );
+    };
+
+    const getDimSourceNameMaxId = async () => {
+        return httpService.getJSON('/admin/dimSourceName/getMaxId');
+    };
+
     const getUsers = async () => {
         return httpService.getJSON('/admin/user/loadAll');
     };
@@ -106,6 +126,9 @@ export function adminService() {
         updateUser,
         changePassword,
         updateUserStatus,
-        registerUser
+        registerUser,
+        restartPythonService,
+        filterDimSourceTable,
+        getDimSourceNameMaxId
     };
 }

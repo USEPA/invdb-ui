@@ -1,5 +1,4 @@
 # invdb-ui
-# Status: Archived / No Longer Maintained
 
 
 ## Getting started
