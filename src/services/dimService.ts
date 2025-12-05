@@ -70,6 +70,16 @@ export function dimService() {
         });
     };
 
+    const checkDimSourceNameExists = async (
+        layerId: number,
+        year: number,
+        category: string,
+        subcategory1: string
+    ) => {
+        const strUrl =  `/dim/checkTemplate3SourceName/${layerId}/${year}/${category}/${subcategory1}`
+        return httpService.getJSON(strUrl)
+    };
+
     return {
         getAllUsecases,
         getAllPubYears,
@@ -80,6 +90,7 @@ export function dimService() {
         getReportRows,
         getTimeSeries,
         checkTemplate3DimSourceNameExists,
+        checkDimSourceNameExists,
         getReportsWithTabDets
     };
 }

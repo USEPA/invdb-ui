@@ -89,6 +89,7 @@ export const QUERY_KEY = {
     DIM_FUEL_TYPE: () => ['dimFuelType'],
     DIM_GHG_CATEGORY: () => ['dimGhgCategory'],
     DIM_GHG: () => ['dimGhg'],
+    DIM_SOURCE_NAME:() => ['DimSourceName'],
     // user
     USERS: () => ['users']
 };

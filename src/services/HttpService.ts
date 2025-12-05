@@ -36,17 +36,27 @@ export class HttpService {
     }
 
     public async getBLOB(url: string, params = {}): Promise<any> {
-        const response = await this.axiosInstance.get(url, {
-            responseType: 'blob',
-            params: params,
-            paramsSerializer: (params) => {
-                return Object.entries(params)
-                    .map(
-                        ([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`
-                    )
-                    .join('&');
+        try {
+            const response = await this.axiosInstance.get(url, {
+                responseType: 'blob',
+                params: params,
+                paramsSerializer: (params) => {
+                    return Object.entries(params)
+                        .map(
+                            ([key, value]) =>
+                                `${encodeURIComponent(key)}=${encodeURIComponent(value)}`
+                        )
+                        .join('&');
+                }
+            });
+            return response.data;
+        } catch (error: any) {
+            if (error.response && error.response.data) {
+                const text = await error.response.data.text();
+                const json = JSON.parse(text);
+                throw json;
             }
-        });
-        return response.data;
+            throw error;
+        }
     }
 }

@@ -25,7 +25,7 @@ export default function AdminUpdateTable() {
     return (
         <>
             <FormControl style={{ width: '40%', marginBottom: '20px' }}>
-                <InputLabel id="report-label">Select Table</InputLabel>
+                <InputLabel id="report-label" style={{backgroundColor:'#FFF', marginTop:'1px'}}>Select Table</InputLabel>
                 <Select labelId="event-type-label" value={selectedTablename} label="Report *">
                     <MenuItem value="">-- Select --</MenuItem>
                     {dimTableNames.map((tablename, index) => (
@@ -34,8 +34,9 @@ export default function AdminUpdateTable() {
                             key={index}
                             aria-label={tablename}
                             onClick={() => handleChange(tablename)}
+                            sx={{ fontSize: 12 }}
                         >
-                            {tablename}
+                           <span style={{fontSize:10}}> {tablename}</span>
                         </MenuItem>
                     ))}
                 </Select>

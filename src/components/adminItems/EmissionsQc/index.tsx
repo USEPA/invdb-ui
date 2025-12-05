@@ -13,6 +13,7 @@ import ModifyQueryAction from './ModifyQueryAction';
 import DisappearingAlert from '@/components/DisappearingAlert';
 import { MdReorder } from 'react-icons/md';
 import IconButton from '@mui/material/IconButton';
+import { AlertType } from '@/constants/AlertType';
 
 export default function AdminEmissionsQc({ queryEnabled }: { queryEnabled: boolean }) {
     const { usecase, year } = useYearUsecase();
@@ -25,7 +26,7 @@ export default function AdminEmissionsQc({ queryEnabled }: { queryEnabled: boole
     const [selectedReportRowId, setSelectedReportRowId] = useState<number>(0);
     const [selectedEmissionQcId, setSelectedEmissionsQcId] = useState<number>(0);
     const [message, setMessage] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const [updateQueryOpen, setUpdateQueryOpen] = useState(false);
     const [emissionsQcLoadTargets, setEmissionsQcLoadTargets] = useState<
@@ -145,7 +146,7 @@ export default function AdminEmissionsQc({ queryEnabled }: { queryEnabled: boole
     const handleClose = () => {
         setAnchorEl(null);
     };
-    const handleCloseMenuItem = (message = '', alertType = '') => {
+    const handleCloseMenuItem = (message = '', alertType: AlertType = '') => {
         handleClose();
         setMessage(message);
         setAlertType(alertType);
@@ -153,7 +154,7 @@ export default function AdminEmissionsQc({ queryEnabled }: { queryEnabled: boole
             return;
         }
     };
-    const handleQueryUpdate = (message: string, alertType: string) => {
+    const handleQueryUpdate = (message: string, alertType: AlertType) => {
         handleCloseMenuItem(message, alertType);
         setUpdateQueryOpen(false);
     };

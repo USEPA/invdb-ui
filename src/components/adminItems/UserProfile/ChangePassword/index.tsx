@@ -1,6 +1,7 @@
 import BaseButton from '@/components/base/Button';
 import PasswordChange from '@/components/common/PasswordChange';
 import Loading from '@/components/Loading';
+import { AlertType } from '@/constants/AlertType';
 import { adminService } from '@/services/adminService';
 import { DialogContentText } from '@mui/material';
 import Dialog from '@mui/material/Dialog';
@@ -17,7 +18,7 @@ export default function ChangePassword({
 }: {
     isOpen: boolean;
     username: string;
-    onClose: (message: string, alertType: string) => void;
+    onClose: (message: string, alertType: AlertType) => void;
 }) {
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');

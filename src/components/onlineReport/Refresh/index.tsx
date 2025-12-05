@@ -1,5 +1,6 @@
 import DisappearingAlert from '@/components/DisappearingAlert';
 import BaseButton from '@/components/base/Button';
+import { AlertType } from '@/constants/AlertType';
 import { QUERY_KEY } from '@/constants/QueryKey';
 import { IDimReport } from '@/models/IDimReport';
 import { onlineReportService } from '@/services/onlineReportService';
@@ -21,7 +22,7 @@ export default function OnlineRefreshReport({
     const [inProgress, setInProgress] = useState(false);
     const [message, setMessage] = useState('');
     const [rptTitle, setRptTitle] = useState('');
-    const [alertType, setAlertType] = useState('success');
+    const [alertType, setAlertType] = useState<AlertType>('success');
     const handleInvalidateQueries = (id: number) => {
         // Invalidate queries of all tabs
         const queryKeys = [

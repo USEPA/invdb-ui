@@ -1,4 +1,6 @@
+import ErrorDisplay from '@/components/common/ErrorDisplay';
 import { QUERY_KEY } from '@/constants/QueryKey';
+import { IApiErrorResponse } from '@/models/IApiErrorResponse';
 import { archiveService } from '@/services/archiveService';
 import Alert from '@mui/material/Alert';
 import Snackbar from '@mui/material/Snackbar';
@@ -15,13 +17,18 @@ export default function PackageDownload({
     onComplete?: () => void;
 }) {
     const [isError, setIsError] = useState(false);
-    const { data, isLoading } = useQuery({
+    const [err, setErr] = useState<IApiErrorResponse | null>(null);
+    const { data, isLoading, error } = useQuery({
         queryKey: QUERY_KEY.ARCHIVE_ATTACHMENT(attachmentId),
         queryFn: () => archiveService().download(attachmentId)
     });
     useEffect(() => {
         if (!isLoading) {
-            try {
+            if (error) {
+                setIsError(true);
+                setErr(error as IApiErrorResponse);
+                onComplete();
+            } else {
                 // Create a link and trigger the download
                 const url = window.URL.createObjectURL(
                     new Blob([data], { type: 'application/zip' })
@@ -32,10 +39,6 @@ export default function PackageDownload({
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
-                onComplete();
-            } catch (error) {
-                setIsError(true);
-                console.error('Error fectching data:', error);
                 onComplete();
             }
         }
@@ -49,6 +52,7 @@ export default function PackageDownload({
         >
             <Alert onClose={() => setIsError(false)} severity="error" sx={{ width: '100%' }}>
                 Error downloading attachments
+                <ErrorDisplay error={err} />
             </Alert>
         </Snackbar>
     );

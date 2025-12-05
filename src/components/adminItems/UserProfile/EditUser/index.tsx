@@ -1,5 +1,6 @@
 import BaseButton from '@/components/base/Button';
 import Loading from '@/components/Loading';
+import { AlertType } from '@/constants/AlertType';
 import { IUser } from '@/models/IUser';
 import { adminService } from '@/services/adminService';
 import {
@@ -25,7 +26,7 @@ export default function EditUser({
 }: {
     isOpen: boolean;
     user: IUser;
-    onClose: (message: string, alertType: string) => void;
+    onClose: (message: string, alertType: AlertType) => void;
     refreshUsers: (refresh: boolean) => void;
 }) {
     const [firstName, setFirstName] = useState(user.firstName);
